@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design System Movistar Chile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;1,500;1,600&display=swap">
+<style>
+  :root {
+    --canvas: #ffffff; --surface: #f5f3f8; --line: #e7e3ec;
+    --ink: #1a1820; --ink-soft: #2d2933; --ink-line: #48434f;
+    --muted: #625d6b; --muted-on-ink: #b9b4c2;
+    --lime: #e6ff5c; --lime-strong: #d4f03a; --lilac: #ece4ff;
+    --violet: #6b3cf0; --peach: #ffe0d4; --coral: #f2552c; --error: #ff8a6b;
+    --font-display: "Poppins", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "Poppins", ui-sans-serif, system-ui, sans-serif;
+    --text-hero: clamp(1.9rem, 4.6vw, 3.9rem);
+    --text-section: clamp(1.65rem, 3.1vw, 2.6rem);
+    --radius-card: 28px; --radius-media: 20px; --radius-pill: 999px;
+    --shadow-card: 0 1px 2px rgb(26 24 32 / .04), 0 8px 24px rgb(26 24 32 / .06);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--canvas); color: var(--ink); font-family: var(--font-body);
+         line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  ::selection { background: var(--lime); }
+  h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+  ul, ol { list-style: none; }
+  a { color: inherit; }
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
+  .inner { max-width: 72rem; margin: 0 auto; }
+  .display { font-family: var(--font-display); font-weight: 600; letter-spacing: -.025em; }
+  strong { font-weight: 600; color: var(--ink); }
+  svg { flex: none; }
+  section { scroll-margin-top: 6rem; }
+  .center { text-align: center; }
+
+  /* Motion */
+  @keyframes rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  .rise { animation: rise 700ms linear backwards; }
+  .fade { animation: fade 600ms ease-out backwards; }
+  @media (prefers-reduced-motion: reduce) {
+    .rise { animation-name: fade; animation-duration: 400ms; }
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+
+  /* Navbar (pastilla flotante) */
+  header.top { position: sticky; top: 0; z-index: 30; display: flex; justify-content: center; padding: 16px 8px 0; }
+  header.top nav { display: flex; align-items: center; gap: 2px; padding: 6px; max-width: 100%; overflow-x: auto;
+                   scrollbar-width: none; border: 1px solid var(--line); border-radius: var(--radius-pill);
+                   background: rgb(255 255 255 / .9); box-shadow: var(--shadow-card); backdrop-filter: blur(8px); }
+  header.top nav::-webkit-scrollbar { display: none; }
+  header.top a { display: flex; align-items: center; gap: 3px; padding: 8px 9px; border-radius: var(--radius-pill);
+                 font-size: .75rem; font-weight: 500; color: var(--muted); text-decoration: none; white-space: nowrap; }
+  @media (min-width: 640px) { header.top a { padding: 8px 16px; font-size: .875rem; } header.top nav { gap: 4px; } }
+  header.top a:hover { background: var(--surface); color: var(--ink); }
+  .menu-btn { display: none; }
+  @media (max-width: 767px) {
+    header.top { justify-content: flex-end; padding: 12px 16px 0; pointer-events: none; }
+    header.top > * { pointer-events: auto; }
+    .menu-btn { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; padding: 0; border: 1px solid var(--line);
+                border-radius: var(--radius-pill); background: rgb(255 255 255 / .92); backdrop-filter: blur(8px);
+                box-shadow: var(--shadow-card); color: var(--ink); cursor: pointer; }
+    .menu-btn .bars-i { position: relative; display: block; width: 18px; height: 12px; }
+    .menu-btn .bars-i i { position: absolute; left: 0; right: 0; height: 2px; border-radius: 2px; background: currentColor;
+                        transition: transform 200ms ease-out, top 200ms ease-out, opacity 150ms ease-out; }
+    .menu-btn .bars-i i:nth-child(1) { top: 0; }
+    .menu-btn .bars-i i:nth-child(2) { top: 5px; }
+    .menu-btn .bars-i i:nth-child(3) { top: 10px; }
+    .menu-btn[aria-expanded="true"] .bars-i i:nth-child(1) { top: 5px; transform: rotate(45deg); }
+    .menu-btn[aria-expanded="true"] .bars-i i:nth-child(2) { opacity: 0; }
+    .menu-btn[aria-expanded="true"] .bars-i i:nth-child(3) { top: 5px; transform: rotate(-45deg); }
+    header.top nav { display: none; position: absolute; top: calc(100% + 8px); left: 16px; right: 16px; flex-direction: column;
+                     align-items: stretch; gap: 2px; padding: 8px; overflow: visible; border-radius: 24px; }
+    header.top.open nav { display: flex; animation: fade 160ms ease-out; }
+    header.top a { padding: 14px 16px; font-size: 1rem; justify-content: space-between; }
+  }
+
+
+  /* Hero */
+  .hero { padding: 72px 24px 80px; }
+  @media (min-width: 768px) { .hero { padding-top: 96px; padding-bottom: 96px; } }
+  .tagpill { display: inline-flex; align-items: center; background: var(--lilac); border-radius: var(--radius-pill);
+             padding: 8px 16px; font-size: .875rem; font-weight: 600; }
+  .hero h1 { max-width: none; margin: 24px 0 0; text-align: left; font-size: var(--text-hero); line-height: 1.1; }
+  .word { display: inline-block; white-space: nowrap; }
+  .ch { display: inline-block; cursor: default; transition: color 200ms ease-out, transform 200ms ease-out; }
+  .ch:hover { transform: translateY(-.3rem); font-style: italic; }
+  .ch.v:hover { color: var(--violet); } .ch.c:hover { color: var(--coral); }
+  .lead { max-width: none; margin: 28px 0 0; text-align: left; font-size: 1.069rem; line-height: 1.544;
+          color: var(--muted); animation-delay: 200ms; }
+  @media (min-width: 768px) { .lead { font-size: 1.1875rem; } }
+  .meta { margin: 48px 0 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; background: var(--surface);
+          border-radius: var(--radius-card); padding: 28px; animation-delay: 300ms; }
+  @media (min-width: 768px) { .meta { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; padding: 32px 40px; } }
+  .meta dt { font-size: .8125rem; font-weight: 600; color: var(--violet); margin-bottom: 6px; }
+  .meta dd { font-size: 1rem; font-weight: 500; color: var(--ink); line-height: 1.6; }
+  .hero .reveal { margin-top: 40px; }
+  .ovwrap { margin: 56px 0 0; }
+  .ovwrap .reveal { margin-top: 0; }
+
+  /* Secciones */
+  .sec { padding: 88px 24px; }
+  .sec.alt { background: var(--surface); }
+  @media (min-width: 768px) { .sec { padding: 104px 24px; } }
+  .badge { display: inline-block; background: var(--lilac); color: var(--ink); border-radius: var(--radius-pill);
+           padding: 6px 16px; font-size: .875rem; font-weight: 600; }
+  .sec.alt .badge { background: var(--canvas); color: var(--violet); }
+  .sec h2 { font-size: var(--text-section); line-height: 1.12; max-width: 44rem; }
+  .copy { max-width: 46rem; margin-top: 20px; font-size: 1.0625rem; line-height: 1.65; color: var(--muted); }
+  .copy + .copy { margin-top: 16px; }
+  .headtxt { margin-bottom: 0; }
+  .sub { font-size: clamp(1.25rem, 2.2vw, 1.625rem); line-height: 1.2; max-width: 44rem; }
+  .head.center { text-align: center; } .head.center h2 { margin: 0 auto; }
+  .sec .inner.two { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px 32px; }
+  @media (min-width: 768px) { .sec .inner.two { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); } }
+  .tagcol { padding-top: 4px; }
+  .content { min-width: 0; }
+  .content > * + * { margin-top: 48px; }
+  .content > .tight { margin-top: 24px; }
+  .sec .inner > .next-wrap { margin-top: 48px; }
+  .h100 { height: 100%; }
+  .grid1, .grid2, .grid3 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  @media (min-width: 768px) { .grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; } .grid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } .grid1 { gap: 24px; } }
+
+  /* Cards */
+  .fcard { height: 100%; background: var(--canvas); border-radius: var(--radius-card); padding: 28px; box-shadow: var(--shadow-card); }
+  .sec:not(.alt) .fcard, .hero .fcard { background: var(--surface); box-shadow: none; }
+  .fcard h3 { margin-top: 24px; font-size: 1.25rem; line-height: 1.25; }
+  .fcard p { margin-top: 12px; font-size: 1rem; line-height: 1.6; color: var(--muted); }
+  .ico { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 18px; }
+  .ico.lilac { background: var(--lilac); color: var(--violet); }
+  .statcard p { margin-top: 12px; font-size: 1.0625rem; color: var(--muted); }
+  .statnum { display: block; font-family: var(--font-display); font-size: clamp(1.5rem, 2.4vw, 1.875rem); line-height: 1; font-weight: 600;
+             letter-spacing: -.02em; color: var(--ink); }
+  .pillnum { display: inline-block; font-family: var(--font-display); font-size: .875rem; line-height: 1; font-weight: 600;
+             background: var(--lilac); color: var(--violet); border-radius: var(--radius-pill); padding: 8px 14px; }
+  .lesson h3 { margin-top: 20px; }
+  .statcard { transition: transform 350ms cubic-bezier(.33,0,.25,1), box-shadow 350ms cubic-bezier(.33,0,.25,1); will-change: transform; }
+  .statcard:hover { transform: translateY(-6px) scale(1.012); box-shadow: 0 2px 4px rgb(26 24 32 / .05), 0 18px 36px rgb(26 24 32 / .12); }
+  .statcard:active { transform: translateY(-2px) scale(.995); }
+  @media (prefers-reduced-motion: reduce) { .statcard:hover, .statcard:active { transform: none; } }
+
+  /* Frase destacada (sin contenedor, cursiva, 20 px) */
+  .keyline p { max-width: 40rem; font-family: var(--font-display); font-weight: 600; letter-spacing: -.025em; font-size: clamp(1.4rem, 2.8vw, 2.1rem); line-height: 1.2; color: var(--ink); }
+  .keyline em { font-style: normal; color: var(--violet); }
+
+  /* Listas numeradas */
+  .nlist { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .nlist > li { list-style: none; }
+  .nitem { display: flex; gap: 16px; height: 100%; background: var(--surface); border-radius: var(--radius-card); padding: 24px; }
+  .sec.alt .nitem { background: var(--canvas); box-shadow: var(--shadow-card); }
+  .nitem .n { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--lilac); color: var(--violet);
+              font-family: var(--font-display); font-size: .875rem; font-weight: 600; }
+  .nitem h4 { font-family: var(--font-display); font-size: 1.0625rem; font-weight: 600; line-height: 1.3; letter-spacing: -.01em; }
+  .nitem p { margin-top: 6px; font-size: .9375rem; line-height: 1.6; color: var(--muted); }
+
+  /* Lista con viñetas */
+  .dots { display: flex; flex-direction: column; gap: 14px; max-width: 46rem; }
+  .dots li { display: flex; gap: 12px; font-size: 1rem; line-height: 1.6; color: var(--muted); }
+  .dots li::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: 11px; border-radius: 50%; background: var(--violet); }
+
+  /* Placeholder */
+  .placeholder { display: flex; flex-direction: column; gap: 12px; align-items: center; justify-content: center; width: 100%; aspect-ratio: 16/8;
+                 border: 1px dashed #cfc6e8; border-radius: var(--radius-card); background: var(--surface); color: var(--muted); text-align: center; padding: 16px; font-size: .875rem; }
+  .sec.alt .placeholder { background: var(--canvas); }
+  .placeholder span { max-width: 40rem; }
+  @media (max-width: 767px) { .placeholder { aspect-ratio: 4/3 !important; } }
+
+  /* Próximo caso (tarjeta de proyecto) */
+  .card { display: grid; grid-template-columns: minmax(0, 1fr); background: var(--canvas); border-radius: var(--radius-card); padding: 12px; box-shadow: var(--shadow-card); }
+  .sec:not(.alt) .card { background: var(--surface); box-shadow: none; }
+  @media (min-width: 900px) { .card { grid-template-columns: 1.15fr 1fr; align-items: stretch; } }
+  .card .art { position: relative; display: flex; width: 100%; aspect-ratio: 4/3; border-radius: var(--radius-media); justify-content: center; align-items: center; }
+  .art.next { background: var(--lime); color: var(--ink); }
+  @media (min-width: 900px) { .card .art { aspect-ratio: auto; min-height: 340px; order: 2; } }
+  .card .body { display: flex; flex-direction: column; justify-content: center; padding: 28px 16px 16px; }
+  @media (min-width: 900px) { .card .body { padding: 32px 40px; } }
+  .card .num { font-size: .875rem; font-weight: 600; color: var(--muted); }
+  .card h3 { margin-top: 8px; font-family: var(--font-display); font-size: 1.5rem; line-height: 1.2; font-weight: 600; letter-spacing: -.025em; }
+  @media (min-width: 768px) { .card h3 { font-size: 1.875rem; } }
+  .card .desc { margin-top: 14px; font-size: .95rem; line-height: 1.544; color: var(--muted); }
+  .cta { margin-top: 28px; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; background: var(--ink); color: var(--canvas);
+         border-radius: var(--radius-pill); padding: 12px 20px; font-size: .875rem; font-weight: 600; text-decoration: none;
+         transition: transform 150ms ease-out, background 150ms ease-out, color 150ms ease-out; }
+  .cta svg { transition: transform 250ms cubic-bezier(.22,1,.36,1); }
+  .cta:hover { background: var(--lime); color: var(--ink); } .cta:hover svg { transform: translate(3px, -3px); }
+  .cta:active { transform: scale(.96); background: var(--lime-strong); color: var(--ink); }
+
+  @media (max-width: 767px) { .lead, .copy { font-size: 1rem; } }
+  .dbr { display: none; }
+  @media (min-width: 768px) { .dbr { display: inline; } }
+
+  /* Volver arriba */
+  .totop { position: fixed; right: 20px; bottom: 20px; z-index: 25; width: 48px; height: 48px; display: inline-flex; align-items: center; justify-content: center;
+           color: var(--ink); background: var(--lilac); border: 0; border-radius: 50%; cursor: pointer; box-shadow: var(--shadow-card);
+           opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity 250ms ease-out, transform 250ms ease-out, background 200ms ease-out; }
+  .totop.show { opacity: 1; transform: none; pointer-events: auto; }
+  .totop.show:hover { background: var(--lime); transform: translateY(-2px); }
+  footer { padding: 32px 24px 48px; text-align: center; font-size: .875rem; color: var(--muted); }
+
+  /* Animación de aparición (la del caso DS): 28 px, 0,8 s, escalonada */
+  .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(0.22, 1, 0.36, 1), transform .8s cubic-bezier(0.22, 1, 0.36, 1); transition-delay: var(--d, 0ms); }
+  .js .reveal.in { opacity: 1; transform: none; }
+  .hero .hero-top.reveal { margin-top: 0; }
+  @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } }
+  /* Título del proyecto en una sola línea en desktop */
+  @media (min-width: 900px) { .hero h1 { white-space: nowrap; } }
+  .sec h2.one { max-width: none; }
+  @media (min-width: 900px) { .sec h2.one { white-space: nowrap; } }
+  /* Idioma ES | EN dentro del navbar */
+  .lang-sep { width: 1px; height: 20px; margin: 0 6px; background: var(--line); flex: none; }
+  .lang { display: flex; align-items: center; gap: 2px; }
+  .lang button { font: inherit; font-size: .75rem; font-weight: 500; letter-spacing: .02em; color: var(--muted); background: none; border: 0;
+                 padding: 8px 10px; border-radius: var(--radius-pill); cursor: pointer; }
+  .lang button:hover { background: var(--surface); color: var(--ink); }
+  .lang button[aria-pressed="true"] { background: var(--surface); color: var(--ink); font-weight: 600; }
+  @media (min-width: 640px) { .lang button { font-size: .875rem; padding: 8px 12px; } }
+  @media (max-width: 767px) {
+    .lang-sep { width: auto; height: 1px; margin: 6px 8px; align-self: stretch; }
+    .lang { padding: 2px 8px 4px; }
+    .lang button { font-size: .9375rem; padding: 10px 16px; }
+  }
+  .lang button:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
+
+  /* Images */
+  .media{display:block;width:100%;height:auto;border-radius:var(--radius-card)}
+  .fig{margin:0}.fig figcaption{margin-top:14px;text-align:center;font-size:.875rem;color:var(--muted)}
+  .pag{align-items:start}.pag .media{max-width:320px;margin:0 auto}
+  .card .art .cover{width:100%;height:100%;object-fit:cover;border-radius:calc(var(--radius-media) - 6px);position:absolute;inset:18px;width:calc(100% - 36px);height:calc(100% - 36px)}
+  .meta dd.sl{display:none}
+  @media (max-width:767px){
+    .meta dd{white-space:nowrap;font-size:clamp(.62rem,calc((100vw - 104px)/21),1rem)}
+    .meta div:has(.sl){display:block}.meta div:has(.sl) dd{display:inline}
+    .meta div:has(.sl) dd.sl{display:inline;padding:0 .35em}
+    .pag{grid-template-columns:minmax(0,1fr)}
+  }
+</style>
+</head>
+<body>
+
+<header class="top" id="top-header">
+  <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú" data-en-label="Open menu"><span class="bars-i" aria-hidden="true"><i></i><i></i><i></i></span></button>
+  <nav id="menu" aria-label="Principal" data-en-label="Main">
+    <a href="index.html"><span data-en="Home">Home</span></a>
+    <a href="index.html#projects"><span data-en="Projects">Proyectos</span></a>
+    <a href="https://www.linkedin.com/in/valentinacontrerasa" target="_blank" rel="noreferrer"><span>LinkedIn</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a>
+    <a href="CV-Valentina-Contreras.pdf" target="_blank" rel="noreferrer"><span>CV</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a>
+    <span class="lang-sep" aria-hidden="true"></span>
+    <div class="lang" role="group" aria-label="Idioma" data-en-label="Language"><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="es" aria-pressed="true">ES</button></div>
+  </nav>
+</header>
+
+<main>
+
+  <!-- Hero -->
+  <section id="top" class="hero">
+    <div class="inner">
+      <div class="reveal hero-top" style="--d:0ms">
+        <span class="tagpill" data-en="Project">Proyecto</span>
+        <h1 class="display" id="hero-title" data-text="Design System Movistar Chile"></h1>
+        <p class="lead" data-en="A shared design language for App and Web">Un lenguaje de diseño compartido para App y Web</p>
+        <dl class="meta">
+          <div><dt data-en="Role">Rol</dt><dd data-en="UX/UI Designer">UX/UI Designer</dd></div>
+          <div><dt data-en="Team">Equipo</dt><dd data-en="4–6 UI designers and 4 UX designers">4–6 diseñadores UI y 4 diseñadores UX</dd></div>
+          <div><dt data-en="Platforms">Plataformas</dt><dd data-en="App">App</dd><dd class="sl" aria-hidden="true">/</dd><dd data-en="Web">Web</dd></div>
+          <div><dt data-en="Period">Período</dt><dd data-en="2023– (ongoing)">2023– (en evolución)</dd></div>
+        </dl>
+      </div>
+      <div class="reveal" style="--d:100ms"><img class="media" src="img/ds/ds-hero.webp" width="2000" height="1221" alt="Colección de páginas del sistema de diseño en Figma" data-en-alt="Collection of design system pages in Figma" loading="lazy" decoding="async"></div>
+      <div class="ovwrap"><div class="grid3">
+        <div class="reveal h100" style="--d:0ms"><article class="fcard"><span class="ico lilac"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></span><h3 class="display" data-en="The challenge">El desafío</h3><p data-en="Without standardized components or documentation, teams rebuilt solutions that already existed and the App and Web interfaces became inconsistent.">Sin componentes estandarizados ni documentación, los equipos reconstruían soluciones que ya existían y las interfaces de App y Web se volvían inconsistentes.</p></article></div>
+        <div class="reveal h100" style="--d:150ms"><article class="fcard"><span class="ico lilac"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg></span><h3 class="display" data-en="The solution">La solución</h3><p data-en="A shared library in Figma, with visual foundations, reusable components, variants and states, built together with UX and development.">Una biblioteca compartida en Figma, con fundamentos visuales, componentes reutilizables, variantes y estados, construida en conjunto con UX y desarrollo.</p></article></div>
+        <div class="reveal h100" style="--d:300ms"><article class="fcard"><span class="ico lilac"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><h3 class="display" data-en="My role">Mi rol</h3><p data-en="I took part in the audit, in building components, in documenting the system and in the review alongside development.">Participé en la auditoría, construcción de componentes, documentación del sistema y en la revisión junto a desarrollo.</p></article></div>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="sec alt">
+    <div class="inner two">
+      <div class="reveal tagcol" style="--d:0ms"><span class="badge" data-en="The story in four steps">La historia en cuatro pasos</span></div>
+      <div class="content">
+        <ol class="nlist"><li class="reveal h100" style="--d:0ms"><div class="nitem"><span class="n">01</span><div><h4 data-en="Starting point">Punto de partida</h4><p data-en="An XD UI kit with little documentation and components.">Un UI kit XD con poca documentación y componentes.</p></div></div></li><li class="reveal h100" style="--d:90ms"><div class="nitem"><span class="n">02</span><div><h4 data-en="Opportunity">Oportunidad</h4><p data-en="The migration to Figma let us organize the foundation and unify App and Web.">La migración a Figma nos permitió ordenar la base y unificar App y Web.</p></div></div></li><li class="reveal h100" style="--d:180ms"><div class="nitem"><span class="n">03</span><div><h4 data-en="Building">Construcción</h4><p data-en="We took Mística, Telefónica’s global system, as a base and adapted it to our needs.">Tomamos Mística, el sistema global de Telefónica, como base y la adaptamos a nuestras necesidades.</p></div></div></li><li class="reveal h100" style="--d:270ms"><div class="nitem"><span class="n">04</span><div><h4 data-en="Result">Resultado</h4><p data-en="Teams started designing from the library instead of building from scratch: less rework, more agility and more consistency across products.">Los equipos empezaron a diseñar desde la biblioteca en lugar de construir desde cero: menos retrabajo, más agilidad y más consistencia entre productos.</p></div></div></li></ol>
+      </div>
+    </div>
+  </section>
+  <section class="sec" id="contexto">
+    <div class="inner two">
+      <div class="reveal tagcol" style="--d:0ms"><span class="badge" data-en="Context">Contexto</span></div>
+      <div class="content">
+        <div class="reveal headtxt" style="--d:150ms"><h2 class="display" data-en="How did this initiative begin?">¿Cómo nace esta iniciativa?</h2><p class="copy" data-en="Before the project, teams worked with an Adobe XD library that gathered visual components, but with little documentation and inconsistencies. It was hard to know which component to reuse, which led to rebuilding solutions that already existed.">Antes del proyecto, los equipos trabajaban con una biblioteca en Adobe XD que reunía componentes visuales, pero con poca documentación e inconsistencias. Era difícil saber qué componente reutilizar, y eso llevaba a reconstruir soluciones que ya existían.</p><p class="copy" data-en="The migration to Figma opened the opportunity to review the library, organize its elements and establish a shared foundation between the Mi Movistar App and the Sucursal Virtual.">La migración a Figma abrió la oportunidad de revisar la biblioteca, ordenar sus elementos y establecer una base compartida entre la App Mi Movistar y la Sucursal Virtual.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec alt">
+    <div class="inner two">
+      <div class="reveal tagcol" style="--d:0ms"><span class="badge" data-en="The challenge">El desafío</span></div>
+      <div class="content">
+        <div class="reveal headtxt" style="--d:150ms"><h2 class="display" data-en="Standardize without losing flexibility">Estandarizar sin perder flexibilidad</h2><p class="copy" data-en="We needed a system that allowed reusing components and keeping consistency across App and Web, without limiting each product’s particular needs.">Necesitábamos un sistema que permitiera reutilizar componentes y mantener consistencia entre App y Web, sin limitar las necesidades particulares de cada producto.</p><p class="copy" data-en="In addition, Mística, Telefónica’s design system, was the reference. The question was &lt;strong&gt;what we could adopt as is and what we had to adapt to our needs&lt;/strong&gt;.">Además, Mística, el sistema de diseño de Telefónica, era la referencia. La pregunta era <strong>qué podíamos adoptar tal cual y qué debíamos adaptar a nuestras necesidades</strong>.</p></div>
+        <div class="reveal keyline" style="--d:0ms"><p data-en="The idea is to create <em>a consistent, reusable and adaptable foundation</em>, able to evolve along with the products.">La idea es crear <em>una base consistente, reutilizable y adaptable</em>, capaz de evolucionar junto con los productos.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="inner two">
+      <div class="reveal tagcol" style="--d:0ms"><span class="badge" data-en="Process">Proceso</span></div>
+      <div class="content">
+        <div class="reveal headtxt" style="--d:150ms"><h2 class="display" data-en="How do we organize our workflow?">¿Cómo organizamos nuestro flujo de trabajo?</h2></div>
+        <div class="grid1"><div class="reveal h100" style="--d:0ms"><article class="fcard"><span class="ico lilac"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span><h3 class="display" data-en="Audit">Auditoría</h3><p data-en="We reviewed the XD library, the components of current flows and their equivalents in Mística. We identified duplicated elements, poorly defined states and opportunities in accessibility, spacing and consistency. We also reviewed references from other systems to guide us.">Revisamos la biblioteca de XD, los componentes de los flujos actuales y sus equivalentes en Mística. Identificamos elementos duplicados, estados poco definidos y oportunidades en accesibilidad, espaciados y consistencia. También revisamos referencias de otros sistemas para orientarnos.</p></article></div><div class="reveal h100" style="--d:120ms"><article class="fcard"><span class="ico lilac"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg></span><h3 class="display" data-en="Foundations">Fundamentos</h3><p data-en="We started from Mística and adapted what was needed. We reviewed colors against WCAG contrast criteria, added colors for error states and adjusted the typographic definitions for App and Web. Most components fit our needs because Mística was a good base.">Partimos de Mística y adaptamos lo necesario. Revisamos los colores con criterios de contraste WCAG, incorporamos colores para estados de error y ajustamos las definiciones tipográficas para App y Web. La mayoría de los componentes se adecuó a nuestras necesidades porque Mística era una buena base.</p></article></div><div class="reveal h100" style="--d:240ms"><article class="fcard"><span class="ico lilac"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></span><h3 class="display" data-en="Components">Componentes</h3><p data-en="Each one was organized on its own Figma page, with variants and states for mobile and web. The work was collaborative among UI, UX and development.">Cada uno se organizó en su propia página de Figma, con variantes y estados para mobile y web. El trabajo fue colaborativo entre UI, UX y desarrollo.</p></article></div><div class="reveal h100" style="--d:360ms"><article class="fcard"><span class="ico lilac"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span><h3 class="display" data-en="Governance">Gobernanza</h3><p data-en="We defined simple rules so the system could grow without depending on validation meetings. Each designer became responsible for creating new components or editing existing ones, always without drastic changes and communicating them to the team.">Definimos reglas simples para que el sistema pudiera crecer sin depender de una reuniones de validación. Cada diseñador se hizo responsable de generar componentes nuevos o de editar los existentes, siempre sin cambios drásticos y comunicándolos al equipo.</p></article></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec alt">
+    <div class="inner two">
+      <div class="reveal tagcol" style="--d:0ms"><span class="badge" data-en="Key moment">Momento clave</span></div>
+      <div class="content">
+        <div class="reveal headtxt" style="--d:150ms"><h2 class="display one" data-en="Defending the work we had been doing">Defender el trabajo que llevábamos</h2><p class="copy" data-en="Some time after the work started, HISPAM, the team that oversees consistency and Latam-level projects, proposed implementing only Mística in Chile, setting aside the system we had built.">Un tiempo después de iniciado el trabajo, HISPAM, el equipo que vela por la consistencia y los proyectos a nivel Latam, propuso implementar solo Mística en Chile, dejando de lado el sistema que habíamos construido.</p><p class="copy" data-en="For two months we defended our proposal, showing that it was not a parallel system but an adaptation of the Mística design system to the needs of our products.">Durante dos meses defendimos nuestra propuesta, demostrando que no era un sistema paralelo, sino una adaptación del sistema de diseño Mística a las necesidades de nuestros productos.</p><p class="copy" data-en="Finally, HISPAM evaluated and approved our changes.">Finalmente, HISPAM evaluó y aprobó nuestros cambios.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="inner two">
+      <div class="reveal tagcol" style="--d:0ms"><span class="badge" data-en="Solution">Solución</span></div>
+      <div class="content">
+        <div class="reveal headtxt" style="--d:150ms"><h2 class="display" data-en="A shared system for App and Web">Un sistema compartido para App y Web</h2><p class="copy" data-en="We built a centralized library in Figma that brings together visual foundations and reusable components, organized with their variants and states for mobile and web.">Construimos una biblioteca centralizada en Figma que reúne fundamentos visuales y componentes reutilizables, organizados con sus variantes y estados para mobile y web.</p><p class="copy" data-en="The library was progressively integrated into UX/UI flows. Teams started designing from shared components instead of building them from scratch.">La biblioteca se integró progresivamente en los flujos de UX/UI. Los equipos pasaron a diseñar a partir de componentes compartidos, en lugar de construirlos desde cero.</p></div>
+        <div class="reveal" style="--d:0ms"><img class="media" src="img/ds/ds-figma.webp" width="1856" height="855" alt="Captura de la biblioteca del sistema en Figma" data-en-alt="Screenshot of the system library in Figma" loading="lazy" decoding="async"></div>
+        <div class="reveal" style="--d:0ms"><h3 class="display sub" data-en="Components with variants and states">Componentes con variantes y estados</h3></div>
+        <div class="reveal tight" style="--d:0ms"><img class="media" src="img/ds/ds-componentes.webp" width="2000" height="1230" alt="Cuadrícula de componentes con variantes y estados" data-en-alt="Grid of components with variants and states" loading="lazy" decoding="async"></div>
+        <div class="reveal" style="--d:0ms"><h3 class="display sub" data-en="Applied to real flows">Aplicado a flujos reales</h3></div>
+        <div class="reveal tight" style="--d:0ms"><img class="media" src="img/ds/ds-flujos.webp" width="1600" height="1200" alt="Composición de tres pantallas con componentes aplicados a flujos reales" data-en-alt="Composition of three screens with components applied to real flows" loading="lazy" decoding="async"></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec alt">
+    <div class="inner two">
+      <div class="reveal tagcol" style="--d:0ms"><span class="badge" data-en="Usability testing">Prueba de usabilidad</span></div>
+      <div class="content">
+        <div class="reveal headtxt" style="--d:150ms"><h2 class="display" data-en="Validate before standardizing">Validar antes de estandarizar</h2><p class="copy" data-en="When there were alternatives without a clear solution, we tested them with users. For the mobile paginator, I designed the prototypes and moderated a test with 9 participants together with another designer, to evaluate how well the double chevron was understood and the preference between two mockups.">Cuando había alternativas sin una solución clara, las probábamos con usuarios. En el paginador mobile, diseñé los prototipos y moderé un test con 9 participantes junto a otra diseñadora, para evaluar la comprensión del doble chevron y la preferencia entre dos maquetas.</p></div>
+        <div class="grid2 tight"><div class="reveal h100" style="--d:0ms"><article class="fcard statcard"><b class="statnum" data-en="6 of 9">6 de 9</b><p data-en="preferred the alternative with the double chevron.">prefirieron la alternativa con doble chevron.</p></article></div><div class="reveal h100" style="--d:150ms"><article class="fcard statcard"><b class="statnum" data-en="7 of 9">7 de 9</b><p data-en="quickly understood its function.">entendieron rápidamente su función.</p></article></div></div>
+        <div class="grid2 tight pag"><div class="reveal h100" style="--d:0ms"><figure class="fig"><img class="media" src="img/ds/ds-paginador-a.webp" width="540" height="1897" alt="Maqueta A del paginador, con doble chevron" data-en-alt="Paginator mockup A, with double chevron" loading="lazy" decoding="async"><figcaption data-en="Mockup A (with double chevron)">Maqueta A (con doble chevron)</figcaption></figure></div><div class="reveal h100" style="--d:150ms"><figure class="fig"><img class="media" src="img/ds/ds-paginador-b.webp" width="540" height="1897" alt="Maqueta B del paginador" data-en-alt="Paginator mockup B" loading="lazy" decoding="async"><figcaption data-en="Mockup B">Maqueta B</figcaption></figure></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="inner two">
+      <div class="reveal tagcol" style="--d:0ms"><span class="badge" data-en="Results">Resultados</span></div>
+      <div class="content">
+        <div class="reveal headtxt" style="--d:150ms"><h2 class="display one" data-en="A more unified way of designing">Una forma de diseñar más unificada</h2></div>
+        <div class="grid3 tight"><div class="reveal h100" style="--d:0ms"><article class="fcard"><span class="ico lilac"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg></span><h3 class="display" data-en="Agility and efficiency">Agilidad y eficiencia</h3><p data-en="Teams start from existing components in the early design stages, with less rework.">Los equipos parten de componentes existentes en las primeras etapas de diseño, con menos retrabajo.</p></article></div><div class="reveal h100" style="--d:150ms"><article class="fcard"><span class="ico lilac"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></span><h3 class="display" data-en="Cross-platform consistency">Consistencia cross platform</h3><p data-en="Visual and behavior criteria shared across App and Web.">Criterios visuales y de comportamiento compartidos entre App y Web.</p></article></div><div class="reveal h100" style="--d:300ms"><article class="fcard"><span class="ico lilac"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><h3 class="display" data-en="Stronger alignment with development">Mayor alineación con desarrollo</h3><p data-en="Implementation reviews made communication between design and development easier.">Las revisiones de implementación facilitaron la comunicación entre diseño y desarrollo.</p></article></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec alt" id="aprendizajes">
+    <div class="inner two">
+      <div class="reveal tagcol" style="--d:0ms"><span class="badge" data-en="Learnings">Aprendizajes</span></div>
+      <div class="content">
+        <div class="grid2"><div class="reveal h100" style="--d:0ms"><article class="fcard lesson"><span class="pillnum">01</span><h3 class="display" data-en="Feedback is part of building.">El feedback es parte de la construcción.</h3><p data-en="Team reviews, user testing and collaboration with development helped me question proposals and make decisions on firmer ground.">Las revisiones en equipo, las pruebas con usuarios y la colaboración con desarrollo me ayudaron a cuestionar propuestas y decidir con más fundamentos.</p></article></div><div class="reveal h100" style="--d:150ms"><article class="fcard lesson"><span class="pillnum">02</span><h3 class="display" data-en="A Design System is never finished.">Un Design System nunca está terminado.</h3><p data-en="Its value depends on maintaining it, reviewing its components and adapting it to new needs without losing consistency.">Su valor depende de mantenerlo, revisar sus componentes y adaptarlo a nuevas necesidades sin perder consistencia.</p></article></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec" id="siguiente">
+    <div class="inner">
+      <div class="head reveal center" style="--d:0ms"><h2 class="display" data-en="Next project">Próximo proyecto</h2></div>
+      <div class="next-wrap"><div class="reveal" style="--d:150ms"><article class="card">
+          <div class="art next"><img class="cover" src="img/ds/ds-movistar-pass.webp" width="1536" height="1024" alt="Movistar Pass en un teléfono" data-en-alt="Movistar Pass on a phone" loading="lazy" decoding="async"></div>
+          <div class="body">
+            <span class="num">Movistar | 2024</span>
+            <h3>Movistar Pass</h3>
+            <p class="desc" data-en="A new security key.">Una nueva clave de seguridad.</p>
+            <a class="cta" href="movistar-pass.html"><span data-en="View project">Revisar proyecto</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a>
+          </div>
+        </article></div></div>
+    </div>
+  </section>
+</main>
+
+<button type="button" class="totop" id="totop" aria-label="Volver arriba"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button>
+<footer>Valentina Contreras © 2026</footer>
+
+<script>
+  document.documentElement.classList.add('js');
+
+  /* Hero: cada letra se vuelve cursiva y toma un color al pasar el cursor */
+  (function () {
+    const h = document.getElementById('hero-title');
+    h.setAttribute('aria-label', h.dataset.text);
+    let n = 0;
+    h.dataset.text.split(' ').forEach((w, wi, arr) => {
+      const word = document.createElement('span');
+      word.className = 'word';
+      word.setAttribute('aria-hidden', 'true');
+      [...w].forEach(ch => {
+        const s = document.createElement('span');
+        s.className = 'ch ' + (n++ % 2 === 0 ? 'v' : 'c');
+        s.textContent = ch;
+        word.appendChild(s);
+      });
+      h.appendChild(word);
+      if (wi < arr.length - 1) h.appendChild(document.createTextNode(' '));
+    });
+  })();
+
+  /* Aparición al hacer scroll (misma animación y parámetros del caso DS) */
+  (function () {
+    var els = document.querySelectorAll('.reveal');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    els.forEach(function (el) { io.observe(el); });
+  })();
+
+  /* Menú hamburguesa (mobile) */
+  (function () {
+    const header = document.getElementById('top-header'), btn = document.getElementById('menu-btn');
+    function setOpen(open) {
+      header.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      const en = document.documentElement.lang === 'en';
+      btn.setAttribute('aria-label', open ? (en ? 'Close menu' : 'Cerrar menú') : (en ? 'Open menu' : 'Abrir menú'));
+    }
+    btn.addEventListener('click', () => setOpen(!header.classList.contains('open')));
+    header.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('click', e => { if (!header.contains(e.target)) setOpen(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+    matchMedia('(min-width: 768px)').addEventListener('change', e => { if (e.matches) setOpen(false); });
+  })();
+
+  /* Idioma ES | EN: cada elemento traducible guarda su versión en inglés en data-en */
+  (function () {
+    function apply(lang) {
+      const en = lang === 'en';
+      document.querySelectorAll('[data-en]').forEach(el => {
+        if (!('es' in el.dataset)) el.dataset.es = el.innerHTML;
+        el.innerHTML = en ? el.dataset.en : el.dataset.es;
+      });
+      document.querySelectorAll('[data-en-label]').forEach(el => {
+        if (!('esLabel' in el.dataset)) el.dataset.esLabel = el.getAttribute('aria-label');
+        el.setAttribute('aria-label', en ? el.dataset.enLabel : el.dataset.esLabel);
+      });
+      document.querySelectorAll('[data-en-alt]').forEach(el => {
+        if (!('esAlt' in el.dataset)) el.dataset.esAlt = el.getAttribute('alt');
+        el.setAttribute('alt', en ? el.dataset.enAlt : el.dataset.esAlt);
+      });
+      const tt = document.getElementById('totop');
+      tt.setAttribute('aria-label', en ? 'Back to top' : 'Volver arriba');
+      document.documentElement.lang = lang;
+      document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+      try { localStorage.setItem('lang', lang); } catch (e) {}
+    }
+    document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => apply(b.dataset.lang)));
+    let saved = null; try { saved = localStorage.getItem('lang'); } catch (e) {}
+    if (saved === 'en') apply('en');
+  })();
+
+  /* Volver arriba */
+  (function () { const t = document.getElementById('totop'); const f = () => t.classList.toggle('show', scrollY > 500); addEventListener('scroll', f, { passive: true }); f(); })();
+  document.getElementById('totop').addEventListener('click', () => {
+    const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    scrollTo({ top: 0, behavior: rm ? 'auto' : 'smooth' });
+  });
+</script>
+</body>
+</html>

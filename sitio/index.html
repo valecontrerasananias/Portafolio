@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valentina Contreras · Product Designer</title>
+<meta name="description" content="Portafolio de Valentina Contreras, Product Designer UX/UI especializada en simplificar procesos complejos de autogestión.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;1,500;1,600&display=swap">
+<style>
+  :root {
+    --canvas: #ffffff; --surface: #f5f3f8; --line: #e7e3ec;
+    --ink: #1a1820; --ink-soft: #2d2933; --ink-line: #48434f;
+    --muted: #625d6b; --muted-on-ink: #b9b4c2;
+    --lime: #e6ff5c; --lime-strong: #d4f03a; --lilac: #ece4ff;
+    --violet: #6b3cf0; --peach: #ffe0d4; --coral: #f2552c; --error: #ff8a6b;
+    --font-display: "Poppins", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "Poppins", ui-sans-serif, system-ui, sans-serif;
+    --text-hero: clamp(2.025rem, 5.58vw, 4.725rem); /* -10% */
+    --text-section: clamp(1.9rem, 3.99vw, 3.325rem);
+    --radius-card: 28px; --radius-media: 20px; --radius-pill: 999px;
+    --shadow-card: 0 1px 2px rgb(26 24 32 / .04), 0 8px 24px rgb(26 24 32 / .06);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--canvas); color: var(--ink); font-family: var(--font-body);
+         line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--lime); }
+  h1, h2, h3, p, ul { margin: 0; padding: 0; }
+  ul { list-style: none; }
+  a { color: inherit; }
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
+  .inner { max-width: 72rem; margin: 0 auto; }
+  .display { font-family: var(--font-display); font-weight: 600; letter-spacing: -.025em; }
+  strong { font-weight: 600; color: var(--ink); }
+  svg { flex: none; }
+  section { scroll-margin-top: 6rem; }
+
+  /* Motion */
+  @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  .rise { animation: rise 560ms cubic-bezier(.2,.7,.2,1) backwards; }
+  .fade { animation: fade 400ms ease-out backwards; }
+  @media (prefers-reduced-motion: reduce) {
+    .rise { animation-name: fade; animation-duration: 400ms; }
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+
+  /* Roll text (hover) */
+  .roll { position: relative; display: block; overflow: hidden; }
+  .roll > span { display: block; }
+  .roll > span + span { position: absolute; left: 0; right: 0; top: 100%; }
+  .roll > span + span { display: none; }
+
+  /* Navbar */
+  header.top { position: sticky; top: 0; z-index: 30; display: flex; justify-content: center; padding: 16px 8px 0; }
+  header.top nav { display: flex; align-items: center; gap: 2px; padding: 6px; max-width: 100%; overflow-x: auto;
+                   scrollbar-width: none; border: 1px solid var(--line); border-radius: var(--radius-pill);
+                   background: rgb(255 255 255 / .9); box-shadow: var(--shadow-card); backdrop-filter: blur(8px); }
+  header.top nav::-webkit-scrollbar { display: none; }
+  header.top a { display: flex; align-items: center; gap: 3px; padding: 8px 9px; border-radius: var(--radius-pill);
+                 font-size: .75rem; font-weight: 500; color: var(--muted); text-decoration: none; white-space: nowrap; }
+  @media (min-width: 640px) { header.top a { padding: 8px 16px; font-size: .875rem; } header.top nav { gap: 4px; } }
+  header.top a:hover { background: var(--surface); color: var(--ink); }
+  header.top a[aria-current] { background: var(--surface); color: var(--ink); font-weight: 600; }
+
+  /* Menú hamburguesa (solo mobile) */
+  .menu-btn { display: none; }
+  @media (max-width: 767px) {
+    header.top { justify-content: flex-end; padding: 12px 16px 0; pointer-events: none; }
+    header.top > * { pointer-events: auto; }
+    .menu-btn { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; padding: 0; border: 1px solid var(--line);
+                border-radius: var(--radius-pill); background: rgb(255 255 255 / .92); backdrop-filter: blur(8px);
+                box-shadow: var(--shadow-card); font: 600 .875rem var(--font-body); color: var(--ink); cursor: pointer; }
+    .menu-btn .bars { position: relative; display: block; width: 18px; height: 12px; }
+    .menu-btn .bars i { position: absolute; left: 0; right: 0; height: 2px; border-radius: 2px; background: currentColor;
+                        transition: transform 200ms ease-out, top 200ms ease-out, opacity 150ms ease-out; }
+    .menu-btn .bars i:nth-child(1) { top: 0; }
+    .menu-btn .bars i:nth-child(2) { top: 5px; }
+    .menu-btn .bars i:nth-child(3) { top: 10px; }
+    .menu-btn[aria-expanded="true"] .bars i:nth-child(1) { top: 5px; transform: rotate(45deg); }
+    .menu-btn[aria-expanded="true"] .bars i:nth-child(2) { opacity: 0; }
+    .menu-btn[aria-expanded="true"] .bars i:nth-child(3) { top: 5px; transform: rotate(-45deg); }
+    header.top nav { display: none; position: absolute; top: calc(100% + 8px); left: 16px; right: 16px; flex-direction: column;
+                     align-items: stretch; gap: 2px; padding: 8px; overflow: visible; border-radius: 24px; }
+    header.top.open nav { display: flex; animation: fade 160ms ease-out; }
+    header.top a { padding: 14px 16px; font-size: 1rem; justify-content: space-between; }
+  }
+
+  /* Hero */
+  .hero { padding: 88px 24px 96px; }
+  @media (min-width: 768px) { .hero { padding-top: 120px; padding-bottom: 112px; } }
+  .hero h1 { max-width: 62rem; margin: 0 auto; text-align: center; font-size: var(--text-hero); line-height: 1.08; }
+  .word { display: inline-block; white-space: nowrap; }
+  .ch { display: inline-block; cursor: default; transition: color 200ms ease-out, transform 200ms ease-out; }
+  .ch:hover { transform: translateY(-.3rem); font-style: italic; }
+  .ch.v:hover { color: var(--violet); } .ch.c:hover { color: var(--coral); }
+  .lead { max-width: 40rem; margin: 32px auto 0; text-align: center; font-size: 1.069rem; line-height: 1.544;
+          color: var(--muted); animation-delay: 200ms; }
+  @media (min-width: 768px) { .lead { font-size: 1.1875rem; } }
+  .tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; animation-delay: 300ms; }
+  .hero .tags { margin-top: 40px; }
+  .tags li { display: flex; align-items: center; background: var(--lilac); border-radius: var(--radius-pill);
+             padding: 8px 16px; font-size: .875rem; font-weight: 600; }
+  @media (min-width: 768px) { .tags li { font-size: 1rem; } }
+
+  /* Projects */
+  .range { background: var(--surface); padding: 96px 24px 112px; }
+  .range .head { max-width: 42rem; margin: 0 auto; text-align: center; }
+  .badge { display: inline-block; background: var(--canvas); color: var(--violet); border-radius: var(--radius-pill);
+           padding: 6px 16px; font-size: .875rem; font-weight: 600; }
+  .range h2 { margin-top: 0; font-size: min(var(--text-section), 5.9vw); line-height: 1.08; white-space: nowrap; }
+  .projects { margin-top: 56px; display: flex; flex-direction: column; gap: 32px; }
+  .reveal { height: 100%; }
+  .card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; height: 100%; background: var(--canvas); border-radius: var(--radius-card); padding: 12px; }
+  @media (min-width: 900px) {
+    .card { grid-template-columns: 1.15fr 1fr; align-items: stretch; }
+    .projects > :nth-child(odd) .card { grid-template-columns: 1fr 1.15fr; }
+    .projects > :nth-child(odd) .card .art { order: 2; }
+  }
+  .art { position: relative; display: flex; width: 100%; aspect-ratio: 4/3; overflow: hidden;
+         border-radius: var(--radius-media); justify-content: center; }
+  @media (min-width: 900px) { .art { aspect-ratio: auto; min-height: 380px; } }
+  .art.pass { background: var(--lime); align-items: flex-end; }
+  .art.ivr { background: var(--lilac); align-items: center; }
+  .art.ds { background: var(--peach); align-items: center; }
+  .card .body { display: flex; flex-direction: column; justify-content: center; padding: 28px 16px 16px; }
+  @media (min-width: 900px) { .card .body { padding: 32px 40px; } }
+  .card .num { font-size: .875rem; font-weight: 600; color: var(--muted); }
+  .card h3 { margin-top: 8px; font-family: var(--font-display); font-size: 1.5rem; line-height: 1.2; font-weight: 600; letter-spacing: -.025em; }
+  @media (min-width: 768px) { .card h3 { font-size: 1.875rem; } }
+  .card .desc { margin-top: 14px; font-size: .95rem; line-height: 1.544; color: var(--muted); }
+  .stat { margin-top: 20px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
+  .stat b { font-family: var(--font-display); font-size: clamp(2.5rem, 5vw, 3.5rem); line-height: 1; font-weight: 600;
+            letter-spacing: -.03em; background: var(--lime); border-radius: var(--radius-pill); padding: 4px 18px 8px; }
+  .stat span { font-size: 1rem; font-weight: 600; }
+  .ctags { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .ctags li { border: 1px solid var(--line); border-radius: var(--radius-pill); padding: 4px 12px; font-size: .8125rem;
+              font-weight: 600; color: var(--ink-soft); }
+  .cta { margin-top: 28px; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; background: var(--ink); color: var(--canvas);
+         border-radius: var(--radius-pill); padding: 12px 20px; font-size: .875rem; font-weight: 600; text-decoration: none;
+         transition: transform 150ms ease-out; }
+  .cta:hover { background: var(--lime); color: var(--ink); }
+  .cta:active { transform: scale(.96); background: var(--lime-strong); color: var(--ink); }
+
+  /* Illustrations (replace with real project images when ready) */
+  .bar { height: 8px; border-radius: 99px; background: var(--line); }
+  .phone { width: min(46%, 220px); height: 84%; border: 4px solid var(--ink); border-bottom: 0; border-radius: 28px 28px 0 0;
+           background: var(--canvas); padding: 14px; display: flex; flex-direction: column; align-items: center; }
+  .phone .notch { width: 34px; height: 6px; margin-bottom: 18px; border-radius: 99px; background: var(--ink); }
+  .phone .lock { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--violet); color: #fff; margin-bottom: 16px; }
+  .phone .bar { width: 70%; margin-bottom: 8px; } .phone .bar.s { width: 45%; margin-bottom: 20px; }
+  .pin { display: flex; gap: 8px; margin-bottom: 20px; }
+  .pin i { width: 14px; height: 14px; border-radius: 50%; background: var(--ink); }
+  .pin i:nth-child(n+4) { background: var(--line); }
+  .phone .btn { width: 100%; height: 28px; border-radius: 99px; background: var(--ink); }
+  .ivr-phone { width: min(44%, 210px); background: var(--canvas); border: 4px solid var(--ink); border-radius: 28px; padding: 14px;
+               box-shadow: var(--shadow-card); }
+  .ivr-phone .call { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 6px 0 16px; padding: 8px;
+                     border-radius: 99px; background: var(--ink); color: #fff; font: 600 .875rem var(--font-display); }
+  .ivr-phone .call i { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); }
+  .opt { display: flex; align-items: center; gap: 10px; padding: 10px; margin-bottom: 8px; border-radius: 12px; background: var(--surface); }
+  .opt i { width: 22px; height: 22px; border-radius: 50%; background: var(--violet); }
+  .opt:nth-child(3) i { background: var(--coral); } .opt:nth-child(4) i { background: var(--lime-strong); }
+  .opt .bar { flex: 1; background: var(--line); }
+  .ds-board { width: 78%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .ds-board > * { border-radius: 14px; background: var(--canvas); box-shadow: var(--shadow-card); }
+  .ds-board .sw { display: flex; gap: 6px; align-items: center; justify-content: center; padding: 14px; grid-column: span 3; }
+  .ds-board .sw i { flex: 1; aspect-ratio: 1; border-radius: 50%; max-width: 44px; }
+  .ds-board .b { display: grid; place-items: center; height: 54px; }
+  .ds-board .b span { width: 60%; height: 22px; border-radius: 99px; background: var(--ink); }
+  .ds-board .b.alt span { background: var(--violet); }
+  .ds-board .b.ghost span { background: transparent; border: 2px solid var(--ink); }
+  .ds-board .inp { grid-column: span 2; display: flex; align-items: center; padding: 0 14px; height: 54px; }
+  .ds-board .inp .bar { width: 60%; }
+  .ds-board .tg { display: grid; place-items: center; height: 54px; }
+  .ds-board .tg span { width: 44px; height: 24px; border-radius: 99px; background: var(--lime-strong); position: relative; }
+  .ds-board .tg span::after { content: ""; position: absolute; right: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--ink); }
+
+  /* About */
+  .about { padding: 96px 24px; }
+  .about .inner { display: grid; gap: 48px; align-items: center; }
+  @media (min-width: 768px) { .about .inner { grid-template-columns: 1fr 1fr; gap: 64px; } }
+  .about h2 { font-size: 2.25rem; line-height: 1.2; }
+  @media (min-width: 768px) { .about h2 { font-size: 3rem; line-height: 1.05; } }
+  .about .hl { display: inline-block; background: var(--lime); border-radius: var(--radius-pill); padding: 0 .3em;
+               transition: transform 200ms ease-out; }
+  .about .hl:hover { transform: rotate(-3deg); }
+.about .bio { max-width: 34rem; font-size: 1.1875rem; line-height: 1.615; color: var(--muted); }
+  .about .bio + .bio { margin-top: 1.25em; }
+  @media (min-width: 768px) { .about .bio { font-size: 1.425rem; } }
+  .placeholder { display: flex; align-items: center; justify-content: center; aspect-ratio: 4/3; width: 100%;
+                 border: 1px dashed var(--line); border-radius: var(--radius-card); background: var(--surface); color: var(--muted); }
+  .photo { display: block; width: 100%; max-width: 26rem; height: auto; aspect-ratio: 4/5; object-fit: cover; margin: 0 auto; border-radius: var(--radius-card); }
+  .about .tags { justify-content: flex-start; margin-top: 20px; gap: 8px; animation-delay: 0ms; }
+  .about .tags li { background: var(--surface); font-size: .875rem; padding: 6px 14px; }
+
+  /* Contact */
+  .contact { padding: 64px 16px 24px; }
+  @media (min-width: 768px) { .contact { padding-left: 24px; padding-right: 24px; } }
+  .panel { max-width: 72rem; margin: 0 auto; border-radius: var(--radius-card); background: var(--ink); padding: 72px 24px; text-align: center; }
+  @media (min-width: 768px) { .panel { padding: 96px 64px; } }
+  .panel h2 { max-width: 48rem; margin: 0 auto; font-size: var(--text-section); line-height: 1.08; color: var(--canvas); }
+  .panel h2 em { display: inline-block; font-style: normal; color: var(--lime); transition: transform 200ms ease-out; }
+  .panel h2 em:hover { transform: rotate(2deg); font-style: italic; }
+  .panel .sub { max-width: 36rem; margin: 20px auto 0; font-size: 1.069rem; line-height: 1.544; color: var(--muted-on-ink); }
+  form { max-width: 32rem; margin: 40px auto 0; text-align: left; }
+  label { display: block; margin-bottom: 8px; padding: 0 20px; font-size: .875rem; font-weight: 600; color: var(--muted-on-ink); }
+  .field { display: flex; align-items: center; gap: 8px; border: 1px solid var(--ink-line); border-radius: var(--radius-pill);
+           background: var(--ink-soft); padding: 6px; }
+  .field:focus-within { border-color: var(--canvas); }
+  .field.err { border-color: var(--error); }
+  input { min-width: 0; flex: 1; background: transparent; border: 0; padding: 10px 16px; font: 1rem var(--font-body); color: var(--canvas); }
+  input::placeholder { color: rgb(185 180 194 / .6); }
+  input:focus { outline: none; }
+  .submit { flex: none; border: 0; cursor: pointer; background: var(--lime); color: var(--ink); border-radius: var(--radius-pill);
+            padding: 12px 24px; font: 600 .875rem var(--font-body); transition: transform 150ms ease-out; }
+  .submit:hover { background: var(--canvas); }
+  .submit:active { transform: scale(.96); background: var(--lime-strong); }
+  .submit:focus-visible { outline-color: var(--lime); outline-offset: 2px; }
+  .submit:disabled { cursor: wait; opacity: .7; }
+  .errmsg { margin-top: 8px; padding: 0 20px; font-size: .875rem; color: var(--error); }
+  .sent { max-width: 28rem; margin: 40px auto 0; display: flex; align-items: center; justify-content: center; gap: 12px;
+          background: var(--ink-soft); border-radius: var(--radius-pill); padding: 16px 24px; font-weight: 600; color: var(--canvas); }
+  .sent .tick { display: flex; width: 28px; height: 28px; align-items: center; justify-content: center; border-radius: 50%;
+                background: var(--lime); color: var(--ink); }
+
+  /* Mobile: descripciones a 16px */
+  @media (max-width: 767px) { .lead, .about .bio { font-size: 1rem; } }
+
+  footer { padding: 24px 24px 40px; text-align: center; font-size: .875rem; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header class="top" id="top-header">
+  <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
+  <nav id="menu" aria-label="Principal">
+    <a class="group" href="#top" aria-current="page"><span class="roll"><span>Home</span><span aria-hidden="true">Home</span></span></a>
+    <a class="group" href="#projects"><span class="roll"><span>Proyectos</span><span aria-hidden="true">Proyectos</span></span></a>
+    <a class="group" href="#about"><span class="roll"><span>Sobre mí</span><span aria-hidden="true">Sobre mí</span></span></a>
+    <a class="group" href="https://www.linkedin.com/in/valentinacontrerasa" target="_blank" rel="noreferrer"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a>
+    <a class="group" href="CV-Valentina-Contreras.pdf" target="_blank" rel="noreferrer"><span class="roll"><span>CV</span><span aria-hidden="true">CV</span></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a>
+  </nav>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section id="top" class="hero">
+    <h1 class="display rise" id="hero-title" data-text="Transformo desafíos complejos en experiencias simples e intuitivas."></h1>
+    <p class="lead rise">Soy Valentina Contreras, Product Designer con más de 4 años de experiencia en productos digitales de telecomunicaciones. Combino análisis, estrategia y criterio visual para diseñar soluciones centradas en las personas.</p>
+    <ul class="tags rise">
+      <li>UX/UI</li>
+      <li>+4 años de experiencia</li>
+      <li>Web y App</li>
+    </ul>
+  </section>
+
+  <!-- Proyectos -->
+  <section id="projects" class="range">
+    <div class="inner">
+      <div class="head reveal">
+        <h2 class="display">Proyectos seleccionados</h2>
+      </div>
+
+      <div class="projects">
+        <!-- 1 -->
+        <div class="reveal">
+          <article class="card">
+            <div class="art ivr" aria-hidden="true">
+              <div class="ivr-phone">
+                <div class="call"><i></i>103</div>
+                <div class="opt"><i></i><div class="bar"></div></div>
+                <div class="opt"><i></i><div class="bar"></div></div>
+                <div class="opt"><i></i><div class="bar"></div></div>
+              </div>
+            </div>
+            <div class="body">
+              <span class="num">01</span>
+              <h3>IVR Mi Movistar:<br>Hacia la autogestión digital</h3>
+              <p class="desc">Rediseñé la experiencia de IVR priorizando las alternativas de ayuda más utilizadas para facilitar la autogestión y reducir la dependencia del call center.</p>
+              <ul class="ctags"><li>UX Research</li><li>Autogestión</li><li>UX/UI Design</li></ul>
+              <a class="cta group" href="ivr.html"><span class="roll"><span>Revisar proyecto</span><span aria-hidden="true">Revisar proyecto</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a>
+            </div>
+          </article>
+        </div>
+
+        <!-- 2 -->
+        <div class="reveal">
+          <article class="card">
+            <div class="art pass" aria-hidden="true">
+              <div class="phone">
+                <div class="notch"></div>
+                <div class="lock"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+                <div class="bar"></div><div class="bar s"></div>
+                <div class="pin"><i></i><i></i><i></i><i></i></div>
+                <div class="btn"></div>
+              </div>
+            </div>
+            <div class="body">
+              <span class="num">02</span>
+              <h3>Movistar Pass</h3>
+              <p class="desc">Una clave de seguridad para proteger los movimientos y transacciones de clientes Movistar. Hasta la fecha, <strong>+40.000 claves creadas.</strong></p>
+              <ul class="ctags"><li>App/Web</li><li>Seguridad</li><li>UX/UI Design</li></ul>
+              <a class="cta group" href="movistar-pass.html"><span class="roll"><span>Revisar proyecto</span><span aria-hidden="true">Revisar proyecto</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a>
+            </div>
+          </article>
+        </div>
+
+        <!-- 3 -->
+        <div class="reveal">
+          <article class="card">
+            <div class="art ds" aria-hidden="true">
+              <div class="ds-board">
+                <div class="sw"><i style="background:var(--violet)"></i><i style="background:var(--ink)"></i><i style="background:var(--coral)"></i><i style="background:var(--lime)"></i><i style="background:var(--lilac)"></i></div>
+                <div class="b"><span></span></div>
+                <div class="b alt"><span></span></div>
+                <div class="b ghost"><span></span></div>
+                <div class="inp"><div class="bar"></div></div>
+                <div class="tg"><span></span></div>
+              </div>
+            </div>
+            <div class="body">
+              <span class="num">03</span>
+              <h3>Design System Movistar CL</h3>
+              <p class="desc">Formé parte de la construcción de un design system para App y Web, unificando criterios visuales y agilizando procesos de diseño y desarrollo. </p>
+              <ul class="ctags"><li>Design Systems</li><li>UI Design</li><li>Usability testing</li></ul>
+              <a class="cta group" href="design-system.html"><span class="roll"><span>Revisar proyecto</span><span aria-hidden="true">Revisar proyecto</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sobre mí -->
+  <section id="about" class="about">
+    <div class="inner">
+      <div class="reveal">
+        <p class="bio"><strong>Soy Valentina y me gusta combinar creatividad, funcionalidad y usabilidad en cada experiencia que diseño.</strong> Me motiva construir productos consistentes, compartir ideas y encontrar soluciones en equipo.</p>
+        <p class="bio">Me interesa el cine, la moda, la lectura, y disfruto aprender para potenciar mi trabajo. Fuera del diseño, me gusta entrenar, correr y salir con mis amigos.</p>
+      </div>
+      <div class="reveal" data-delay="120">
+        <img class="photo" src="img/home/valentina.webp" width="800" height="1000" alt="Retrato de Valentina Contreras" loading="lazy" decoding="async">
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section id="contact" class="contact">
+    <div class="reveal">
+      <div class="panel">
+        <h2 class="display">¿Tienes un proyecto <span style="white-space:nowrap"><em>en mente</em>?</span></h2>
+        <p class="sub">Déjame tu correo y te escribo para conversar sobre tu idea.</p>
+
+        <div id="sent" class="sent fade" role="status" hidden>
+          <span class="tick"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+          ¡Correo recibido! Te escribiré pronto.
+        </div>
+
+        <form id="form" novalidate>
+          <label for="contact-email">Correo</label>
+          <div class="field" id="field">
+            <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="nombre@empresa.com">
+            <button id="submit" class="submit group" type="submit"><span class="roll"><span>Hablemos</span><span aria-hidden="true">Hablemos</span></span></button>
+          </div>
+          <p id="contact-email-error" class="errmsg" hidden>Ingresa un correo como nombre@empresa.com</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 Valentina Contreras</footer>
+
+<script>
+  /* Hero: cada letra se vuelve cursiva y toma un color al pasar el cursor */
+  (function () {
+    const h = document.getElementById('hero-title');
+    const text = h.dataset.text;
+    h.setAttribute('aria-label', text);
+    let n = 0;
+    text.split(' ').forEach((w, wi, arr) => {
+      const word = document.createElement('span');
+      word.className = 'word';
+      word.setAttribute('aria-hidden', 'true');
+      [...w].forEach(ch => {
+        const s = document.createElement('span');
+        s.className = 'ch ' + (n++ % 2 === 0 ? 'v' : 'c');
+        s.textContent = ch;
+        word.appendChild(s);
+      });
+      h.appendChild(word);
+      if (wi < arr.length - 1) h.appendChild(document.createTextNode(' '));
+    });
+  })();
+
+  /* Reveal al hacer scroll (el contenido es visible por defecto) */
+  document.querySelectorAll('.reveal').forEach(el => {
+    if (el.getBoundingClientRect().top < innerHeight) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      el.style.animationDelay = (el.dataset.delay || 0) + 'ms';
+      el.classList.add('rise');
+      el.addEventListener('animationend', () => el.classList.remove('rise'), { once: true });
+      io.disconnect();
+    });
+    io.observe(el);
+  });
+
+  /* Menú hamburguesa (mobile) */
+  (function () {
+    const header = document.getElementById('top-header'), btn = document.getElementById('menu-btn');
+    function setOpen(open) {
+      header.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    }
+    btn.addEventListener('click', () => setOpen(!header.classList.contains('open')));
+    header.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('click', e => { if (!header.contains(e.target)) setOpen(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+    matchMedia('(min-width: 768px)').addEventListener('change', e => { if (e.matches) setOpen(false); });
+  })();
+
+  /* Navbar: marca la sección visible */
+  (function () {
+    const links = { top: 0, projects: 1, about: 2 };
+    const items = document.querySelectorAll('header.top a');
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        items.forEach(a => a.removeAttribute('aria-current'));
+        if (e.target.id in links) items[links[e.target.id]].setAttribute('aria-current', 'page');
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    ['top', 'projects', 'about'].forEach(id => spy.observe(document.getElementById(id)));
+  })();
+
+  /* Formulario de contacto. Estados: idle | error | sending | sent */
+  const form = document.getElementById('form'), input = document.getElementById('contact-email'),
+        field = document.getElementById('field'), errmsg = document.getElementById('contact-email-error'),
+        sent = document.getElementById('sent'), btn = document.getElementById('submit');
+  const btnLabel = '<span class="roll"><span>Hablemos</span><span aria-hidden="true">Hablemos</span></span>';
+
+  function setStatus(s) {
+    form.hidden = s === 'sent';
+    sent.hidden = s !== 'sent';
+    field.classList.toggle('err', s === 'error');
+    errmsg.hidden = s !== 'error';
+    input.setAttribute('aria-invalid', String(s === 'error'));
+    if (s === 'error') input.setAttribute('aria-describedby', 'contact-email-error');
+    else input.removeAttribute('aria-describedby');
+    btn.disabled = s === 'sending';
+    btn.innerHTML = s === 'sending' ? 'Enviando…' : btnLabel;
+  }
+  /* Formspree: crea un formulario en formspree.io y pega aquí tu ID (la parte final de https://formspree.io/f/XXXXXXXX) */
+  const FORMSPREE_ID = 'TU_ID_AQUI';
+  const defaultErr = errmsg.textContent;
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!/^\S+@\S+\.\S+$/.test(input.value.trim())) { errmsg.textContent = defaultErr; setStatus('error'); return; }
+    setStatus('sending');
+    try {
+      const res = await fetch('https://formspree.io/f/' + FORMSPREE_ID, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: input.value.trim() })
+      });
+      if (!res.ok) throw new Error('formspree ' + res.status);
+      setStatus('sent');
+    } catch (err) {
+      errmsg.textContent = 'No se pudo enviar. Inténtalo de nuevo en un momento.';
+      setStatus('error');
+    }
+  });
+  input.addEventListener('input', () => { if (field.classList.contains('err')) setStatus('idle'); });
+  setStatus('idle');
+</script>
+</body>
+</html>

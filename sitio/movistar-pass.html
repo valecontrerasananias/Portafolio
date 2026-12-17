@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Movistar Pass, tu clave de seguridad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;1,500;1,600&display=swap">
+<style>
+  :root {
+    --canvas: #ffffff; --surface: #f5f3f8; --line: #e7e3ec;
+    --ink: #1a1820; --ink-soft: #2d2933; --ink-line: #48434f;
+    --muted: #625d6b; --muted-on-ink: #b9b4c2;
+    --lime: #e6ff5c; --lime-strong: #d4f03a; --lilac: #ece4ff;
+    --violet: #6b3cf0; --peach: #ffe0d4; --coral: #f2552c; --error: #ff8a6b;
+    --font-display: "Poppins", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "Poppins", ui-sans-serif, system-ui, sans-serif;
+    --text-hero: clamp(1.9rem, 4.6vw, 3.9rem);
+    --text-section: clamp(1.65rem, 3.1vw, 2.6rem);
+    --radius-card: 28px; --radius-media: 20px; --radius-pill: 999px;
+    --shadow-card: 0 1px 2px rgb(26 24 32 / .04), 0 8px 24px rgb(26 24 32 / .06);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--canvas); color: var(--ink); font-family: var(--font-body);
+         line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  ::selection { background: var(--lime); }
+  h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+  ul, ol { list-style: none; }
+  a { color: inherit; }
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
+  .inner { max-width: 72rem; margin: 0 auto; }
+  .display { font-family: var(--font-display); font-weight: 600; letter-spacing: -.025em; }
+  strong { font-weight: 600; color: var(--ink); }
+  svg { flex: none; }
+  section { scroll-margin-top: 6rem; }
+  .center { text-align: center; }
+
+  /* Motion */
+  @keyframes rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  .rise { animation: rise 700ms linear backwards; }  /* referencia: secciones de vimeo.com (40 px, 1 s, lineal, escalonado de 150 ms) */
+  .fade { animation: fade 600ms ease-out backwards; }
+  @media (prefers-reduced-motion: reduce) {
+    .rise { animation-name: fade; animation-duration: 400ms; }
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+
+  /* Navbar (pastilla flotante) */
+  header.top { position: sticky; top: 0; z-index: 30; display: flex; justify-content: center; padding: 16px 8px 0; }
+  header.top nav { display: flex; align-items: center; gap: 2px; padding: 6px; max-width: 100%; overflow-x: auto;
+                   scrollbar-width: none; border: 1px solid var(--line); border-radius: var(--radius-pill);
+                   background: rgb(255 255 255 / .9); box-shadow: var(--shadow-card); backdrop-filter: blur(8px); }
+  header.top nav::-webkit-scrollbar { display: none; }
+  header.top a { display: flex; align-items: center; gap: 3px; padding: 8px 9px; border-radius: var(--radius-pill);
+                 font-size: .75rem; font-weight: 500; color: var(--muted); text-decoration: none; white-space: nowrap; }
+  @media (min-width: 640px) { header.top a { padding: 8px 16px; font-size: .875rem; } header.top nav { gap: 4px; } }
+  header.top a:hover { background: var(--surface); color: var(--ink); }
+  .menu-btn { display: none; }
+  @media (max-width: 767px) {
+    header.top { justify-content: flex-end; padding: 12px 16px 0; pointer-events: none; }
+    header.top > * { pointer-events: auto; }
+    .menu-btn { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; padding: 0; border: 1px solid var(--line);
+                border-radius: var(--radius-pill); background: rgb(255 255 255 / .92); backdrop-filter: blur(8px);
+                box-shadow: var(--shadow-card); color: var(--ink); cursor: pointer; }
+    .menu-btn .bars-i { position: relative; display: block; width: 18px; height: 12px; }
+    .menu-btn .bars-i i { position: absolute; left: 0; right: 0; height: 2px; border-radius: 2px; background: currentColor;
+                        transition: transform 200ms ease-out, top 200ms ease-out, opacity 150ms ease-out; }
+    .menu-btn .bars-i i:nth-child(1) { top: 0; }
+    .menu-btn .bars-i i:nth-child(2) { top: 5px; }
+    .menu-btn .bars-i i:nth-child(3) { top: 10px; }
+    .menu-btn[aria-expanded="true"] .bars-i i:nth-child(1) { top: 5px; transform: rotate(45deg); }
+    .menu-btn[aria-expanded="true"] .bars-i i:nth-child(2) { opacity: 0; }
+    .menu-btn[aria-expanded="true"] .bars-i i:nth-child(3) { top: 5px; transform: rotate(-45deg); }
+    header.top nav { display: none; position: absolute; top: calc(100% + 8px); left: 16px; right: 16px; flex-direction: column;
+                     align-items: stretch; gap: 2px; padding: 8px; overflow: visible; border-radius: 24px; }
+    header.top.open nav { display: flex; animation: fade 160ms ease-out; }
+    header.top a { padding: 14px 16px; font-size: 1rem; justify-content: space-between; }
+  }
+
+  /* Hero */
+  .hero { padding: 72px 24px 80px; }
+  @media (min-width: 768px) { .hero { padding-top: 96px; padding-bottom: 96px; } }
+  .tagpill { display: inline-flex; align-items: center; background: var(--lilac); border-radius: var(--radius-pill);
+             padding: 8px 16px; font-size: .875rem; font-weight: 600; }
+  .hero h1 { max-width: none; margin: 24px 0 0; text-align: left; font-size: var(--text-hero); line-height: 1.1; }
+  .word { display: inline-block; white-space: nowrap; }
+  .ch { display: inline-block; cursor: default; transition: color 200ms ease-out, transform 200ms ease-out; }
+  .ch:hover { transform: translateY(-.3rem); font-style: italic; }
+  .ch.v:hover { color: var(--violet); } .ch.c:hover { color: var(--coral); }
+  .lead { max-width: none; margin: 28px 0 0; text-align: left; font-size: 1.069rem; line-height: 1.544;
+          color: var(--muted); animation-delay: 200ms; }
+  @media (min-width: 768px) { .lead { font-size: 1.1875rem; } }
+  .meta { margin: 48px 0 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; background: var(--surface);
+          border-radius: var(--radius-card); padding: 28px; animation-delay: 300ms; }
+  @media (min-width: 768px) { .meta { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; padding: 32px 40px; } }
+  .meta dt { font-size: .8125rem; font-weight: 600; color: var(--violet); margin-bottom: 6px; }
+  .meta dd { font-size: 1rem; font-weight: 500; color: var(--ink); line-height: 1.6; }
+  .hero .reveal { margin-top: 40px; }
+  .ovwrap { margin: 56px 0 0; }
+  .ovwrap .reveal { margin-top: 0; }
+  .ov { font-size: 1.0625rem; line-height: 1.65; color: var(--muted); }
+  .ov + .ov { margin-top: 1.25em; }
+  .ov strong { font-weight: 600; color: var(--ink); }
+
+  /* Secciones */
+  .sec { padding: 88px 24px; }
+  .sec.alt { background: var(--surface); }
+  @media (min-width: 768px) { .sec { padding: 104px 24px; } }
+  .badge, .headtag .badge { display: inline-block; background: var(--lilac); color: var(--ink); border-radius: var(--radius-pill);
+           padding: 6px 16px; font-size: .875rem; font-weight: 600; }
+  .sec.alt .badge { background: var(--canvas); color: var(--violet); }
+    .sec h2 { font-size: var(--text-section); line-height: 1.12; max-width: 44rem; }
+  .copy { max-width: 46rem; margin-top: 20px; font-size: 1.0625rem; line-height: 1.65; color: var(--muted); }
+  .headtxt { margin-bottom: 0; }
+  .sub { font-size: clamp(1.25rem, 2.2vw, 1.625rem); line-height: 1.2; max-width: 44rem; }
+  .head.center { text-align: center; } .head.center h2 { margin: 0 auto; }
+  /* Ritmo vertical de cada sección */
+  .sec .inner.two { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px 32px; }
+  @media (min-width: 768px) { .sec .inner.two { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); } }
+  .tagcol { padding-top: 4px; }
+  .content { min-width: 0; }
+  .content > * + * { margin-top: 48px; }
+  .content > .tight { margin-top: 24px; }
+  .content > .iter { margin-top: 72px; }
+  .sec .inner > .next-wrap { margin-top: 48px; }
+  .iter > * + * { margin-top: 24px; }
+  .h100 { height: 100%; }
+  .grid2, .grid3 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  @media (min-width: 768px) { .grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; } .grid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } }
+
+  /* Cards */
+  .fcard { height: 100%; background: var(--canvas); border-radius: var(--radius-card); padding: 28px; box-shadow: var(--shadow-card); }
+  .sec:not(.alt) .fcard { background: var(--surface); box-shadow: none; }
+  .fcard h3 { margin-top: 24px; font-size: 1.25rem; line-height: 1.25; }
+  .fcard p { margin-top: 12px; font-size: 1rem; line-height: 1.6; color: var(--muted); }
+  .ico { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 18px; }
+  .ico.lilac { background: var(--lilac); color: var(--violet); }
+  .ico.lime { background: var(--lime); color: var(--ink); }
+  .ico.peach { background: var(--peach); color: var(--coral); }
+  .ico.violet { background: var(--violet); color: #fff; }
+  .statcard p { margin-top: 12px; font-size: 1.0625rem; color: var(--muted); }
+  .statnum { display: block; font-family: var(--font-display); font-size: clamp(1.5rem, 2.4vw, 1.875rem); line-height: 1; font-weight: 600;
+             letter-spacing: -.02em; color: var(--ink); }
+  .pillnum { display: inline-block; font-family: var(--font-display); font-size: .875rem; line-height: 1; font-weight: 600;
+             background: var(--lilac); color: var(--violet); border-radius: var(--radius-pill); padding: 8px 14px; }
+  .lesson h3 { margin-top: 20px; }
+
+  /* Barras */
+  .bars { max-width: 36rem; }
+  .brow + .brow { margin-top: 20px; }
+  .bl { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: .9375rem; font-weight: 500; }
+  .brow.hi .bl span { font-weight: 600; } .brow.hi .bl b { color: var(--violet); }
+  .bl b { font-family: var(--font-display); font-weight: 600; }
+  .track { height: 12px; border-radius: 99px; background: var(--line); overflow: hidden; }
+  .track i { display: block; height: 100%; width: 0; border-radius: 99px; background: #cfc6e8; transition: width 1s cubic-bezier(.22,1,.36,1); }
+  .brow.hi .track i { background: var(--violet); }
+  .bars.on .track i { width: var(--w); }
+  .bars.reveal:not(.rise) .track i { }
+  .note { margin-top: 20px; font-size: .8125rem; color: var(--muted); }
+  @media (prefers-reduced-motion: reduce) { .track i { width: var(--w); } }
+
+  /* Frase destacada (sin contenedor) */
+  .keyline p { max-width: 40rem; font-size: clamp(1.4rem, 2.8vw, 2.1rem); line-height: 1.2; color: var(--ink); }
+  .keyline em { font-style: normal; color: var(--violet); }
+
+  /* Ilustraciones */
+  .artbox { background: var(--lilac); border-radius: var(--radius-card); padding: 28px 16px; display: flex; justify-content: center; }
+  @media (min-width: 768px) { .artbox { padding: 48px 32px; } }
+  .art { margin: 0; }
+  .art figcaption { margin-top: 14px; text-align: center; font-size: .875rem; color: var(--muted); }
+  .tphone { width: min(100%, 260px); background: var(--canvas); border: 4px solid var(--ink); border-radius: 28px; padding: 14px; box-shadow: var(--shadow-card);
+            display: flex; flex-direction: column; gap: 8px; }
+  .tphone .app { font-size: .625rem; color: var(--muted); }
+  .tphone .ttl { font-family: var(--font-display); font-size: .8125rem; font-weight: 600; }
+  .tile { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 12px; background: var(--surface); border: 1px solid transparent; }
+  .tile i { width: 22px; height: 22px; border-radius: 50%; background: var(--violet); flex: none; }
+  .tile.dashed { background: var(--canvas); border: 1px dashed var(--ink-line); }
+  .tile.dashed i { background: var(--line); }
+  .tile div { flex: 1; min-width: 0; } .tile b { display: block; font-size: .75rem; font-weight: 600; line-height: 1.25; }
+  .tile small { font-size: .625rem; color: var(--muted); } .tile span { color: var(--muted); }
+  .tphone .foot { margin-top: 4px; font-size: .625rem; color: var(--muted); line-height: 1.4; }
+
+  .steps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; width: 100%; max-width: 62rem; }
+  @media (min-width: 768px) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .step > small { display: block; margin-bottom: 10px; font-size: .8125rem; font-weight: 600; color: var(--violet); }
+  .sc { background: var(--canvas); border-radius: 20px; padding: 18px; min-height: 230px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow-card); }
+  .sc b { font-size: .875rem; font-weight: 600; line-height: 1.3; } .sc p { font-size: .8125rem; line-height: 1.5; color: var(--muted); margin: 0; }
+  .sc .mini { margin-top: auto; font-size: .75rem; }
+  .set { display: flex; align-items: center; gap: 6px; font-size: .75rem; color: var(--muted); }
+  .pbtn { margin-top: auto; display: flex; justify-content: center; border-radius: var(--radius-pill); background: var(--lime); color: var(--ink); padding: 10px 14px; font-size: .8125rem; font-weight: 600; }
+  .pbtn.ghost { background: transparent; border: 1.5px solid var(--violet); color: var(--violet); }
+  .tog { display: flex; align-items: center; justify-content: space-between; gap: 10px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: .75rem; font-weight: 500; }
+  .tog i { position: relative; width: 34px; height: 20px; border-radius: 99px; background: var(--violet); flex: none; }
+  .tog i::after { content: ""; position: absolute; right: 3px; top: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; }
+  .okc { margin: auto 0; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+  .okc span { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--lime); color: var(--ink); }
+  .iter .ctag { display: inline-block; margin-bottom: 14px; border: 1px solid var(--ink-line); border-radius: var(--radius-pill); padding: 4px 14px; font-size: .8125rem; font-weight: 600; color: var(--ink-soft); background: var(--canvas); }
+
+  /* Listas numeradas */
+  .nlist { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  @media (min-width: 768px) { .nlist { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; } }
+  .nitem { display: flex; gap: 16px; height: 100%; background: var(--surface); border-radius: var(--radius-card); padding: 24px; }
+  .sec.alt .nitem { background: var(--canvas); box-shadow: var(--shadow-card); }
+  .nitem .n { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--lilac); color: var(--violet);
+              font-family: var(--font-display); font-size: .875rem; font-weight: 600; }
+  .nitem h4 { font-family: var(--font-display); font-size: 1.0625rem; font-weight: 600; line-height: 1.3; letter-spacing: -.01em; }
+  .nitem p { margin-top: 6px; font-size: .9375rem; line-height: 1.6; color: var(--muted); }
+
+  /* Pros y contras */
+  .pc h3 { margin-top: 0; font-size: 1.25rem; }
+  .pc h3.pos { color: var(--ink); } .pc h3.neg { color: var(--ink); }
+  .pc ul { margin-top: 20px; display: flex; flex-direction: column; gap: 14px; }
+  .pc li { display: flex; gap: 12px; font-size: .9375rem; line-height: 1.55; color: var(--muted); }
+  .mk { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; margin-top: 1px; }
+  .mk.pos { background: var(--lime); color: var(--ink); } .mk.neg { background: var(--peach); color: var(--coral); }
+  .trade { display: flex; flex-direction: column; gap: 32px; padding: 28px; }
+  @media (min-width: 768px) { .trade { padding: 40px; } }
+  .tr { display: flex; gap: 20px; align-items: flex-start; }
+  .tr h3 { margin-top: 0; } .tr .ico { flex: none; }
+  .tr p { max-width: 52rem; }
+
+  /* Placeholder */
+  .placeholder { display: flex; flex-direction: column; gap: 12px; align-items: center; justify-content: center; width: 100%; aspect-ratio: 16/8;
+                 border: 1px dashed #cfc6e8; border-radius: var(--radius-card); background: var(--surface); color: var(--muted); text-align: center; padding: 16px; font-size: .875rem; }
+  .sec.alt .placeholder { background: var(--canvas); }
+  .hero .placeholder { background: var(--surface); }
+  @media (max-width: 767px) { .placeholder { aspect-ratio: 4/3 !important; } }
+
+  /* Próximo caso (tarjeta de proyecto) */
+  .card { display: grid; grid-template-columns: minmax(0, 1fr); background: var(--canvas); border-radius: var(--radius-card); padding: 12px; box-shadow: var(--shadow-card); }
+  @media (min-width: 900px) { .card { grid-template-columns: 1.15fr 1fr; align-items: stretch; } }
+  .card .art { position: relative; display: flex; width: 100%; aspect-ratio: 4/3; border-radius: var(--radius-media); justify-content: center; align-items: center; }
+  .art.next { background: var(--lime); color: var(--ink); }
+  @media (min-width: 900px) { .card .art { aspect-ratio: auto; min-height: 340px; order: 2; } }
+  .card .body { display: flex; flex-direction: column; justify-content: center; padding: 28px 16px 16px; }
+  @media (min-width: 900px) { .card .body { padding: 32px 40px; } }
+  .card .num { font-size: .875rem; font-weight: 600; color: var(--muted); }
+  .card h3 { margin-top: 8px; font-family: var(--font-display); font-size: 1.5rem; line-height: 1.2; font-weight: 600; letter-spacing: -.025em; }
+  @media (min-width: 768px) { .card h3 { font-size: 1.875rem; } }
+  .card .desc { margin-top: 14px; font-size: .95rem; line-height: 1.544; color: var(--muted); }
+  .cta { margin-top: 28px; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; background: var(--ink); color: var(--canvas);
+         border-radius: var(--radius-pill); padding: 12px 20px; font-size: .875rem; font-weight: 600; text-decoration: none;
+         transition: transform 150ms ease-out, background 150ms ease-out, color 150ms ease-out; }
+  .cta svg { transition: transform 250ms cubic-bezier(.22,1,.36,1); }
+  .cta:hover { background: var(--lime); color: var(--ink); } .cta:hover svg { transform: translate(3px, -3px); }
+  .cta:active { transform: scale(.96); background: var(--lime-strong); color: var(--ink); }
+
+  @media (max-width: 767px) { .lead, .copy, .ov { font-size: 1rem; } }
+  /* Idioma ES | EN dentro del navbar */
+  .lang-sep { width: 1px; height: 20px; margin: 0 6px; background: var(--line); flex: none; }
+  .lang { display: flex; align-items: center; gap: 2px; }
+  .lang button { font: inherit; font-size: .75rem; font-weight: 500; letter-spacing: .02em; color: var(--muted); background: none; border: 0;
+                 padding: 8px 10px; border-radius: var(--radius-pill); cursor: pointer; }
+  .lang button:hover { background: var(--surface); color: var(--ink); }
+  .lang button[aria-pressed="true"] { background: var(--surface); color: var(--ink); font-weight: 600; }
+  @media (min-width: 640px) { .lang button { font-size: .875rem; padding: 8px 12px; } }
+  @media (max-width: 767px) {
+    .lang-sep { width: auto; height: 1px; margin: 6px 8px; align-self: stretch; }
+    .lang { padding: 2px 8px 4px; }
+    .lang button { font-size: .9375rem; padding: 10px 16px; }
+  }
+  /* Volver a proyectos (a la altura del navbar, como link de texto) */
+  .backlink { position: absolute; left: 24px; top: 16px; height: 50px; display: inline-flex; align-items: center; gap: 8px; padding: 0;
+              font-size: .875rem; font-weight: 500; color: var(--muted); text-decoration: none; transition: color 200ms ease-out; }
+  .backlink svg { transition: transform 200ms ease-out; }
+  .backlink:hover { color: var(--ink); }
+  .backlink:hover svg { transform: translateX(-3px); }
+  .backlink:focus-visible { outline: 2px solid var(--violet); outline-offset: 4px; border-radius: 6px; }
+  @media (min-width: 768px) and (max-width: 1099px) { .backlink span { display: none; } .backlink { width: 40px; justify-content: center; left: 16px; } }
+  @media (max-width: 767px) { .backlink { left: 8px; top: 12px; width: 46px; height: 46px; justify-content: center; pointer-events: auto; }
+                              .backlink span { display: none; } .backlink svg { width: 22px; height: 22px; } }
+  /* Volver arriba: flecha fija en la esquina derecha */
+  .totop { position: fixed; right: 20px; bottom: 20px; z-index: 25; width: 48px; height: 48px; display: inline-flex; align-items: center; justify-content: center;
+           color: var(--ink); background: var(--lilac); border: 0; border-radius: 50%; cursor: pointer; box-shadow: var(--shadow-card);
+           opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity 250ms ease-out, transform 250ms ease-out, background 200ms ease-out; }
+  .totop.show { opacity: 1; transform: none; pointer-events: auto; }
+  .totop.show:hover { background: var(--lime); transform: translateY(-2px); }
+  .totop:focus-visible, .lang button:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
+  footer { padding: 32px 24px 48px; text-align: center; font-size: .875rem; color: var(--muted); }
+
+  /* Imágenes y videos reales */
+  .media { display: block; width: 100%; height: auto; border-radius: var(--radius-card); background: var(--surface); }
+  video.media { object-fit: cover; }
+  .media.bare { background: none; border-radius: 0; }
+  .dbr { display: none; }
+  @media (min-width: 768px) { .dbr { display: inline; } }
+
+  /* Cards de datos: leve movimiento al pasar el cursor */
+  .statcard { transition: transform 350ms cubic-bezier(.33,0,.25,1), box-shadow 350ms cubic-bezier(.33,0,.25,1); will-change: transform; }
+  .statcard:hover { transform: translateY(-6px) scale(1.012); box-shadow: 0 2px 4px rgb(26 24 32 / .05), 0 18px 36px rgb(26 24 32 / .12); }
+  .statcard:active { transform: translateY(-2px) scale(.995); }
+  @media (prefers-reduced-motion: reduce) { .statcard:hover, .statcard:active { transform: none; } }
+
+  .nitem.only { align-items: center; }
+  .nitem.only h4 { font-size: 1.125rem; }
+
+
+  /* Movistar Pass: añadidos mínimos sobre la misma línea gráfica */
+  .nlist.stack { grid-template-columns: minmax(0, 1fr); }
+  .nlist > li { list-style: none; }
+  .placeholder b { font-weight: 600; color: var(--ink); }
+  .placeholder span { max-width: 40rem; }
+  .rtitle { font-size: .8125rem; font-weight: 600; color: var(--violet); }
+  .rrow { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+  .rrow small { font-size: .875rem; color: var(--muted); }
+  .fcard .bars { max-width: none; margin-top: 28px; }
+  .grid1 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  /* Videos recortados al teléfono, lado a lado en desktop y en una columna en mobile */
+  .vpair { align-items: start; }
+  .vpair video { max-width: 360px; margin: 0 auto; }
+  @media (min-width: 768px) { .vpair video { max-width: none; } }
+  .vsolo { max-width: 360px; margin: 0 auto; }
+  @media (min-width: 768px) { .vsolo { max-width: 440px; } }
+  /* Imágenes ampliables (tabla comparativa y taskflow) */
+  .zoomable { position: relative; display: block; width: 100%; padding-top: 0; padding-left: 0; padding-right: 0; border: 1px solid var(--line); border-radius: var(--radius-card);
+              background: #fff; overflow: hidden; cursor: zoom-in; box-shadow: var(--shadow-card); font: inherit; color: inherit; padding-bottom: 60px;
+              transition: transform 350ms cubic-bezier(.33,0,.25,1), box-shadow 350ms cubic-bezier(.33,0,.25,1); }
+  .zoomable:hover { transform: translateY(-4px); box-shadow: 0 2px 4px rgb(26 24 32 / .05), 0 18px 36px rgb(26 24 32 / .12); }
+  .zoomable:active { transform: scale(.995); }
+  .zoomable img { display: block; width: 100%; height: auto; }
+  .zbadge { position: absolute; right: 16px; bottom: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px;
+            border: 1px solid var(--line); border-radius: var(--radius-pill); background: rgb(255 255 255 / .94);
+            box-shadow: var(--shadow-card); font-size: .8125rem; font-weight: 500; color: var(--ink); }
+  .art figcaption { font-size: .8125rem; }
+  @media (min-width: 768px) { .art figcaption { font-size: .875rem; } }
+  .lb { position: fixed; inset: 0; z-index: 100; display: none; background: rgb(26 24 32 / .97); }
+  .lb.open { display: block; animation: fade 200ms ease-out; }
+  .lb::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 72px; z-index: 1; background: rgb(26 24 32 / .97); pointer-events: none; }
+  .lb-bar { position: absolute; top: 14px; right: 14px; z-index: 2; display: flex; gap: 8px; }
+  .lb-bar button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--radius-pill);
+                   background: #fff; color: var(--ink); cursor: pointer; transition: background 150ms ease-out, transform 150ms ease-out; }
+  .lb-bar button:hover:not(:disabled) { background: var(--lime); }
+  .lb-bar button:active:not(:disabled) { transform: scale(.94); }
+  .lb-bar button:disabled { opacity: .4; cursor: default; }
+  .lb-scroll { position: absolute; inset: 0; display: flex; padding: 72px 16px 24px; overflow: auto; overscroll-behavior: contain; cursor: grab; -webkit-overflow-scrolling: touch; }
+  .lb-scroll.drag { cursor: grabbing; user-select: none; }
+  .tablefig { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
+  @media (max-width: 767px) { .tablefig { border-radius: 20px; } }
+  .lb-list { flex: none; display: flex; flex-direction: column; gap: 28px; margin: auto; }
+  .lb-list img { display: block; max-width: none; height: auto; border-radius: 20px; background: #fff; cursor: zoom-in; -webkit-user-drag: none; }
+  .lb-nav { position: absolute; top: 14px; left: 14px; z-index: 2; display: flex; gap: 8px; }
+  .lb-nav button { display: grid; place-items: center; width: 40px; height: 44px; padding: 0; border: 0; border-radius: var(--radius-pill);
+                   background: rgb(255 255 255 / .16); color: #fff; font: 600 .875rem var(--font-body); cursor: pointer; transition: background 150ms ease-out, color 150ms ease-out; }
+  .lb-nav button:hover { background: rgb(255 255 255 / .32); }
+  .lb-nav button.on { background: var(--lime); color: var(--ink); }
+  /* Wireframes: dos columnas (2 x 2) en todos los tamaños */
+  .wfgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 270px)); justify-content: center; gap: 12px; align-items: start; }
+  @media (min-width: 768px) { .wfgrid { gap: 24px; } }
+  .wfimg { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow-card); background: #fff; }
+  @media (min-width: 768px) { .wfimg { border-radius: 20px; } }
+  /* Tabla comparativa un 10 % más chica en desktop */
+  @media (min-width: 768px) { .tablefig { width: 90%; margin-left: auto; margin-right: auto; } }
+  /* Cards del resumen del proyecto (sobre fondo blanco) */
+  .hero .fcard { background: var(--surface); box-shadow: none; }
+  /* Tarjeta del próximo caso sobre fondo blanco */
+  .sec:not(.alt) .card { background: var(--surface); box-shadow: none; }
+  .copy + .copy { margin-top: 16px; }
+</style>
+</head>
+<body>
+
+<header class="top" id="top-header">
+  <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span class="bars-i" aria-hidden="true"><i></i><i></i><i></i></span></button>
+  <nav id="menu" aria-label="Principal">
+    <a href="index.html"><span>Home</span></a>
+    <a href="index.html#projects"><span>Proyectos</span></a>
+    <a href="https://www.linkedin.com/in/valentinacontrerasa" target="_blank" rel="noreferrer"><span>LinkedIn</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a>
+    <a href="CV-Valentina-Contreras.pdf" target="_blank" rel="noreferrer"><span>CV</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a>
+    <span class="lang-sep" aria-hidden="true"></span>
+    <div class="lang" role="group" aria-label="Idioma"><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="es" aria-pressed="true">ES</button></div>
+  </nav>
+</header>
+
+<main>
+  <section id="top" class="hero">
+    <div class="inner">
+      <div class="hero-top">
+      <div class="rise"><span class="tagpill">Proyecto</span></div>
+      <h1 class="display rise" id="hero-title" data-text="Movistar Pass,|tu clave de seguridad"></h1>
+      <dl class="meta rise"><div><dt>Rol</dt><dd>Product Designer</dd></div><div><dt>Equipo</dt><dd>Research, Seguridad y Desarrollo</dd></div><div><dt>Plataformas</dt><dd>App Mi Movistar</dd></div><div><dt>Lanzamiento</dt><dd>2025</dd></div></dl>
+      </div>
+      <div class="reveal"><div class="placeholder" style="aspect-ratio:16/8" role="img" aria-label="Visual"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg><b>Visual</b><span>las 3 pantallas finales con la autorización al centro, y debajo una miniatura del mapa del sistema.</span></div></div>
+      <div class="ovwrap"><div class="grid3"><div class="reveal h100"><article class="fcard"><span class="ico lilac"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></span><h3 class="display">El desafío</h3><p>Ante situaciones de fraude y contrataciones no reconocidas, la app Mi Movistar necesitaba incorporar un mecanismo que permitiera a sus clientes proteger sus cuentas y tener mayor control sobre las transacciones y movimientos realizados.</p></article></div><div class="reveal h100" data-delay="150"><article class="fcard"><span class="ico lilac"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z"/><path d="m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18"/><path d="m2.3 2.3 7.286 7.286"/><circle cx="11" cy="11" r="2"/></svg></span><h3 class="display">Mi rol</h3><p>Como Product Designer, estuve a cargo del diseño de los flujos e interfaces de Movistar Pass. Trabajé junto a Research, Seguridad y Desarrollo para definir casos y resolver nuevas casuísticas.</p></article></div><div class="reveal h100" data-delay="300"><article class="fcard"><span class="ico lilac"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg></span><h3 class="display">La solución</h3><p>Diseñamos una experiencia para que los clientes creen una clave de seguridad y la usen para autorizar o rechazar movimientos, incluyendo los flujos para recuperarla, cambiarla y vincularla a un equipo nuevo.</p></article></div></div></div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="inner two">
+      <div class="reveal tagcol"><span class="badge">Contexto</span></div>
+      <div class="content">
+<div class="reveal headtxt" data-delay="150"><h2 class="display">¿Cómo nace Movistar Pass?</h2><p class="copy"><strong>Ante situaciones de fraude y contrataciones no reconocidas,</strong> Movistar buscaba incorporar un mecanismo de seguridad que permitiera a sus clientes tener mayor control sobre los movimientos realizados con sus cuentas en la App.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec alt">
+    <div class="inner two">
+      <div class="reveal tagcol"><span class="badge">Research</span></div>
+      <div class="content">
+<div class="reveal headtxt" data-delay="150"><h2 class="display">Revisar referencias</h2><p class="copy">Antes de diseñar, <strong>el equipo de Research realizó un benchmark de seis aplicaciones</strong> financieras con claves de seguridad propias: OnePay, FPay, BciPass, MiPass BCH, TuPass y SantanderPass.</p><p class="copy">El análisis se centró en: <strong>confirmación de la clave, su visualización y los requisitos para crearla.</strong></p><p class="copy"><strong>A partir de esta revisión, Research recomendó un ingreso único de clave</strong>, acompañado de buenas prácticas de visualización y comunicación de requisitos.</p></div>
+<div class="reveal"><figure class="art"><img class="tablefig" src="img/pass/movistar-pass-tabla-comparativa.webp" alt="Tabla comparativa de las seis apps financieras (OnePay, FPay, BciPass, MiPass BCH, TuPass y SantanderPass) según doble ingreso de clave, visualización de la clave, tipo de clave e indicación gráfica de su largo." width="1106" height="679" loading="lazy" decoding="async"><figcaption>Tabla comparativa</figcaption></figure></div>
+
+      </div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="inner two">
+      <div class="reveal tagcol"><span class="badge">Wireframes</span></div>
+      <div class="content">
+<div class="reveal headtxt" data-delay="150"><h2 class="display">Mis primeros pasos</h2><p class="copy">El proyecto partió con la idea de crear una clave de seguridad que permitiera autorizar transacciones dentro de la App y consultar su historial.</p><p class="copy">A partir de esta primera conversación con Desarrollo, elaboré los primeros wireframes para explorar cómo integrar esta funcionalidad en la App. Sin embargo, a medida que avanzaba el diseño, comenzaron a surgir escenarios que no se habían contemplado inicialmente y que ampliarían la complejidad del proyecto.</p></div>
+<div class="wfgrid"><div class="reveal h100"><img class="wfimg" src="img/pass/movistar-pass-wireframe-crear-clave.webp" alt="Wireframe de la pantalla Crear Movistar Pass, paso 2 de 2: un campo para ingresar una contraseña de 6 números, con la opción Ocultar, y el botón Crear Pass." width="361" height="760" loading="lazy" decoding="async"></div><div class="reveal h100"><img class="wfimg" src="img/pass/movistar-pass-wireframe-exito.webp" alt="Wireframe de la pantalla de éxito: “Creaste exitosamente tu pass”, con los botones Ir a Movistar Pass y Volver a Resumen." width="361" height="760" loading="lazy" decoding="async"></div><div class="reveal h100"><img class="wfimg" src="img/pass/movistar-pass-wireframe-seccion-sin-activar.webp" alt="Wireframe de la sección Movistar Pass sin activar: la opción Activar Movistar Pass y el mensaje “Aún no has activado tu Movistar Pass”." width="361" height="760" loading="lazy" decoding="async"></div><div class="reveal h100"><img class="wfimg" src="img/pass/movistar-pass-wireframe-seccion-activada.webp" alt="Wireframe de la sección Movistar Pass activada: opciones para desvincular y cambiar el Pass, y la actividad con movimientos aprobados y rechazados." width="361" height="1031" loading="lazy" decoding="async"></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec alt">
+    <div class="inner two">
+      <div class="reveal tagcol"><span class="badge">Taskflows</span></div>
+      <div class="content">
+<div class="reveal headtxt" data-delay="150"><h2 class="display">Lo que me ayudó a ordenar la complejidad</h2><p class="copy">Durante el diseño surgieron nuevas casuísticas que no habían sido contempladas inicialmente. Para abordarlas, <strong>realicé diagramas de flujo que me ayudaron a visualizar recorridos y definir las pantallas necesarias.</strong></p></div>
+<div class="reveal"><figure class="art"><button class="zoomable" type="button" data-lightbox data-gallery='[{"src": "img/pass/movistar-pass-taskflow-1.webp", "w": 4000, "h": 1382, "label": "Creación de Movistar Pass", "alt": "Taskflow 1. Creación Movistar Pass: diagrama de flujo desde que el usuario quiere crear su Movistar Pass en la app hasta el fin del flujo, con pantallas, decisiones y validaciones."}, {"src": "img/pass/movistar-pass-taskflow-2.webp", "w": 4000, "h": 1254, "label": "Cambio de Movistar Pass", "alt": "Taskflow 2. Cambio de Movistar Pass: diagrama de flujo desde que el usuario quiere cambiar su Movistar Pass hasta el fin del flujo, con validación de la clave actual y de la nueva."}, {"src": "img/pass/movistar-pass-taskflow-3.webp", "w": 4000, "h": 1292, "label": "Recuperar clave (olvidé mi Movistar pass)", "alt": "Taskflow 3. Recuperar clave (olvidé mi Movistar pass): diagrama de flujo desde que el usuario olvidó su Movistar Pass y quiere recuperarla, con verificación de identidad y creación de una nueva clave."}, {"src": "img/pass/movistar-pass-taskflow-4.webp", "w": 4000, "h": 1390, "label": "Desvincular Movistar Pass en SVR (clientes que ya lo tienen habilitado)", "alt": "Taskflow 4. Desvincular Movistar Pass en SVR (clientes que ya lo tienen habilitado): diagrama de flujo desde que el usuario quiere desvincular su Movistar Pass en la SVR hasta el fin del flujo."}]' aria-label="Ver los taskflows ampliados"><img src="img/pass/movistar-pass-taskflow.webp" alt="Vista previa del taskflow de creación de Movistar Pass. Al ampliar se ven los cuatro taskflows: creación, cambio, recuperación y desvinculación de la clave." width="2000" height="633" loading="lazy" decoding="async"><span class="zbadge" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>Ampliar</span></button></figure></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="inner two">
+      <div class="reveal tagcol"><span class="badge">Solución</span></div>
+      <div class="content">
+<div class="reveal headtxt" data-delay="150"><h2 class="display">Una nueva experiencia de seguridad</h2></div>
+<div class="reveal"><h3 class="display sub">Pantalla principal</h3><p class="copy">Se explica qué es Movistar Pass, cómo funciona y a qué dispositivo quedará vinculada la clave.</p></div>
+<div class="reveal"><img class="media bare vsolo" src="img/pass/movistar-pass-pantalla-principal.webp" alt="Pantalla principal de Movistar Pass: “Movistar Pass, tu nueva clave de seguridad”, con el dispositivo al que se vinculará la clave y el botón Comienza." width="680" height="1120" loading="lazy" decoding="async"></div>
+<div class="reveal"><h3 class="display sub">Creación de la clave</h3><p class="copy">De los hallazgos del benchmark e investigación a las decisiones de diseño.</p></div>
+<div class="reveal"><video class="media bare vsolo" data-webm="img/pass/movistar-pass-creacion-clave.webm" src="img/pass/movistar-pass-creacion-clave.mp4" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Flujo de creación de la clave: ingreso único con opción de mostrar u ocultar la clave, validación en tiempo real de los requisitos y teclado numérico" width="560" height="900"></video></div>
+<ol class="nlist tight"><li class="reveal h100"><div class="nitem"><span class="n">01</span><div><h4>Simplificar sin perder control</h4><p>Eliminé el segundo ingreso de la clave para reducir pasos innecesarios, incorporando la opción de mostrarla u ocultarla.</p></div></div></li><li class="reveal h100" data-delay="90"><div class="nitem"><span class="n">02</span><div><h4>Prevenir errores durante el ingreso</h4><p>Incorporé una validación en tiempo real de los requisitos definidos por Seguridad: seis dígitos numéricos, sin números iguales ni consecutivos.</p></div></div></li></ol>
+<div class="reveal"><h3 class="display sub">Sección Movistar Pass</h3><p class="copy">Desde el dispositivo vinculado a Movistar Pass, el cliente puede cambiar o recuperar su clave y consultar el historial de transacciones autorizadas, rechazadas o pendientes.</p></div>
+<div class="grid2 vpair"><div class="reveal h100"><figure class="art"><video class="media bare vcrop" data-webm="img/pass/movistar-pass-sin-movimientos.webm" src="img/pass/movistar-pass-sin-movimientos.mp4" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Sección Movistar Pass sin movimientos" width="640" height="876"></video><figcaption>Sección sin historial</figcaption></figure></div><div class="reveal h100"><figure class="art"><video class="media bare vcrop" data-webm="img/pass/movistar-pass-con-movimientos.webm" src="img/pass/movistar-pass-con-movimientos.mp4" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Sección Movistar Pass con historial de movimientos y una solicitud pendiente" width="640" height="876"></video><figcaption>Sección con historial</figcaption></figure></div></div>
+<div class="reveal"><h3 class="display sub">Gestión de movimientos y transacciones</h3><p class="copy">Ante cualquier movimiento o transacción asociada al RUT, el titular recibe una solicitud con el detalle de la solicitud para autorizarla o rechazarla.</p></div>
+<div class="reveal"><video class="media bare vsolo" data-webm="img/pass/movistar-pass-gestion-movimientos.webm" src="img/pass/movistar-pass-gestion-movimientos.mp4" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Flujo de gestión de movimientos y transacciones: solicitud de autorización con el detalle de la transacción" width="680" height="1120"></video></div>
+<div class="reveal"><h3 class="display sub">No reconozco este movimiento</h3><p class="copy">Si el titular recibe una solicitud de una transacción que no reconoce, puede rechazarla para evitar que se concrete y proteger su cuenta frente a posibles fraudes.</p></div>
+<div class="reveal"><video class="media bare vsolo" data-webm="img/pass/movistar-pass-no-reconozco.webm" src="img/pass/movistar-pass-no-reconozco.mp4" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Flujo “No reconozco este movimiento”: rechazo de una solicitud desconocida" width="680" height="1120"></video></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec alt">
+    <div class="inner two">
+      <div class="reveal tagcol"><span class="badge">Restricciones técnicas</span></div>
+      <div class="content">
+<div class="reveal headtxt" data-delay="150"><h2 class="display">Adaptar el diseño</h2><p class="copy">Inicialmente, diseñé el cambio de clave en una sola pantalla, solicitando la clave actual y la nueva. Sin embargo, <strong>las APIs no permitían validar ambos campos de forma simultánea.</strong></p><p class="copy">Para resolver esta limitación, <strong>dividí el flujo en dos pasos consecutivos: primero validar la clave actual y luego crear la nueva.</strong> De esta manera, adapté la experiencia a los requerimientos técnicos, manteniendo un recorrido claro y guiado para el usuario.</p></div>
+<div class="reveal"><video class="media bare vsolo" data-webm="img/pass/movistar-pass-cambio-clave.webm" src="img/pass/movistar-pass-cambio-clave.mp4" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Flujo de cambio de clave en dos pasos: primero se valida la clave actual y luego se crea la nueva" width="560" height="900"></video></div>
+<div class="reveal"><h3 class="display sub">Otra casuística: desvinculación de Movistar Pass</h3><p class="copy">El flujo de desvinculación también requirió ajustes. Al desvincular Movistar Pass de un equipo, la clave se perdía; para volver a vincularla, incluso en ese mismo equipo, era necesario pasar nuevamente por el proceso de creación.</p></div>
+<div class="reveal"><video class="media bare vsolo" data-webm="img/pass/movistar-pass-desvincular-clave.webm" src="img/pass/movistar-pass-desvincular-clave.mp4" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Flujo de desvinculación de Movistar Pass" width="560" height="900"></video></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="inner two">
+      <div class="reveal tagcol"><span class="badge">Resultados</span></div>
+      <div class="content">
+<div class="reveal headtxt" data-delay="150"><h2 class="display">Del lanzamiento a la evolución de su uso</h2><p class="copy">Movistar Pass se lanzó a mediados de 2025, acompañado de campañas para incentivar la creación de la clave y comunicar sus beneficios. Las métricas corresponden a dos periodos: julio–diciembre 2025 y abril–septiembre 2026.</p></div>
+<div class="reveal"><p class="note" style="margin-top:0">Comparación de dos periodos de 6 meses: jul–dic 2025 y abr–sep 2026</p></div><div class="grid2 tight"><div class="reveal h100"><article class="fcard statcard"><span class="rtitle">Creaciones de Movistar Pass</span><div class="rrow"><b class="statnum">21.807</b><span class="pillnum">+6,0%</span><small>vs. jul–dic 2025</small></div><div class="bars"><div class="brow"><div class="bl"><span>2025</span><b>20.569</b></div><div class="track"><i style="--w:94.3%;transition-delay:0ms"></i></div></div><div class="brow hi"><div class="bl"><span>2026</span><b>21.807</b></div><div class="track"><i style="--w:100%;transition-delay:120ms"></i></div></div></div></article></div><div class="reveal h100" data-delay="150"><article class="fcard statcard"><span class="rtitle">Autorizaciones de transacciones</span><div class="rrow"><b class="statnum">8.567</b><span class="pillnum">+120,3%</span><small>vs. jul–dic 2025</small></div><div class="bars"><div class="brow"><div class="bl"><span>2025</span><b>3.889</b></div><div class="track"><i style="--w:45.4%;transition-delay:0ms"></i></div></div><div class="brow hi"><div class="bl"><span>2026</span><b>8.567</b></div><div class="track"><i style="--w:100%;transition-delay:120ms"></i></div></div></div></article></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec alt" id="aprendizajes">
+    <div class="inner two">
+      <div class="reveal tagcol"><span class="badge">Aprendizajes</span></div>
+      <div class="content">
+<div class="reveal headtxt" data-delay="150"><h2 class="display">Un proyecto que fortaleció mi proceso de diseño</h2></div><div class="grid1"><div class="reveal h100"><article class="fcard lesson"><span class="pillnum small">01</span><h3 class="display">Estructurar mejor la complejidad.</h3><p>Aprendí a organizar escenarios mediante diagramas de flujo para comprender los recorridos y definir las pantallas necesarias.</p></article></div><div class="reveal h100" data-delay="150"><article class="fcard lesson"><span class="pillnum small">02</span><h3 class="display">Colaborar desde etapas tempranas.</h3><p>Fortalecí mi comunicación con desarrollo, organizando reuniones para resolver dudas, además de pedir feedback a mi equipo.</p></article></div><div class="reveal h100" data-delay="300"><article class="fcard lesson"><span class="pillnum small">03</span><h3 class="display">Fundamentar mis decisiones de diseño.</h3><p>Aprendí a respaldar mis propuestas con investigación, benchmarks y buenas prácticas.</p></article></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec" id="siguiente">
+    <div class="inner">
+      <div class="head reveal center"><h2 class="display">Próximo proyecto</h2></div>
+      <div class="next-wrap"><div class="reveal"><article class="card">
+          <div class="art next"><img class="cover" src="img/ivr/ivr-portada.webp" width="1600" height="1200" alt="Pantallas del rediseño del IVR" loading="lazy" decoding="async"></div>
+          <div class="body">
+            <span class="num">Movistar | 2024</span>
+            <h3>IVR Mi Movistar</h3>
+            <p class="desc">Hacia la autogestión digital.</p>
+            <a class="cta" href="ivr.html"><span>Revisar proyecto</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a>
+          </div>
+        </article></div></div>
+    </div>
+  </section>
+</main>
+
+<button type="button" class="totop" id="totop" aria-label="Volver arriba"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button>
+<footer>Valentina Contreras © 2026</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Taskflows ampliados" aria-hidden="true">
+  <div class="lb-bar">
+    <button type="button" data-z="out" aria-label="Alejar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+    <button type="button" data-z="in" aria-label="Acercar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+    <button type="button" data-z="close" aria-label="Cerrar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="lb-nav" role="group" aria-label="Taskflows"></div>
+  <div class="lb-scroll"><div class="lb-list"></div></div>
+</div>
+
+<script>
+  /* Hero: cada letra se vuelve cursiva y toma un color al pasar el cursor */
+  (function () {
+    const h = document.getElementById('hero-title');
+    function render() {
+    h.textContent = '';
+    const lines = h.dataset.text.split('|');
+    h.setAttribute('aria-label', lines.join(' '));
+    let n = 0;
+    lines.forEach((line, li) => {
+      line.split(' ').forEach((w, wi, arr) => {
+        const word = document.createElement('span');
+        word.className = 'word';
+        word.setAttribute('aria-hidden', 'true');
+        [...w].forEach(ch => {
+          const s = document.createElement('span');
+          s.className = 'ch ' + (n++ % 2 === 0 ? 'v' : 'c');
+          s.textContent = ch;
+          word.appendChild(s);
+        });
+        h.appendChild(word);
+        if (wi < arr.length - 1) h.appendChild(document.createTextNode(' '));
+      });
+      /* salto de línea solo en desktop; en mobile queda un espacio */
+      if (li < lines.length - 1) {
+        h.appendChild(document.createTextNode(' '));
+        const br = document.createElement('br');
+        br.className = 'dbr';
+        h.appendChild(br);
+      }
+    });
+    }
+    render();
+    window.renderHero = render;
+  })();
+
+  /* Reveal al hacer scroll (el contenido es visible por defecto) */
+  document.querySelectorAll('.reveal').forEach(el => {
+    const show = () => {
+      el.style.animationDelay = (el.dataset.delay || 0) + 'ms';
+      el.classList.add('rise');
+      el.addEventListener('animationend', () => el.classList.remove('rise'), { once: true });
+      el.querySelectorAll('.bars').forEach(b => b.classList.add('on'));
+      if (el.classList.contains('bars')) el.classList.add('on');
+    };
+    if (el.getBoundingClientRect().top < innerHeight) {
+      if (el.classList.contains('bars')) el.classList.add('on');
+      return;
+    }
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      show();
+      io.disconnect();
+    }, { threshold: .12, rootMargin: '0px 0px -6% 0px' });
+    io.observe(el);
+  });
+
+  /* Menú hamburguesa (mobile) */
+  (function () {
+    const header = document.getElementById('top-header'), btn = document.getElementById('menu-btn');
+    function setOpen(open) {
+      header.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      const en = document.documentElement.lang === 'en';
+      btn.setAttribute('aria-label', open ? (en ? 'Close menu' : 'Cerrar menú') : (en ? 'Open menu' : 'Abrir menú'));
+    }
+    btn.addEventListener('click', () => setOpen(!header.classList.contains('open')));
+    header.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('click', e => { if (!header.contains(e.target)) setOpen(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+    matchMedia('(min-width: 768px)').addEventListener('change', e => { if (e.matches) setOpen(false); });
+  })();
+
+
+  /* Idioma ES | EN */
+  (function () {
+    const EN = {"Home": "Home", "Proyectos": "Projects", "Proyecto": "Project", "Volver a proyectos": "Back to projects", "Rol": "Role", "Equipo": "Team", "Research, Seguridad y Desarrollo": "Research, Security and Development", "Plataformas": "Platforms", "App Mi Movistar": "Mi Movistar app", "Lanzamiento": "Launch", "las 3 pantallas finales con la autorización al centro, y debajo una miniatura del mapa del sistema.": "the 3 final screens with the authorization in the center, and below it a thumbnail of the system map.", "El desafío": "The challenge", "Ante situaciones de fraude y contrataciones no reconocidas, la app Mi Movistar necesitaba incorporar un mecanismo que permitiera a sus clientes proteger sus cuentas y tener mayor control sobre las transacciones y movimientos realizados.": "In the face of fraud and unrecognized plan purchases, the Mi Movistar app needed a mechanism that would let customers protect their accounts and have more control over the transactions and activity made on them.", "Mi rol": "My role", "Como Product Designer, estuve a cargo del diseño de los flujos e interfaces de Movistar Pass. Trabajé junto a Research, Seguridad y Desarrollo para definir casos y resolver nuevas casuísticas.": "As Product Designer, I was in charge of designing the flows and interfaces of Movistar Pass. I worked with Research, Security and Development to define cases and solve new cases.", "La solución": "The solution", "Diseñamos una experiencia para que los clientes creen una clave de seguridad y la usen para autorizar o rechazar movimientos, incluyendo los flujos para recuperarla, cambiarla y vincularla a un equipo nuevo.": "We designed an experience for customers to create a security key and use it to authorize or reject transactions, including the flows to recover it, change it and link it to a new device.", "Contexto": "Context", "¿Cómo nace Movistar Pass?": "How was Movistar Pass born?", "Ante situaciones de fraude y contrataciones no reconocidas,": "In the face of fraud and unrecognized plan purchases,", "Movistar buscaba incorporar un mecanismo de seguridad que permitiera a sus clientes tener mayor control sobre los movimientos realizados con sus cuentas en la App.": "Movistar wanted to add a security mechanism that would give customers more control over the activity made with their accounts in the app.", "Research": "Research", "Revisar referencias": "Reviewing references", "Antes de diseñar,": "Before designing,", "el equipo de Research realizó un benchmark de seis aplicaciones": "the Research team ran a benchmark of six financial", "financieras con claves de seguridad propias: OnePay, FPay, BciPass, MiPass BCH, TuPass y SantanderPass.": "apps with their own security keys: OnePay, FPay, BciPass, MiPass BCH, TuPass and SantanderPass.", "El análisis se centró en:": "The analysis focused on:", "confirmación de la clave, su visualización y los requisitos para crearla.": "key confirmation, how the key is displayed, and the requirements to create it.", "A partir de esta revisión, Research recomendó un ingreso único de clave": "Based on this review, Research recommended a single key entry", ", acompañado de buenas prácticas de visualización y comunicación de requisitos.": ", along with good practices for displaying the key and communicating requirements.", "Tabla comparativa": "Comparison table", "Wireframes": "Wireframes", "Mis primeros pasos": "My first steps", "El proyecto partió con la idea de crear una clave de seguridad que permitiera autorizar transacciones dentro de la App y consultar su historial.": "The project started with the idea of creating a security key to authorize transactions inside the app and check their history.", "A partir de esta primera conversación con Desarrollo, elaboré los primeros wireframes para explorar cómo integrar esta funcionalidad en la App. Sin embargo, a medida que avanzaba el diseño, comenzaron a surgir escenarios que no se habían contemplado inicialmente y que ampliarían la complejidad del proyecto.": "After this first conversation with Development, I created the first wireframes to explore how to integrate this functionality into the app. However, as the design progressed, scenarios that had not been considered at first began to appear and would increase the project's complexity.", "Taskflows": "Taskflows", "Lo que me ayudó a ordenar la complejidad": "What helped me organize the complexity", "Durante el diseño surgieron nuevas casuísticas que no habían sido contempladas inicialmente. Para abordarlas,": "During the design, new cases appeared that had not been considered initially. To address them,", "realicé diagramas de flujo que me ayudaron a visualizar recorridos y definir las pantallas necesarias.": "I made flow diagrams that helped me visualize journeys and define the screens needed.", "Ampliar": "Enlarge", "Solución": "Solution", "Una nueva experiencia de seguridad": "A new security experience", "Pantalla principal": "Main screen", "Se explica qué es Movistar Pass, cómo funciona y a qué dispositivo quedará vinculada la clave.": "It explains what Movistar Pass is, how it works and which device the key will be linked to.", "Creación de la clave": "Creating the key", "De los hallazgos del benchmark e investigación a las decisiones de diseño.": "From the benchmark and research findings to design decisions.", "Simplificar sin perder control": "Simplify without losing control", "Eliminé el segundo ingreso de la clave para reducir pasos innecesarios, incorporando la opción de mostrarla u ocultarla.": "I removed the second key entry to cut unnecessary steps, adding the option to show or hide the key.", "Prevenir errores durante el ingreso": "Prevent errors during entry", "Incorporé una validación en tiempo real de los requisitos definidos por Seguridad: seis dígitos numéricos, sin números iguales ni consecutivos.": "I added real-time validation of the requirements set by Security: six numeric digits, with no repeated or consecutive numbers.", "Sección Movistar Pass": "Movistar Pass section", "Desde el dispositivo vinculado a Movistar Pass, el cliente puede cambiar o recuperar su clave y consultar el historial de transacciones autorizadas, rechazadas o pendientes.": "From the device linked to Movistar Pass, the customer can change or recover their key and check the history of authorized, rejected or pending transactions.", "Sección sin historial": "Section without history", "Sección con historial": "Section with history", "Gestión de movimientos y transacciones": "Managing transactions and activity", "Ante cualquier movimiento o transacción asociada al RUT, el titular recibe una solicitud con el detalle de la solicitud para autorizarla o rechazarla.": "For any transaction or activity associated with the RUT, the account holder receives a request with its details to authorize or reject it.", "No reconozco este movimiento": "I don't recognize this transaction", "Si el titular recibe una solicitud de una transacción que no reconoce, puede rechazarla para evitar que se concrete y proteger su cuenta frente a posibles fraudes.": "If the account holder receives a request for a transaction they don't recognize, they can reject it to prevent it from going through and protect their account from possible fraud.", "Restricciones técnicas": "Technical constraints", "Adaptar el diseño": "Adapting the design", "Inicialmente, diseñé el cambio de clave en una sola pantalla, solicitando la clave actual y la nueva. Sin embargo,": "Initially, I designed the key change on a single screen, asking for the current key and the new one. However,", "las APIs no permitían validar ambos campos de forma simultánea.": "the APIs could not validate both fields at the same time.", "Para resolver esta limitación,": "To solve this limitation,", "dividí el flujo en dos pasos consecutivos: primero validar la clave actual y luego crear la nueva.": "I split the flow into two consecutive steps: first validate the current key, then create the new one.", "De esta manera, adapté la experiencia a los requerimientos técnicos, manteniendo un recorrido claro y guiado para el usuario.": "This way, I adapted the experience to the technical requirements while keeping a clear, guided journey for the user.", "Otra casuística: desvinculación de Movistar Pass": "Another case: unlinking Movistar Pass", "El flujo de desvinculación también requirió ajustes. Al desvincular Movistar Pass de un equipo, la clave se perdía; para volver a vincularla, incluso en ese mismo equipo, era necesario pasar nuevamente por el proceso de creación.": "The unlinking flow also needed adjustments. When Movistar Pass was unlinked from a device, the key was lost; to link it again, even on the same device, the user had to go through the creation process again.", "Resultados": "Results", "Del lanzamiento a la evolución de su uso": "From launch to the evolution of its use", "Movistar Pass se lanzó a mediados de 2025, acompañado de campañas para incentivar la creación de la clave y comunicar sus beneficios. Las métricas corresponden a dos periodos: julio–diciembre 2025 y abril–septiembre 2026.": "Movistar Pass launched in mid-2025, backed by campaigns to encourage key creation and communicate its benefits. The metrics cover two periods: July–December 2025 and April–September 2026.", "Comparación de dos periodos de 6 meses: jul–dic 2025 y abr–sep 2026": "Comparison of two 6-month periods: Jul–Dec 2025 and Apr–Sep 2026", "Creaciones de Movistar Pass": "Movistar Pass creations", "vs. jul–dic 2025": "vs. Jul–Dec 2025", "Autorizaciones de transacciones": "Transaction authorizations", "Aprendizajes": "Learnings", "Un proyecto que fortaleció mi proceso de diseño": "A project that strengthened my design process", "Estructurar mejor la complejidad.": "Structure complexity better.", "Aprendí a organizar escenarios mediante diagramas de flujo para comprender los recorridos y definir las pantallas necesarias.": "I learned to organize scenarios through flow diagrams to understand journeys and define the screens needed.", "Colaborar desde etapas tempranas.": "Collaborate from early stages.", "Fortalecí mi comunicación con desarrollo, organizando reuniones para resolver dudas, además de pedir feedback a mi equipo.": "I strengthened my communication with development by organizing meetings to resolve questions, and by asking my team for feedback.", "Fundamentar mis decisiones de diseño.": "Back up my design decisions.", "Aprendí a respaldar mis propuestas con investigación, benchmarks y buenas prácticas.": "I learned to support my proposals with research, benchmarks and good practices.", "Próximo proyecto": "Next project", "Título del próximo caso de estudio": "Next case study title", "Breve descripción del proyecto en una o dos líneas.": "Short description of the project in one or two lines.", "Ver caso de estudio": "View case study", "Volver arriba": "Back to top", "Empresa | 2024": "Company | 2024", "Abrir menú": "Open menu", "Cerrar menú": "Close menu", "Principal": "Main", "Idioma": "Language", "Alejar": "Zoom out", "Acercar": "Zoom in", "Cerrar": "Close", "Taskflows ampliados": "Enlarged taskflows", "Ver los taskflows ampliados": "View the enlarged taskflows", "Tabla comparativa de las seis apps financieras (OnePay, FPay, BciPass, MiPass BCH, TuPass y SantanderPass) según doble ingreso de clave, visualización de la clave, tipo de clave e indicación gráfica de su largo.": "Comparison table of the six financial apps (OnePay, FPay, BciPass, MiPass BCH, TuPass and SantanderPass) by double key entry, key display, key type and a visual indicator of its length.", "Wireframe de la pantalla Crear Movistar Pass, paso 2 de 2: un campo para ingresar una contraseña de 6 números, con la opción Ocultar, y el botón Crear Pass.": "Wireframe of the Create Movistar Pass screen, step 2 of 2: a field to enter a 6-digit password, with a Hide option, and the Create Pass button.", "Wireframe de la pantalla de éxito: “Creaste exitosamente tu pass”, con los botones Ir a Movistar Pass y Volver a Resumen.": "Wireframe of the success screen: “You successfully created your pass”, with the buttons Go to Movistar Pass and Back to Summary.", "Wireframe de la sección Movistar Pass sin activar: la opción Activar Movistar Pass y el mensaje “Aún no has activado tu Movistar Pass”.": "Wireframe of the inactive Movistar Pass section: the Activate Movistar Pass option and the message “You haven't activated your Movistar Pass yet”.", "Wireframe de la sección Movistar Pass activada: opciones para desvincular y cambiar el Pass, y la actividad con movimientos aprobados y rechazados.": "Wireframe of the active Movistar Pass section: options to unlink and change the Pass, and the activity with approved and rejected transactions.", "Vista previa del taskflow de creación de Movistar Pass. Al ampliar se ven los cuatro taskflows: creación, cambio, recuperación y desvinculación de la clave.": "Preview of the Movistar Pass creation taskflow. When enlarged, the four taskflows are shown: creating, changing, recovering and unlinking the key.", "Pantalla principal de Movistar Pass: “Movistar Pass, tu nueva clave de seguridad”, con el dispositivo al que se vinculará la clave y el botón Comienza.": "Movistar Pass main screen: “Movistar Pass, your new security key”, with the device the key will be linked to and the Start button.", "Flujo de creación de la clave: ingreso único con opción de mostrar u ocultar la clave, validación en tiempo real de los requisitos y teclado numérico": "Key creation flow: single entry with an option to show or hide the key, real-time validation of the requirements and a numeric keypad", "Sección Movistar Pass sin movimientos": "Movistar Pass section with no activity", "Sección Movistar Pass con historial de movimientos y una solicitud pendiente": "Movistar Pass section with activity history and a pending request", "Flujo de gestión de movimientos y transacciones: solicitud de autorización con el detalle de la transacción": "Transaction management flow: authorization request with the transaction details", "Flujo “No reconozco este movimiento”: rechazo de una solicitud desconocida": "“I don't recognize this transaction” flow: rejecting an unknown request", "Flujo de cambio de clave en dos pasos: primero se valida la clave actual y luego se crea la nueva": "Two-step key change flow: first the current key is validated, then the new one is created", "Flujo de desvinculación de Movistar Pass": "Movistar Pass unlinking flow", "Visual": "Visual", "Movistar Pass,|tu clave de seguridad": "Movistar Pass,|your security key"};
+    const ES = {};
+    Object.keys(EN).forEach(k => { ES[EN[k]] = k; });
+    const ATTRS = ['alt', 'aria-label'];
+    const orig = new WeakMap();           /* nodo -> texto original en español */
+    const origAttr = new WeakMap();       /* elemento -> {attr: español} */
+    function walk(root, fn) {
+      const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement && !/^(SCRIPT|STYLE)$/.test(n.parentElement.tagName) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+      let n; while ((n = w.nextNode())) fn(n);
+    }
+    function apply(lang) {
+      const en = lang === 'en';
+      walk(document.body, n => {
+        if (!orig.has(n)) orig.set(n, n.nodeValue);
+        const src = orig.get(n), t = src.trim();
+        if (!t || !(t in EN)) return;
+        n.nodeValue = en ? src.replace(t, EN[t]) : src;
+      });
+      document.querySelectorAll('[alt],[aria-label]').forEach(el => {
+        if (el.id === 'hero-title') return;
+        let o = origAttr.get(el); if (!o) { o = {}; origAttr.set(el, o); }
+        ATTRS.forEach(a => {
+          if (!el.hasAttribute(a)) return;
+          if (!(a in o)) o[a] = el.getAttribute(a);
+          const v = o[a];
+          if (v in EN) el.setAttribute(a, en ? EN[v] : v);
+        });
+      });
+      const h = document.getElementById('hero-title');
+      if (!h.dataset.es) h.dataset.es = h.dataset.text;
+      h.dataset.text = en ? EN[h.dataset.es] : h.dataset.es;
+      window.renderHero();
+      document.documentElement.lang = lang;
+      document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+      const mb = document.getElementById('menu-btn');
+      if (mb) { const open = mb.getAttribute('aria-expanded') === 'true'; mb.setAttribute('aria-label', EN_OR(open ? 'Cerrar menú' : 'Abrir menú', en)); }
+      document.title = en ? 'Movistar Pass, your security key' : document.title.replace(/^Movistar Pass, your security key$/, 'Movistar Pass, tu clave de seguridad');
+      try { localStorage.setItem('lang', lang); } catch (e) {}
+    }
+    function EN_OR(k, en) { return en ? EN[k] : k; }
+    window.currentLang = () => document.documentElement.lang;
+    window.__EN = EN;
+    document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => apply(b.dataset.lang)));
+    let saved = null; try { saved = localStorage.getItem('lang'); } catch (e) {}
+    if (saved === 'en') apply('en');
+  })();
+
+  /* Volver arriba */
+  (function () { const t = document.getElementById('totop'); const f = () => t.classList.toggle('show', scrollY > 500); addEventListener('scroll', f, { passive: true }); f(); })();
+  document.getElementById('totop').addEventListener('click', () => {
+    const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    scrollTo({ top: 0, behavior: rm ? 'auto' : 'smooth' });
+  });
+
+  /* Videos con transparencia: WebM (VP9 + alfa) en Chrome, Edge y Firefox; MP4 con el fondo de la sección integrado en Safari y en todos los navegadores de iOS */
+  (function () {
+    const ua = navigator.userAgent;
+    const ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const safari = /^((?!chrome|chromium|android|crios|fxios|edgios).)*safari/i.test(ua);
+    const useWebm = !ios && !safari && document.createElement('video').canPlayType('video/webm; codecs="vp9"');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const vids = document.querySelectorAll('video[data-webm]');
+    vids.forEach(v => {
+      if (useWebm) { v.src = v.dataset.webm; v.load(); }
+      if (reduce) v.controls = true;
+    });
+    if (reduce) return;
+    /* Reproduce solo mientras el video está a la vista */
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      const v = e.target;
+      if (e.isIntersecting) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause();
+    }), { threshold: .25 });
+    vids.forEach(v => io.observe(v));
+  })();
+
+  /* Visor de taskflows: muestra los cuatro en orden. Arrastrar para moverse; clic en una imagen, +/- o los botones para el zoom; los números saltan a cada taskflow; Esc para cerrar */
+  (function () {
+    const lb = document.getElementById('lb'), sc = lb.querySelector('.lb-scroll'), list = lb.querySelector('.lb-list'), nav = lb.querySelector('.lb-nav');
+    const bIn = lb.querySelector('[data-z="in"]'), bOut = lb.querySelector('[data-z="out"]'), bClose = lb.querySelector('[data-z="close"]');
+    const LEVELS = [1, 1.5, 2, 3, 4, 6, 8];
+    let levels = [1], idx = 0, fitW = 0, opener = null, drag = null, suppress = false, imgs = [], pills = [], raf = 0;
+    function apply() {
+      const w = Math.round(fitW * levels[idx]) + 'px';
+      imgs.forEach(i => { i.style.width = w; });
+      bOut.disabled = idx === 0; bIn.disabled = idx === levels.length - 1;
+    }
+    function zoomTo(i) {
+      if (i < 0 || i > levels.length - 1) return;
+      const fx = (sc.scrollLeft + sc.clientWidth / 2) / (list.offsetWidth + 32), fy = (sc.scrollTop + sc.clientHeight / 2) / (list.offsetHeight + 96);
+      idx = i; apply();
+      sc.scrollLeft = fx * (list.offsetWidth + 32) - sc.clientWidth / 2;
+      sc.scrollTop = fy * (list.offsetHeight + 96) - sc.clientHeight / 2;
+    }
+    function goTo(k) {
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      sc.scrollTo({ top: Math.max(0, imgs[k].offsetTop - 72), behavior: reduce ? 'auto' : 'smooth' });
+    }
+    function markActive() {
+      raf = 0;
+      let on = 0;
+      imgs.forEach((im, k) => { if (im.offsetTop - 72 - 48 <= sc.scrollTop) on = k; });
+      pills.forEach((b, k) => { b.classList.toggle('on', k === on); if (k === on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    }
+    sc.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(markActive); });
+    function open(btn) {
+      opener = btn;
+      const g = JSON.parse(btn.dataset.gallery);
+      list.replaceChildren(); nav.replaceChildren(); imgs = []; pills = [];
+      g.forEach((it, k) => {
+        const im = new Image(); im.alt = it.alt; im.width = it.w; im.height = it.h; im.decoding = 'async'; im.src = it.src;
+        list.appendChild(im); imgs.push(im);
+        const b = document.createElement('button'); b.type = 'button'; b.textContent = k + 1; b.title = it.label;
+        b.setAttribute('aria-label', 'Ir al taskflow ' + (k + 1) + ': ' + it.label);
+        b.addEventListener('click', () => goTo(k)); nav.appendChild(b); pills.push(b);
+      });
+      lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false');
+      document.documentElement.style.overflow = 'hidden';
+      fitW = sc.clientWidth - 32;
+      const native = Math.min(...g.map(it => it.w));
+      levels = LEVELS.filter(z => z === 1 || z * fitW <= Math.max(native, fitW * 2));
+      idx = 0;
+      if (innerWidth < 768) {   /* en pantallas angostas parte más cerca para que se pueda leer */
+        const t = Math.min(native, 1000), j = levels.findIndex(z => z * fitW >= t);
+        idx = j === -1 ? levels.length - 1 : j;
+      }
+      apply(); sc.scrollLeft = 0; sc.scrollTop = 0; markActive(); bClose.focus();
+    }
+    function close() {
+      lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true');
+      document.documentElement.style.overflow = '';
+      if (opener) opener.focus();
+    }
+    document.querySelectorAll('[data-lightbox]').forEach(b => b.addEventListener('click', () => open(b)));
+    bIn.addEventListener('click', () => zoomTo(idx + 1));
+    bOut.addEventListener('click', () => zoomTo(idx - 1));
+    bClose.addEventListener('click', close);
+    list.addEventListener('click', e => {
+      if (e.target.tagName !== 'IMG') return;
+      if (suppress) { suppress = false; return; }
+      zoomTo((idx + 1) % levels.length);
+    });
+    sc.addEventListener('click', e => { if (e.target !== sc) return; if (suppress) { suppress = false; return; } close(); });
+    /* arrastrar para moverse (mouse); en táctil se desplaza con el dedo */
+    sc.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      drag = { x: e.clientX, y: e.clientY, l: sc.scrollLeft, t: sc.scrollTop, moved: false };
+      sc.classList.add('drag');
+    });
+    addEventListener('pointermove', e => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true;
+      sc.scrollLeft = drag.l - dx; sc.scrollTop = drag.t - dy;
+    });
+    addEventListener('pointerup', () => { if (!drag) return; suppress = drag.moved; drag = null; sc.classList.remove('drag'); });
+    document.addEventListener('keydown', e => {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === '+' || e.key === '=') zoomTo(idx + 1);
+      else if (e.key === '-') zoomTo(idx - 1);
+      else if (e.key === 'Tab') {
+        const f = [...pills, bOut, bIn, bClose].filter(b => !b.disabled), i = f.indexOf(document.activeElement);
+        e.preventDefault(); f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus();
+      }
+    });
+  })();
+
+</script>
+</body>
+</html>

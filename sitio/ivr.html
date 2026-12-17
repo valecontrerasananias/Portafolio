@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IVR Movistar · Caso de estudio · Valentina Contreras</title>
+<meta name="description" content="Caso de estudio: IVR Movistar, hacia la autogestión digital.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;1,500;1,600&display=swap">
+<style>
+  :root {
+    --canvas: #ffffff; --surface: #f5f3f8; --line: #e7e3ec;
+    --ink: #1a1820; --ink-soft: #2d2933; --ink-line: #48434f;
+    --muted: #625d6b; --muted-on-ink: #b9b4c2;
+    --lime: #e6ff5c; --lime-strong: #d4f03a; --lilac: #ece4ff;
+    --violet: #6b3cf0; --peach: #ffe0d4; --coral: #f2552c; --error: #ff8a6b;
+    --font-display: "Poppins", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "Poppins", ui-sans-serif, system-ui, sans-serif;
+    --text-hero: clamp(1.9rem, 4.6vw, 3.9rem);
+    --text-section: clamp(1.65rem, 3.1vw, 2.6rem);
+    --radius-card: 28px; --radius-media: 20px; --radius-pill: 999px;
+    --shadow-card: 0 1px 2px rgb(26 24 32 / .04), 0 8px 24px rgb(26 24 32 / .06);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--canvas); color: var(--ink); font-family: var(--font-body);
+         line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  ::selection { background: var(--lime); }
+  h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+  ul, ol { list-style: none; }
+  a { color: inherit; }
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
+  .inner { max-width: 72rem; margin: 0 auto; }
+  .display { font-family: var(--font-display); font-weight: 600; letter-spacing: -.025em; }
+  strong { font-weight: 600; color: var(--ink); }
+  svg { flex: none; }
+  section { scroll-margin-top: 6rem; }
+  .center { text-align: center; }
+
+  /* Motion */
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  .fade { animation: fade 600ms ease-out backwards; }
+  @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+
+  /* Navbar (pastilla flotante) */
+  header.top { position: sticky; top: 0; z-index: 30; display: flex; justify-content: center; padding: 16px 8px 0; }
+  header.top nav { display: flex; align-items: center; gap: 2px; padding: 6px; max-width: 100%; overflow-x: auto;
+                   scrollbar-width: none; border: 1px solid var(--line); border-radius: var(--radius-pill);
+                   background: rgb(255 255 255 / .9); box-shadow: var(--shadow-card); backdrop-filter: blur(8px); }
+  header.top nav::-webkit-scrollbar { display: none; }
+  header.top a { display: flex; align-items: center; gap: 3px; padding: 8px 9px; border-radius: var(--radius-pill);
+                 font-size: .75rem; font-weight: 500; color: var(--muted); text-decoration: none; white-space: nowrap; }
+  @media (min-width: 640px) { header.top a { padding: 8px 16px; font-size: .875rem; } header.top nav { gap: 4px; } }
+  header.top a:hover { background: var(--surface); color: var(--ink); }
+  header.top a[aria-current] { background: var(--surface); color: var(--ink); font-weight: 600; }
+  .menu-btn { display: none; }
+  @media (max-width: 767px) {
+    header.top { justify-content: flex-end; padding: 12px 16px 0; pointer-events: none; }
+    header.top > * { pointer-events: auto; }
+    .menu-btn { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; padding: 0; border: 1px solid var(--line);
+                border-radius: var(--radius-pill); background: rgb(255 255 255 / .92); backdrop-filter: blur(8px);
+                box-shadow: var(--shadow-card); color: var(--ink); cursor: pointer; }
+    .menu-btn .bars-i { position: relative; display: block; width: 18px; height: 12px; }
+    .menu-btn .bars-i i { position: absolute; left: 0; right: 0; height: 2px; border-radius: 2px; background: currentColor;
+                        transition: transform 200ms ease-out, top 200ms ease-out, opacity 150ms ease-out; }
+    .menu-btn .bars-i i:nth-child(1) { top: 0; }
+    .menu-btn .bars-i i:nth-child(2) { top: 5px; }
+    .menu-btn .bars-i i:nth-child(3) { top: 10px; }
+    .menu-btn[aria-expanded="true"] .bars-i i:nth-child(1) { top: 5px; transform: rotate(45deg); }
+    .menu-btn[aria-expanded="true"] .bars-i i:nth-child(2) { opacity: 0; }
+    .menu-btn[aria-expanded="true"] .bars-i i:nth-child(3) { top: 5px; transform: rotate(-45deg); }
+    header.top nav { display: none; position: absolute; top: calc(100% + 8px); left: 16px; right: 16px; flex-direction: column;
+                     align-items: stretch; gap: 2px; padding: 8px; overflow: visible; border-radius: 24px; }
+    header.top.open nav { display: flex; animation: fade 160ms ease-out; }
+    header.top a { padding: 14px 16px; font-size: 1rem; justify-content: space-between; }
+  }
+
+  /* Hero */
+  .hero { padding: 72px 24px 80px; }
+  @media (min-width: 768px) { .hero { padding-top: 96px; padding-bottom: 96px; } }
+  .tagpill { display: inline-flex; align-items: center; background: var(--lilac); border-radius: var(--radius-pill);
+             padding: 8px 16px; font-size: .875rem; font-weight: 600; }
+  .hero h1 { max-width: none; margin: 24px 0 0; text-align: left; font-size: var(--text-hero); line-height: 1.1; }
+  .word { display: inline-block; white-space: nowrap; }
+  .ch { display: inline-block; cursor: default; transition: color 200ms ease-out, transform 200ms ease-out; }
+  .ch:hover { transform: translateY(-.3rem); font-style: italic; }
+  .ch.v:hover { color: var(--violet); } .ch.c:hover { color: var(--coral); }
+  .lead { max-width: none; margin: 28px 0 0; text-align: left; font-size: 1.069rem; line-height: 1.544;
+          color: var(--muted); }
+  @media (min-width: 768px) { .lead { font-size: 1.1875rem; } }
+  .meta { margin: 48px 0 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; background: var(--surface);
+          border-radius: var(--radius-card); padding: 28px; }
+  @media (min-width: 768px) { .meta { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; padding: 32px 40px; } }
+  .meta dt { font-size: .8125rem; font-weight: 600; color: var(--violet); margin-bottom: 6px; }
+  .meta dd { font-size: 1rem; font-weight: 500; color: var(--ink); line-height: 1.6; }
+  .hero .reveal { margin-top: 40px; }
+  .ovwrap { margin: 56px 0 0; }
+  .ovwrap .reveal { margin-top: 0; }
+  .ov { font-size: 1.0625rem; line-height: 1.65; color: var(--muted); }
+  .ov + .ov { margin-top: 1.25em; }
+  .ov strong { font-weight: 600; color: var(--ink); }
+
+  /* Secciones */
+  .sec { padding: 88px 24px; }
+  .sec.alt { background: var(--surface); }
+  @media (min-width: 768px) { .sec { padding: 104px 24px; } }
+  .badge, .headtag .badge { display: inline-block; background: var(--lilac); color: var(--ink); border-radius: var(--radius-pill);
+           padding: 6px 16px; font-size: .875rem; font-weight: 600; }
+  .sec.alt .badge { background: var(--canvas); color: var(--violet); }
+    .sec h2 { font-size: var(--text-section); line-height: 1.12; max-width: 44rem; }
+  .copy { max-width: 46rem; margin-top: 20px; font-size: 1.0625rem; line-height: 1.65; color: var(--muted); }
+  .headtxt { margin-bottom: 0; }
+  .sub { font-size: clamp(1.25rem, 2.2vw, 1.625rem); line-height: 1.2; max-width: 44rem; }
+  .head.center { text-align: center; } .head.center h2 { margin: 0 auto; }
+  /* Ritmo vertical de cada sección */
+  .sec .inner.two { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px 32px; }
+  @media (min-width: 768px) { .sec .inner.two { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); } }
+  .tagcol { padding-top: 4px; }
+  .content { min-width: 0; }
+  .content > * + * { margin-top: 48px; }
+  .content > .tight { margin-top: 24px; }
+  .content > .iter { margin-top: 72px; }
+  .sec .inner > .next-wrap { margin-top: 48px; }
+  .iter > * + * { margin-top: 24px; }
+  .h100 { height: 100%; }
+  .grid2, .grid3 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  @media (min-width: 768px) { .grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; } .grid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } }
+
+  /* Cards */
+  .fcard { height: 100%; background: var(--canvas); border-radius: var(--radius-card); padding: 28px; box-shadow: var(--shadow-card); }
+  .sec:not(.alt) .fcard { background: var(--surface); box-shadow: none; }
+  .fcard h3 { margin-top: 24px; font-size: 1.25rem; line-height: 1.25; }
+  .fcard p { margin-top: 12px; font-size: 1rem; line-height: 1.6; color: var(--muted); }
+  .ico { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 18px; }
+  .ico.lilac { background: var(--lilac); color: var(--violet); }
+  .ico.lime { background: var(--lime); color: var(--ink); }
+  .ico.peach { background: var(--peach); color: var(--coral); }
+  .ico.violet { background: var(--violet); color: #fff; }
+  .statcard p { margin-top: 12px; font-size: 1.0625rem; color: var(--muted); }
+  .statnum { display: block; font-family: var(--font-display); font-size: clamp(1.5rem, 2.4vw, 1.875rem); line-height: 1; font-weight: 600;
+             letter-spacing: -.02em; color: var(--ink); }
+  .pillnum { display: inline-block; font-family: var(--font-display); font-size: .875rem; line-height: 1; font-weight: 600;
+             background: var(--lilac); color: var(--violet); border-radius: var(--radius-pill); padding: 8px 14px; }
+  .lesson h3 { margin-top: 20px; }
+
+  /* Barras */
+  .bars { max-width: 36rem; }
+  .brow + .brow { margin-top: 20px; }
+  .bl { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: .9375rem; font-weight: 500; }
+  .brow.hi .bl span { font-weight: 600; } .brow.hi .bl b { color: var(--violet); }
+  .bl b { font-family: var(--font-display); font-weight: 600; }
+  .track { height: 12px; border-radius: 99px; background: var(--line); overflow: hidden; }
+  .track i { display: block; height: 100%; width: 0; border-radius: 99px; background: #cfc6e8; transition: width 1s cubic-bezier(.22,1,.36,1); }
+  .brow.hi .track i { background: var(--violet); }
+  .bars.in .track i { width: var(--w); }
+    .note { margin-top: 20px; font-size: .8125rem; color: var(--muted); }
+  @media (prefers-reduced-motion: reduce) { .track i { width: var(--w); } }
+
+  /* Frase destacada (sin contenedor) */
+  .keyline p { max-width: 40rem; font-size: clamp(1.4rem, 2.8vw, 2.1rem); line-height: 1.2; color: var(--ink); }
+  .keyline em { font-style: normal; color: var(--violet); }
+
+  /* Ilustraciones */
+  .artbox { background: var(--lilac); border-radius: var(--radius-card); padding: 28px 16px; display: flex; justify-content: center; }
+  @media (min-width: 768px) { .artbox { padding: 48px 32px; } }
+  .art { margin: 0; }
+  .art figcaption { margin-top: 14px; text-align: center; font-size: .875rem; color: var(--muted); }
+  .tphone { width: min(100%, 260px); background: var(--canvas); border: 4px solid var(--ink); border-radius: 28px; padding: 14px; box-shadow: var(--shadow-card);
+            display: flex; flex-direction: column; gap: 8px; }
+  .tphone .app { font-size: .625rem; color: var(--muted); }
+  .tphone .ttl { font-family: var(--font-display); font-size: .8125rem; font-weight: 600; }
+  .tile { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 12px; background: var(--surface); border: 1px solid transparent; }
+  .tile i { width: 22px; height: 22px; border-radius: 50%; background: var(--violet); flex: none; }
+  .tile.dashed { background: var(--canvas); border: 1px dashed var(--ink-line); }
+  .tile.dashed i { background: var(--line); }
+  .tile div { flex: 1; min-width: 0; } .tile b { display: block; font-size: .75rem; font-weight: 600; line-height: 1.25; }
+  .tile small { font-size: .625rem; color: var(--muted); } .tile span { color: var(--muted); }
+  .tphone .foot { margin-top: 4px; font-size: .625rem; color: var(--muted); line-height: 1.4; }
+
+  .steps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; width: 100%; max-width: 62rem; }
+  @media (min-width: 768px) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .step > small { display: block; margin-bottom: 10px; font-size: .8125rem; font-weight: 600; color: var(--violet); }
+  .sc { background: var(--canvas); border-radius: 20px; padding: 18px; min-height: 230px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow-card); }
+  .sc b { font-size: .875rem; font-weight: 600; line-height: 1.3; } .sc p { font-size: .8125rem; line-height: 1.5; color: var(--muted); margin: 0; }
+  .sc .mini { margin-top: auto; font-size: .75rem; }
+  .set { display: flex; align-items: center; gap: 6px; font-size: .75rem; color: var(--muted); }
+  .pbtn { margin-top: auto; display: flex; justify-content: center; border-radius: var(--radius-pill); background: var(--lime); color: var(--ink); padding: 10px 14px; font-size: .8125rem; font-weight: 600; }
+  .pbtn.ghost { background: transparent; border: 1.5px solid var(--violet); color: var(--violet); }
+  .tog { display: flex; align-items: center; justify-content: space-between; gap: 10px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: .75rem; font-weight: 500; }
+  .tog i { position: relative; width: 34px; height: 20px; border-radius: 99px; background: var(--violet); flex: none; }
+  .tog i::after { content: ""; position: absolute; right: 3px; top: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; }
+  .okc { margin: auto 0; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+  .okc span { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--lime); color: var(--ink); }
+  .iter .ctag { display: inline-block; margin-bottom: 14px; border: 1px solid var(--ink-line); border-radius: var(--radius-pill); padding: 4px 14px; font-size: .8125rem; font-weight: 600; color: var(--ink-soft); background: var(--canvas); }
+
+  /* Listas numeradas */
+  .nlist { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  @media (min-width: 768px) { .nlist { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; } }
+  .nitem { display: flex; gap: 16px; height: 100%; background: var(--surface); border-radius: var(--radius-card); padding: 24px; }
+  .sec.alt .nitem { background: var(--canvas); box-shadow: var(--shadow-card); }
+  .nitem .n { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--lilac); color: var(--violet);
+              font-family: var(--font-display); font-size: .875rem; font-weight: 600; }
+  .nitem h4 { font-family: var(--font-display); font-size: 1.0625rem; font-weight: 600; line-height: 1.3; letter-spacing: -.01em; }
+  .nitem p { margin-top: 6px; font-size: .9375rem; line-height: 1.6; color: var(--muted); }
+
+  /* Pros y contras */
+  .pc h3 { margin-top: 0; font-size: 1.25rem; }
+  .pc h3.pos { color: var(--ink); } .pc h3.neg { color: var(--ink); }
+  .pc ul { margin-top: 20px; display: flex; flex-direction: column; gap: 14px; }
+  .pc li { display: flex; gap: 12px; font-size: .9375rem; line-height: 1.55; color: var(--muted); }
+  .mk { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; margin-top: 1px; }
+  .mk.pos { background: var(--lime); color: var(--ink); } .mk.neg { background: var(--peach); color: var(--coral); }
+  .trade { display: flex; flex-direction: column; gap: 32px; padding: 28px; }
+  @media (min-width: 768px) { .trade { padding: 40px; } }
+  .tr { display: flex; gap: 20px; align-items: flex-start; }
+  .tr h3 { margin-top: 0; } .tr .ico { flex: none; }
+  .tr p { max-width: 52rem; }
+
+  /* Placeholder */
+  .placeholder { display: flex; flex-direction: column; gap: 12px; align-items: center; justify-content: center; width: 100%; aspect-ratio: 16/8;
+                 border: 1px dashed #cfc6e8; border-radius: var(--radius-card); background: var(--surface); color: var(--muted); text-align: center; padding: 16px; font-size: .875rem; }
+  .sec.alt .placeholder { background: var(--canvas); }
+  .hero .placeholder { background: var(--surface); }
+  @media (max-width: 767px) { .placeholder { aspect-ratio: 4/3 !important; } }
+
+  /* Próximo caso (tarjeta de proyecto) */
+  .card { display: grid; grid-template-columns: minmax(0, 1fr); background: var(--canvas); border-radius: var(--radius-card); padding: 12px; box-shadow: var(--shadow-card); }
+  @media (min-width: 900px) { .card { grid-template-columns: 1.15fr 1fr; align-items: stretch; } }
+  .card .art { position: relative; display: flex; width: 100%; aspect-ratio: 4/3; border-radius: var(--radius-media); justify-content: center; align-items: center; }
+  .art.next { background: var(--lime); color: var(--ink); }
+  @media (min-width: 900px) { .card .art { aspect-ratio: auto; min-height: 340px; order: 2; } }
+  .card .body { display: flex; flex-direction: column; justify-content: center; padding: 28px 16px 16px; }
+  @media (min-width: 900px) { .card .body { padding: 32px 40px; } }
+  .card .num { font-size: .875rem; font-weight: 600; color: var(--muted); }
+  .card h3 { margin-top: 8px; font-family: var(--font-display); font-size: 1.5rem; line-height: 1.2; font-weight: 600; letter-spacing: -.025em; }
+  @media (min-width: 768px) { .card h3 { font-size: 1.875rem; } }
+  .card .desc { margin-top: 14px; font-size: .95rem; line-height: 1.544; color: var(--muted); }
+  .cta { margin-top: 28px; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; background: var(--ink); color: var(--canvas);
+         border-radius: var(--radius-pill); padding: 12px 20px; font-size: .875rem; font-weight: 600; text-decoration: none;
+         transition: transform 150ms ease-out, background 150ms ease-out, color 150ms ease-out; }
+  .cta svg { transition: transform 250ms cubic-bezier(.22,1,.36,1); }
+  .cta:hover { background: var(--lime); color: var(--ink); } .cta:hover svg { transform: translate(3px, -3px); }
+  .cta:active { transform: scale(.96); background: var(--lime-strong); color: var(--ink); }
+
+  @media (max-width: 767px) { .lead, .copy, .ov { font-size: 1rem; } }
+  footer { padding: 32px 24px 48px; text-align: center; font-size: .875rem; color: var(--muted); }
+
+  /* Imágenes y videos reales */
+  .media { display: block; width: 100%; height: auto; border-radius: var(--radius-card); background: var(--surface); }
+  video.media { object-fit: cover; }
+  .media.bare { background: none; border-radius: 0; }
+  .dbr { display: none; }
+  @media (min-width: 768px) { .dbr { display: inline; } }
+
+  /* Cards de datos: leve movimiento al pasar el cursor */
+  .statcard { transition: transform 350ms cubic-bezier(.33,0,.25,1), box-shadow 350ms cubic-bezier(.33,0,.25,1); will-change: transform; }
+  .statcard:hover { transform: translateY(-6px) scale(1.012); box-shadow: 0 2px 4px rgb(26 24 32 / .05), 0 18px 36px rgb(26 24 32 / .12); }
+  .statcard:active { transform: translateY(-2px) scale(.995); }
+  @media (prefers-reduced-motion: reduce) { .statcard:hover, .statcard:active { transform: none; } }
+
+  .nitem.only { align-items: center; }
+  .nitem.only h4 { font-size: 1.125rem; }
+
+  /* Antes / Rediseño: desktop y tablet muestran la imagen completa con rótulos; mobile apila las dos partes */
+  .cmp-caps { position: relative; height: 1.7em; margin-top: -5%; }
+  .cmp-caps span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+  .cmp-caps span, .cmp-part figcaption { font-size: .9375rem; font-weight: 600; color: var(--muted); }
+  .cmp-split { display: none; }
+  @media (max-width: 767px) {
+    .cmp-full { display: none; }
+    .cmp-split { display: flex; flex-direction: column; gap: 8px; }
+    .cmp-part { margin: 0 auto; width: 100%; }
+    .cmp-part figcaption { margin-top: -6px; text-align: center; }
+  }
+
+  /* Animación de aparición (la del caso Design System): 28 px, 0,8 s, escalonada */
+  .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(0.22, 1, 0.36, 1), transform .8s cubic-bezier(0.22, 1, 0.36, 1); transition-delay: var(--d, 0ms); }
+  .js .reveal.in { opacity: 1; transform: none; }
+  .hero .hero-top.reveal { margin-top: 0; }
+  @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } .track i { width: var(--w); } }
+
+  /* Título del bloque "El problema": ancho libre para que respete el salto de línea */
+  .sec h2.wide { max-width: none; }
+
+  /* Idioma ES | EN dentro del navbar */
+  .lang-sep { width: 1px; height: 20px; margin: 0 6px; background: var(--line); flex: none; }
+  .lang { display: flex; align-items: center; gap: 2px; }
+  .lang button { font: inherit; font-size: .75rem; font-weight: 500; letter-spacing: .02em; color: var(--muted); background: none; border: 0;
+                 padding: 8px 10px; border-radius: var(--radius-pill); cursor: pointer; }
+  .lang button:hover { background: var(--surface); color: var(--ink); }
+  .lang button[aria-pressed="true"] { background: var(--surface); color: var(--ink); font-weight: 600; }
+  @media (min-width: 640px) { .lang button { font-size: .875rem; padding: 8px 12px; } }
+  @media (max-width: 767px) {
+    .lang-sep { width: auto; height: 1px; margin: 6px 8px; align-self: stretch; }
+    .lang { padding: 2px 8px 4px; }
+    .lang button { font-size: .9375rem; padding: 10px 16px; }
+  }
+  .lang button:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
+
+  /* Solo mobile: textos a 14 px (todo en rem escala igual, así títulos y subtítulos guardan la proporción) y 10 % menos de espacio entre secciones */
+  @media (max-width: 767px) {
+    html { font-size: 87.5%; }
+    .sec { padding-top: 79px; padding-bottom: 79px; }
+  }
+
+  /* Un solo video centrado (portrait) */
+  .solo { max-width: 25.5rem; margin: 0 auto; }
+  /* Cards de resumen del encabezado: igual que en el proyecto del Design System */
+  .hero .fcard { background: var(--surface); box-shadow: none; }
+  .hero .fcard p + p { margin-top: 12px; }
+  /* Volver arriba */
+  .totop { position: fixed; right: 20px; bottom: 20px; z-index: 25; width: 48px; height: 48px; display: inline-flex; align-items: center; justify-content: center;
+           color: var(--ink); background: var(--lilac); border: 0; border-radius: 50%; cursor: pointer; box-shadow: var(--shadow-card);
+           opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity 250ms ease-out, transform 250ms ease-out, background 200ms ease-out; }
+  .totop.show { opacity: 1; transform: none; pointer-events: auto; }
+  .totop.show:hover { background: var(--lime); transform: translateY(-2px); }
+
+  /* Mobile: celulares y videos sueltos con el mismo tamaño (el del video de Samsung) */
+  .mfig { margin: 0 auto; width: min(100%, 25.5rem); }
+  .mfig img, .mfig video { display: block; width: 100%; height: auto; }
+  .mfig figcaption { margin-top: -24px; text-align: center; font-size: .9375rem; font-weight: 600; color: var(--muted); }
+  html { --and: " y "; } html[lang="en"] { --and: " and "; }
+  @media (max-width: 767px) {
+    .cmp-split { gap: 4px; }
+    .cmp-part.pair { width: 100%; }
+    /* Rol, equipo y herramientas en una sola línea */
+    .meta dd { display: inline; }
+    .meta dd + dd::before { content: var(--and); }
+  }
+
+</style>
+</head>
+<body>
+
+<header class="top" id="top-header">
+  <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú" data-en-label="Open menu"><span class="bars-i" aria-hidden="true"><i></i><i></i><i></i></span></button>
+  <nav id="menu" aria-label="Principal" data-en-label="Main">
+    <a href="index.html"><span data-en="Home">Home</span></a>
+    <a href="index.html#projects"><span data-en="Projects">Proyectos</span></a>
+    <a href="https://www.linkedin.com/in/valentinacontrerasa" target="_blank" rel="noreferrer"><span>LinkedIn</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a>
+    <a href="CV-Valentina-Contreras.pdf" target="_blank" rel="noreferrer"><span>CV</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a>
+    <span class="lang-sep" aria-hidden="true"></span>
+    <div class="lang" role="group" aria-label="Idioma" data-en-label="Language"><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="es" aria-pressed="true">ES</button></div>
+  </nav>
+</header>
+
+<main>
+  <section id="top" class="hero">
+    <div class="inner">
+      <div class="reveal hero-top" style="--d:0ms">
+        <span class="tagpill" data-en="Project">Proyecto</span>
+        <h1 class="display" id="hero-title" data-text="IVR Movistar:|Hacia la autogestión digital" data-text-en="IVR Movistar:|Toward digital self-service"></h1>
+        <p class="lead" data-en="A clearer experience to find help options without depending on phone support.">Una experiencia más clara para encontrar alternativas de ayuda sin depender de la atención telefónica.</p>
+        <dl class="meta"><div><dt data-en="Role">Rol</dt><dd data-en="Product Designer">Product Designer</dd></div><div><dt data-en="Team">Equipo</dt><dd data-en="Product Owner">Product Owner</dd><dd data-en="Stakeholders">Stakeholders</dd></div><div><dt data-en="Tools">Herramientas</dt><dd data-en="Figma">Figma</dd><dd data-en="Looker Studio">Looker Studio</dd></div><div><dt data-en="Period">Período</dt><dd data-en="May 2026 - December 2026">Mayo 2026 - Diciembre 2026</dd></div></dl>
+      </div>
+      <div class="reveal" style="--d:100ms"><img class="media bare" src="img/ivr/ivr-portada.webp" alt="Tres pantallas del rediseño del IVR: el permiso de superposición, la landing “Resuelve dudas sin esperas” y las soluciones rápidas de Movistar te ayuda." data-en-alt="Three screens of the IVR redesign: the overlay permission, the “Resolve questions without waiting” landing page and Movistar te ayuda’s quick solutions." width="1600" height="1200" decoding="async"></div>
+      <div class="ovwrap"><div class="grid3"><div class="reveal h100" style="--d:0ms"><article class="fcard"><span class="ico lilac"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><h3 class="display" data-en="About IVR">Sobre IVR</h3><p data-en="IVR is an automated phone support system that lets people make inquiries and handle tasks without speaking to an agent.">El IVR es un sistema de atención telefónica automatizado que permite realizar consultas y gestiones sin hablar con un ejecutivo.</p></article></div><div class="reveal h100" style="--d:150ms"><article class="fcard"><span class="ico lilac"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></span><h3 class="display" data-en="The challenge and my role">El desafío y mi rol</h3><p data-en="Boost the use of IVR so more customers can resolve their questions through digital options, reducing dependence on the call center.">Potenciar el uso del IVR para que más clientes puedan resolver sus consultas a través de alternativas digitales, reduciendo la dependencia del call center.</p><p data-en="I led the UX/UI design of the project, from data analysis and identifying improvement opportunities to defining and validating the proposal together with Product and Development.">Lideré el diseño UX/UI del proyecto, desde el análisis de datos y la identificación de oportunidades de mejora hasta la definición y validación de la propuesta junto a Producto y Desarrollo.</p></article></div><div class="reveal h100" style="--d:300ms"><article class="fcard"><span class="ico lilac"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg></span><h3 class="display" data-en="The solution">La solución</h3><p data-en="I redesigned the IVR experience, simplifying permission activation and reorganizing the self-service options according to the needs of each service, in order to make help options easier to reach and reduce dependence on phone support.">Rediseñé la experiencia de IVR, simplificando la activación de permisos y reorganizando las alternativas de autogestión según las necesidades de cada servicio con la idea de facilitar el acceso a alternativas de ayuda y reducir la dependencia de la atención telefónica.</p></article></div></div></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="inner two">
+      <div class="reveal tagcol" style="--d:0ms"><span class="badge" data-en="Context">Contexto</span></div>
+      <div class="content">
+      <div class="reveal headtxt" style="--d:150ms"><h2 class="display" data-en="A self-service experience that needed to improve">Una experiencia de autogestión que necesitaba mejorar</h2><p class="copy" data-en="IVR is Movistar’s automated phone support system. In the Mi Movistar App, when &lt;strong&gt;a customer dials 103, the call is intercepted and help options appear on screen&lt;/strong&gt; based on their service (mobile, home or prepaid).">IVR es el sistema de atención telefónica automatizado de Movistar. En la App Mi Movistar, cuando <strong>un cliente marca el 103, la llamada se intercepta y aparece en pantalla alternativas de ayuda</strong> según su servicio (móvil, hogar o prepago).</p></div><div class="reveal" style="--d:0ms"><div class="keyline"><p class="display" data-en="For the business, every customer who self-serves is &lt;em&gt;one less call to the call center.&lt;/em&gt;">Para el negocio, cada cliente que se autogestiona es <em>una llamada menos al call center.</em></p></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec alt">
+    <div class="inner two">
+      <div class="reveal tagcol" style="--d:0ms"><span class="badge" data-en="The problem">El problema</span></div>
+      <div class="content">
+      <div class="reveal headtxt" style="--d:150ms"><h2 class="display wide" data-en="Why did 19,000 people see the &lt;br class=&quot;dbr&quot;&gt;IVR screen and not interact?">¿Por qué 19.000 personas veían la <br class="dbr">pantalla del IVR y no interactuaban?</h2><p class="copy" data-en="In August there were about &lt;strong&gt;35,000 IVR interceptions&lt;/strong&gt;. Most customers did not interact with the available options.">En agosto hubo cerca de <strong>35.000 intercepciones de IVR</strong>. La mayoría de clientes no interactuaba con las opciones disponibles.</p></div><div class="grid2"><div class="reveal h100" style="--d:0ms"><article class="fcard statcard"><b class="statnum">55%</b><p data-en="&lt;strong&gt;of customers abandoned the flow&lt;/strong&gt; without interacting with any IVR screen."><strong>de los clientes abandonaba el flujo</strong> sin interactuar con ninguna pantalla del IVR.</p></article></div><div class="reveal h100" style="--d:150ms"><article class="fcard statcard"><b class="statnum">30%</b><p data-en="&lt;strong&gt;of customers preferred to continue with the call&lt;/strong&gt; to the call center."><strong>de los clientes prefería continuar con la llamada</strong> al call center.</p></article></div></div><div class="bars reveal" style="--d:0ms"><div class="brow"><div class="bl"><span data-en="Uses the screen shortcuts">Usa los accesos de la pantalla</span><b>12%</b></div><div class="track"><i style="--w:12%;transition-delay:0ms"></i></div></div><div class="brow"><div class="bl"><span data-en="Goes to WhatsApp">Va a WhatsApp</span><b>3%</b></div><div class="track"><i style="--w:3%;transition-delay:120ms"></i></div></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="inner two">
+      <div class="reveal tagcol" style="--d:0ms"><span class="badge" data-en="Insights">Insights</span></div>
+      <div class="content">
+      <div class="reveal headtxt" style="--d:150ms"><h2 class="display" data-en="Two findings that shaped the redesign">Dos hallazgos que definieron el rediseño</h2><p class="copy" data-en="After analyzing the full IVR journey, from permission activation to the help options, I identified &lt;strong&gt;two key aspects that guided the design decisions.&lt;/strong&gt;">Tras analizar el recorrido completo del IVR, desde la activación de permisos hasta las opciones de ayuda, identifiqué <strong>dos aspectos clave que orientaron las decisiones de diseño.</strong></p></div><div class="grid2"><div class="reveal h100" style="--d:0ms"><article class="fcard"><span class="ico lilac"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span><h3 class="display" data-en="Activation needed more clarity">La activación necesitaba mayor claridad</h3><p data-en="The instructions did not always explain which permissions the customer had to enable, and the App did not confirm whether they had been activated correctly.">Las instrucciones no siempre explicaban qué permisos debía habilitar el cliente y la App no confirmaba si estos se habían activado correctamente.</p></article></div><div class="reveal h100" style="--d:150ms"><article class="fcard"><span class="ico lilac"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></span><h3 class="display" data-en="Help shortcuts needed a better hierarchy">Los accesos de ayuda necesitaban una mejor jerarquía</h3><p data-en="The interaction analysis revealed differences in how shortcuts were used by segment, which made it possible to define which ones to prioritize, reorganize or simplify.">El análisis de interacciones reveló diferencias en el uso de los accesos según el segmento, lo que permitió definir cuáles priorizar, reorganizar o simplificar.</p></article></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec alt">
+    <div class="inner two">
+      <div class="reveal tagcol" style="--d:0ms"><span class="badge" data-en="A discarded exploration">Una exploración descartada</span></div>
+      <div class="content">
+      <div class="reveal headtxt" style="--d:150ms"><h2 class="display" data-en="A shortcuts screen and why I discarded it">Una pantalla de atajos y por qué la descarté</h2><p class="copy" data-en="Based on the interaction data, I used AI to explore a &lt;strong&gt;cross-service screen that gathered the most-used shortcuts&lt;/strong&gt; for mobile, home and prepaid.">A partir de los datos de interacción, utilicé IA para explorar una <strong>pantalla transversal que reuniera los accesos más utilizados</strong> de móvil, hogar y prepago.</p></div><div class="reveal" style="--d:0ms"><div class="cmp"><div class="cmp-full"><figure class="art"><img class="media bare" src="img/ivr/ivr-pantalla-atajos.webp" alt="Pantalla transversal descartada: soluciones rápidas de móvil, hogar y prepago en una sola vista, con las opciones Llamada y WhatsApp abajo." data-en-alt="Discarded cross-service screen: quick solutions for mobile, home and prepaid in a single view, with Call and WhatsApp options at the bottom." width="1600" height="1200" loading="lazy" decoding="async"><figcaption data-en="Discarded cross-service screen">Pantalla transversal descartada</figcaption></figure></div><div class="cmp-split"><figure class="mfig"><img class="media bare" src="img/ivr/m-atajos.webp" alt="Pantalla transversal descartada: soluciones rápidas de móvil, hogar y prepago en una sola vista, con las opciones Llamada y WhatsApp abajo." data-en-alt="Discarded cross-service screen: quick solutions for mobile, home and prepaid in a single view, with Call and WhatsApp options at the bottom." width="800" height="1200" loading="lazy" decoding="async"><figcaption data-en="Discarded cross-service screen">Pantalla transversal descartada</figcaption></figure></div></div></div><div class="grid2"><div class="reveal h100" style="--d:0ms"><article class="fcard pc"><h3 class="display pos" data-en="Pros">Puntos a favor</h3><ul><li><span class="mk pos"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span data-en="Shortcuts with the most clicks in each segment were prioritized.">Se priorizaron accesos con más clics de cada segmento.</span></li><li><span class="mk pos"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span data-en="Fewer options in view: faster decisions.">Menos opciones a la vista: más rápida la decisión.</span></li></ul></article></div><div class="reveal h100" style="--d:120ms"><article class="fcard pc"><h3 class="display neg" data-en="Cons">Puntos en contra</h3><ul><li><span class="mk neg"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></span><span data-en="Noise for single-service customers: they see options that don’t apply to them.">Ruido para el cliente mono-servicio: ve opciones que no le aplican.</span></li><li><span class="mk neg"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></span><span data-en="If it is possible to identify which service the customer has, it is better to send them straight to that service’s screen.">Si es posible identificar qué servicio tiene el cliente, conviene derivarlo directo a la pantalla de ese servicio.</span></li><li><span class="mk neg"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></span><span data-en="For less frequent questions, the user has to go deeper into each segment’s specific screen.">Para dudas menos frecuentes, el usuario debe profundizar en la pantalla específica de cada segmento.</span></li><li><span class="mk neg"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></span><span data-en="Prepaid has little interaction compared to mobile and home: because of the click volume, and the visible options are not useful for them.">Prepago tiene poca interacción frente a móvil y hogar: por volumen de clics y las opciones visibles no son útiles para ellos.</span></li></ul></article></div></div><div class="reveal" style="--d:0ms"><article class="fcard trade">
+      <div class="tr"><span class="ico lilac"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></span><div><h3 class="display" data-en="The trade-off: simplicity vs. relevance">El trade-off: simplicidad vs. relevancia</h3><p data-en="The proposal made it possible to reduce the visible options and prioritize the shortcuts with the most interactions. However, many customers could run into shortcuts that did not correspond to their contracted service.">La propuesta permitía reducir las opciones visibles y priorizar los accesos con más interacciones. Sin embargo, gran parte de clientes podían encontrarse con accesos que no correspondían a su servicio contratado.</p></div></div>
+      <div class="tr"><span class="ico lilac"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></svg></span><div><h3 class="display" data-en="The decision">La decisión</h3><p data-en="After confirming with development that it was possible to identify each customer’s service, we decided together with the team to discard the cross-service screen and keep experiences differentiated by segment.">Tras confirmar con desarrollo que era posible identificar el servicio de cada cliente, decidimos en conjunto con el equipo descartar la pantalla transversal y mantener experiencias diferenciadas por segmento.</p></div></div>
+    </article></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="inner two">
+      <div class="reveal tagcol" style="--d:0ms"><span class="badge" data-en="Solution">Solución</span></div>
+      <div class="content">
+      <div class="reveal headtxt" style="--d:150ms"><h2 class="display" data-en="Activating the experience on each device">Activar la experiencia en cada dispositivo</h2><p class="copy" data-en="The IVR activation experience varied depending on the device brand.">La experiencia de activación de IVR variaba según la marca del dispositivo.</p></div><div class="reveal" style="--d:0ms"><h3 class="display sub" data-en="Initial message">Mensaje inicial</h3><p class="copy" data-en="The previous one talked about “an alternative to the call center” without saying what to allow.&lt;br&gt;I changed the text to mention 103 and what the permissions do in general terms.">El anterior hablaba de “una alternativa al call center” sin decir qué permitir.<br>Cambié el texto mencionando el 103 y qué hacen los permisos en términos generales.</p></div><div class="reveal" style="--d:0ms"><div class="cmp"><div class="cmp-full"><img class="media bare" src="img/ivr/ivr-mensaje-inicial.webp" alt="Mensaje inicial: a la izquierda el anterior (“Podemos ofrecerte una alternativa digital a nuestro call center”) y a la derecha el rediseño (“Resuelve dudas sin esperas”)." data-en-alt="Initial message: on the left the previous one (“We can offer you a digital alternative to our call center”) and on the right the redesign (“Resolve questions without waiting”)." width="1600" height="1200" loading="lazy" decoding="async"><div class="cmp-caps"><span style="left:32.0%" data-en="Before">Antes</span><span style="left:68.0%" data-en="Redesign">Rediseño</span></div></div><div class="cmp-split"><figure class="mfig"><img class="media bare" src="img/ivr/m-mensaje-antes.webp" alt="Mensaje inicial anterior: “Podemos ofrecerte una alternativa digital a nuestro call center”." data-en-alt="Previous initial message: “We can offer you a digital alternative to our call center”." width="800" height="1200" loading="lazy" decoding="async"><figcaption data-en="Before">Antes</figcaption></figure><figure class="mfig"><img class="media bare" src="img/ivr/m-mensaje-rediseno.webp" alt="Mensaje inicial rediseñado: “Resuelve dudas sin esperas”, que explica cómo configurar Mi Movistar como app predeterminada de llamadas." data-en-alt="Redesigned initial message: “Resolve questions without waiting”, which explains how to set Mi Movistar as the default calling app." width="800" height="1200" loading="lazy" decoding="async"><figcaption data-en="Redesign">Rediseño</figcaption></figure></div></div></div><div class="iter"><div class="reveal" style="--d:0ms"><span class="ctag" data-en="Samsung">Samsung</span><h3 class="display sub" data-en="Feedback after permission activation">Feedback post activación de permisos</h3><p class="copy" data-en="On Samsung devices, the customer did not receive instructions on how to continue after enabling the permission. I added instructions and a success screen that confirms the permission was activated correctly.">En dispositivos Samsung, el cliente no recibía indicaciones sobre cómo continuar tras habilitar el permiso. Incorporé instrucciones y una pantalla de éxito que confirma que el permiso se activó correctamente.</p></div><div class="reveal" style="--d:100ms"><div class="cmp"><div class="cmp-full"><img class="media bare" src="img/ivr/ivr-permisos-samsung.webp" alt="Flujo de permisos en Samsung: a la izquierda el flujo anterior y a la derecha el rediseño, con la pantalla “Para finalizar” y la confirmación “Permiso activado”." data-en-alt="Permission flow on Samsung: on the left the previous flow and on the right the redesign, with the “To finish” screen and the “Permission activated” confirmation." width="1600" height="1200" loading="lazy" decoding="async"><div class="cmp-caps"><span style="left:19.5%" data-en="Before">Antes</span><span style="left:65.3%" data-en="Redesign">Rediseño</span></div></div><div class="cmp-split"><figure class="mfig"><img class="media bare" src="img/ivr/m-samsung-antes.webp" alt="Flujo anterior de activación de permisos en Samsung." data-en-alt="Previous permission activation flow on Samsung." width="800" height="1200" loading="lazy" decoding="async"><figcaption data-en="Before">Antes</figcaption></figure><figure class="cmp-part pair"><img class="media bare" src="img/ivr/ivr-permisos-samsung-rediseno.webp" alt="Rediseño del flujo en Samsung: pantalla “Para finalizar” con el permiso de superposición y confirmación “Permiso activado”." data-en-alt="Redesigned flow on Samsung: “To finish” screen with the overlay permission and “Permission activated” confirmation." width="990" height="1030" loading="lazy" decoding="async"><figcaption data-en="Redesign">Rediseño</figcaption></figure></div></div></div></div><div class="iter"><div class="reveal" style="--d:0ms"><span class="ctag" data-en="Huawei and Xiaomi">Huawei y Xiaomi</span><h3 class="display sub" data-en="Permissions the app cannot verify">Permisos que la app no puede verificar</h3><p class="copy" data-en="On these brands, due to technical restrictions, the app cannot check that the permissions are active. &lt;strong&gt;I designed an explanation for each permission and an “I already enabled the permissions” button&lt;/strong&gt;, which gives feedback without presenting itself as a technical verification.">En estas marcas, por restricciones técnicas, la app no puede comprobar que los permisos estén activos. <strong>Diseñé una explicación por cada permiso y un botón “Ya activé los permisos”</strong>, que da feedback sin presentarse como verificación técnica.</p></div><div class="reveal" style="--d:100ms"><div class="cmp"><div class="cmp-full"><img class="media bare" src="img/ivr/ivr-permisos-huawei-xiaomi.webp" alt="Flujo de permisos en Huawei y Xiaomi: a la izquierda el flujo anterior y a la derecha el rediseño, con dos permisos y el botón “Ya activé los permisos”." data-en-alt="Permission flow on Huawei and Xiaomi: on the left the previous flow and on the right the redesign, with two permissions and the “I already enabled the permissions” button." width="1600" height="1200" loading="lazy" decoding="async"><div class="cmp-caps"><span style="left:19.5%" data-en="Before">Antes</span><span style="left:65.3%" data-en="Redesign">Rediseño</span></div></div><div class="cmp-split"><figure class="mfig"><img class="media bare" src="img/ivr/m-huawei-antes.webp" alt="Flujo anterior de activación de permisos en Huawei y Xiaomi." data-en-alt="Previous permission activation flow on Huawei and Xiaomi." width="800" height="1200" loading="lazy" decoding="async"><figcaption data-en="Before">Antes</figcaption></figure><figure class="cmp-part pair"><img class="media bare" src="img/ivr/ivr-permisos-huawei-xiaomi-rediseno.webp" alt="Rediseño del flujo en Huawei y Xiaomi: pantalla con dos permisos y botón “Ya activé los permisos”." data-en-alt="Redesigned flow on Huawei and Xiaomi: screen with two permissions and an “I already enabled the permissions” button." width="990" height="1030" loading="lazy" decoding="async"><figcaption data-en="Redesign">Rediseño</figcaption></figure></div></div></div></div><div class="reveal" style="--d:0ms"><h3 class="display sub" data-en="A visual guide to make activation easier">Una guía visual para facilitar la activación</h3><p class="copy" data-en="To complement the permission information and show visually how to activate them, we added two motion graphics, one for Samsung and one for Huawei and Xiaomi.">Para complementar la información de permisos y mostrar visualmente cómo activarlos, incorporamos dos motion graphics, uno para Samsung y otro para Huawei y Xiaomi.</p></div><div class="solo"><div class="reveal" style="--d:0ms"><video class="media bare" data-webm="img/ivr/ivr-motion-samsung.webm" data-src="img/ivr/ivr-motion-samsung.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-label="Animación: la experiencia de activación del permiso en un Samsung, desde el mensaje inicial hasta la pantalla de ajustes." data-en-label="Animation: the permission activation experience on a Samsung, from the initial message to the settings screen." width="800" height="1200"></video></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec alt">
+    <div class="inner two">
+      <div class="reveal tagcol" style="--d:0ms"><span class="badge" data-en="Solution">Solución</span></div>
+      <div class="content">
+      <div class="reveal headtxt" style="--d:150ms"><h2 class="display" data-en="Each service has its own priorities">Cada servicio tiene sus propias prioridades</h2></div><div class="reveal" style="--d:0ms"><h3 class="display sub" data-en="Screens by service: design rules">Pantallas por servicio: reglas de diseño</h3></div><ol class="nlist tight"><div class="reveal h100" style="--d:0ms"><li class="nitem only"><span class="n">01</span><div><h4 data-en="Highlight two options">Destacar dos alternativas</h4></div></li></div><div class="reveal h100" style="--d:90ms"><li class="nitem only"><span class="n">02</span><div><h4 data-en="Group related functions">Agrupar funciones relacionadas</h4></div></li></div><div class="reveal h100" style="--d:180ms"><li class="nitem only"><span class="n">03</span><div><h4 data-en="Remove what isn’t used">Retirar lo que no se usa</h4></div></li></div><div class="reveal h100" style="--d:270ms"><li class="nitem only"><span class="n">04</span><div><h4 data-en="Add requests and complaints">Sumar solicitudes y reclamos</h4></div></li></div></ol><div class="reveal" style="--d:0ms"><h3 class="display sub" data-en="Decisions by service">Decisiones por servicio</h3></div><ol class="nlist tight"><div class="reveal h100" style="--d:0ms"><li class="nitem"><span class="n">01</span><div><h4 data-en="Mobile plan">Plan móvil</h4><p data-en="I merged “check” and “pay bill” into a single shortcut, along with improving the signal.">Unifiqué “revisar” y “pagar boleta” en un solo acceso, junto con mejorar la señal.</p></div></li></div><div class="reveal h100" style="--d:90ms"><li class="nitem"><span class="n">02</span><div><h4 data-en="Home">Hogar</h4><p data-en="Prominence for internet faults and plan lookup; I grouped the bill and added complaints.">Protagonismo a fallas de internet y consulta de plan; agrupé boleta y sumé reclamos.</p></div></li></div><div class="reveal h100" style="--d:180ms"><li class="nitem"><span class="n">03</span><div><h4 data-en="Prepaid">Prepago</h4><p data-en="I kept balance and data bundles as the main options, and added “add a prepaid line” and complaints.">Mantuve saldo y bolsas como protagonistas, y sumé “agregar un prepago” y reclamos.</p></div></li></div><div class="reveal h100" style="--d:270ms"><li class="nitem"><span class="n">04</span><div><h4 data-en="Cross-cutting decision">Decisión transversal</h4><p data-en="“WhatsApp” became the main action, reinforcing the digital channel.">“WhatsApp” pasó a ser la acción principal reforzando el canal digital.</p></div></li></div></ol><div class="reveal" style="--d:0ms"><div class="cmp"><div class="cmp-full"><video class="media bare" data-webm="img/ivr/ivr-pantallas-por-segmento.webm" data-src="img/ivr/ivr-pantallas-por-segmento.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-label="Animación antes y después: la pantalla anterior del IVR junto al rediseño con pestañas Plan Móvil, Plan Hogar y Prepago, cada una con sus accesos priorizados." data-en-label="Before and after animation: the previous IVR screen next to the redesign with Mobile Plan, Home Plan and Prepaid tabs, each with its prioritized shortcuts." width="1600" height="1200"></video></div><div class="cmp-split"><figure class="mfig"><video class="media bare" data-webm="img/ivr/m-pantallas-antes.webm" data-src="img/ivr/m-pantallas-antes.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-label="Animación de la pantalla anterior del IVR (antes)." data-en-label="Animation of the previous IVR screen (before)." width="800" height="1200"></video><figcaption data-en="Before">Antes</figcaption></figure><figure class="mfig"><video class="media bare" data-webm="img/ivr/m-pantallas-rediseno.webm" data-src="img/ivr/m-pantallas-rediseno.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-label="Animación del rediseño con pestañas Plan Móvil, Plan Hogar y Prepago, cada una con sus accesos priorizados." data-en-label="Animation of the redesign with Mobile Plan, Home Plan and Prepaid tabs, each with its prioritized shortcuts." width="800" height="1200"></video><figcaption data-en="Redesign">Rediseño</figcaption></figure></div></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="inner two">
+      <div class="reveal tagcol" style="--d:0ms"><span class="badge" data-en="Solution">Solución</span></div>
+      <div class="content">
+      <div class="reveal headtxt" style="--d:150ms"><h2 class="display" data-en="A second chance to activate IVR">Una segunda oportunidad para activar el IVR</h2><p class="copy" data-en="In the review with stakeholders a new case came up: &lt;strong&gt;customers who rejected the permissions the first time they entered.&lt;/strong&gt; I designed an informational landing page, reached from a push notification.">En la revisión con stakeholders surgió un caso nuevo: <strong>quienes rechazaron los permisos al entrar por primera vez.</strong> Diseñé una landing informativa, a la que se llega desde una notificación push.</p></div><div class="reveal" style="--d:0ms"><div class="cmp"><div class="cmp-full"><video class="media bare" data-webm="img/ivr/ivr-landing-informativa.webm" data-src="img/ivr/ivr-landing-informativa.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-label="Animación: una notificación push lleva a la landing informativa “Resuelve dudas sin esperas”." data-en-label="Animation: a push notification leads to the informational landing page “Resolve questions without waiting”." width="1600" height="1200"></video></div><div class="cmp-split"><figure class="mfig"><video class="media bare" data-webm="img/ivr/m-landing-informativa.webm" data-src="img/ivr/m-landing-informativa.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-label="Animación: una notificación push lleva a la landing informativa “Resuelve dudas sin esperas”." data-en-label="Animation: a push notification leads to the informational landing page “Resolve questions without waiting”." width="800" height="1200"></video><figcaption data-en="Informational landing page">Landing informativa</figcaption></figure></div></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec alt">
+    <div class="inner two">
+      <div class="reveal tagcol" style="--d:0ms"><span class="badge" data-en="Results">Resultados</span></div>
+      <div class="content">
+      <div class="reveal headtxt" style="--d:150ms"><h2 class="display" data-en="Design in production, awaiting metrics">Diseño en producción, a la espera de métricas</h2><p class="copy" data-en="The proposal covers three improvements:">La propuesta abarca tres mejoras:</p></div><div class="grid3"><div class="reveal h100" style="--d:0ms"><article class="fcard"><span class="ico lime"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></span><h3 class="display" data-en="Self-service">Autogestión</h3><p data-en="Shortcuts reorganized according to each segment’s priorities.">Accesos reorganizados según las prioridades de cada segmento.</p></article></div><div class="reveal h100" style="--d:150ms"><article class="fcard"><span class="ico lilac"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span><h3 class="display" data-en="Activation">Activación</h3><p data-en="Permission instructions and flows adapted to different devices.">Instrucciones y flujos de permisos adaptados a distintos dispositivos.</p></article></div><div class="reveal h100" style="--d:300ms"><article class="fcard"><span class="ico peach"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span><h3 class="display" data-en="Communication">Comunicación</h3><p data-en="An informational landing page for customers who haven’t yet activated the feature.">Una landing informativa para clientes que todavía no han activado la funcionalidad.</p></article></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec" id="aprendizajes">
+    <div class="inner two">
+      <div class="reveal tagcol" style="--d:0ms"><span class="badge" data-en="What I learned">Lo que aprendí</span></div>
+      <div class="content">
+      <div class="grid2"><div class="reveal h100" style="--d:0ms"><article class="fcard lesson"><span class="pillnum">01</span><h3 class="display" data-en="AI as a tool to help with data analysis.">La IA como herramienta de ayuda en el análisis de datos.</h3><p data-en="Bringing AI in let me speed up data processing, identify improvement opportunities and explore design alternatives, while keeping my own judgment to evaluate and make decisions.">Incorporar a la IA me permitió agilizar el procesamiento de datos, identificar oportunidades de mejora y explorar alternativas de diseño, manteniendo mi criterio para evaluar y tomar decisiones.</p></article></div><div class="reveal h100" style="--d:150ms"><article class="fcard lesson"><span class="pillnum">02</span><h3 class="display" data-en="The importance of keeping constant communication.">La importancia de mantener una comunicación constante.</h3><p data-en="Working with the Product Owner and development was key to align design decisions with business goals, resolve questions and adjust the proposal.">Trabajar con la Product Owner y desarrollo fue clave para alinear las decisiones de diseño con los objetivos del negocio, resolver dudas y ajustar la propuesta.</p></article></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec alt" id="siguiente">
+    <div class="inner">
+      <div class="head reveal center" style="--d:0ms"><h2 class="display" data-en="Next project">Próximo proyecto</h2></div>
+      <div class="next-wrap"><div class="reveal" style="--d:150ms"><article class="card">
+          <div class="art next"><img class="cover" src="img/ds/ds-hero.webp" width="2000" height="1221" alt="Páginas del sistema de diseño en Figma" data-en-alt="Design system pages in Figma" loading="lazy" decoding="async"></div>
+          <div class="body">
+            <span class="num">Movistar | 2024</span>
+            <h3 data-en="Movistar Chile Design System">Design System Movistar Chile</h3>
+            <p class="desc" data-en="A design system for App and Web.">Un sistema de diseño para App y Web.</p>
+            <a class="cta" href="design-system.html"><span data-en="View project">Revisar proyecto</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a>
+          </div>
+        </article></div></div>
+    </div>
+  </section>
+</main>
+
+<button type="button" class="totop" id="totop" aria-label="Volver arriba"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button>
+<footer>© 2026 Valentina Contreras</footer>
+
+<script>
+  document.documentElement.classList.add('js');
+
+  /* Hero: cada letra se vuelve cursiva y toma un color al pasar el cursor (se vuelve a armar al cambiar de idioma) */
+  const heroTitle = document.getElementById('hero-title');
+  function renderTitle(text) {
+    const lines = text.split('|');
+    heroTitle.textContent = '';
+    heroTitle.setAttribute('aria-label', lines.join(' '));
+    let n = 0;
+    lines.forEach((line, li) => {
+      line.split(' ').forEach((w, wi, arr) => {
+        const word = document.createElement('span');
+        word.className = 'word';
+        word.setAttribute('aria-hidden', 'true');
+        [...w].forEach(ch => {
+          const s = document.createElement('span');
+          s.className = 'ch ' + (n++ % 2 === 0 ? 'v' : 'c');
+          s.textContent = ch;
+          word.appendChild(s);
+        });
+        heroTitle.appendChild(word);
+        if (wi < arr.length - 1) heroTitle.appendChild(document.createTextNode(' '));
+      });
+      /* salto de línea solo en desktop; en mobile queda un espacio */
+      if (li < lines.length - 1) {
+        heroTitle.appendChild(document.createTextNode(' '));
+        const br = document.createElement('br');
+        br.className = 'dbr';
+        heroTitle.appendChild(br);
+      }
+    });
+  }
+  renderTitle(heroTitle.dataset.text);
+
+  /* Aparición al hacer scroll (misma animación y parámetros del caso Design System) */
+  (function () {
+    var els = document.querySelectorAll('.reveal');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    els.forEach(function (el) { io.observe(el); });
+  })();
+
+  /* Menú hamburguesa (mobile) */
+  (function () {
+    const header = document.getElementById('top-header'), btn = document.getElementById('menu-btn');
+    function setOpen(open) {
+      header.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      const en = document.documentElement.lang === 'en';
+      btn.setAttribute('aria-label', open ? (en ? 'Close menu' : 'Cerrar menú') : (en ? 'Open menu' : 'Abrir menú'));
+    }
+    btn.addEventListener('click', () => setOpen(!header.classList.contains('open')));
+    header.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('click', e => { if (!header.contains(e.target)) setOpen(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+    matchMedia('(min-width: 768px)').addEventListener('change', e => { if (e.matches) setOpen(false); });
+  })();
+
+  /* Idioma ES | EN: cada elemento traducible guarda su versión en inglés en data-en */
+  (function () {
+    function apply(lang) {
+      const en = lang === 'en';
+      document.querySelectorAll('[data-en]').forEach(el => {
+        if (!('es' in el.dataset)) el.dataset.es = el.innerHTML;
+        el.innerHTML = en ? el.dataset.en : el.dataset.es;
+      });
+      document.querySelectorAll('[data-en-label]').forEach(el => {
+        if (!('esLabel' in el.dataset)) el.dataset.esLabel = el.getAttribute('aria-label');
+        el.setAttribute('aria-label', en ? el.dataset.enLabel : el.dataset.esLabel);
+      });
+      document.querySelectorAll('[data-en-alt]').forEach(el => {
+        if (!('esAlt' in el.dataset)) el.dataset.esAlt = el.getAttribute('alt');
+        el.setAttribute('alt', en ? el.dataset.enAlt : el.dataset.esAlt);
+      });
+      renderTitle(en ? heroTitle.dataset.textEn : heroTitle.dataset.text);
+      document.getElementById('totop').setAttribute('aria-label', en ? 'Back to top' : 'Volver arriba');
+      document.documentElement.lang = lang;
+      document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+      try { localStorage.setItem('lang', lang); } catch (e) {}
+    }
+    document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => apply(b.dataset.lang)));
+    let saved = null; try { saved = localStorage.getItem('lang'); } catch (e) {}
+    if (saved === 'en') apply('en');
+  })();
+
+  /* Videos: solo se descarga el que se ve (según el tamaño de pantalla). WebM con transparencia donde el navegador la respeta; Safari usa el MP4 sobre fondo del mismo color */
+  (function () {
+    const safari = /^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent);
+    function load() {
+      document.querySelectorAll('video[data-src]').forEach(v => {
+        if (v.getAttribute('src') || !v.getClientRects().length) return;
+        const useWebm = v.dataset.webm && !safari && v.canPlayType('video/webm; codecs="vp9"');
+        v.src = useWebm ? v.dataset.webm : v.dataset.src;
+        v.autoplay = true;
+        const p = v.play(); if (p && p.catch) p.catch(() => {});
+      });
+    }
+    load();
+    addEventListener('resize', load);
+    addEventListener('load', load);
+  })();
+
+  /* Volver arriba */
+  (function () { const t = document.getElementById('totop'); const f = () => t.classList.toggle('show', scrollY > 500); addEventListener('scroll', f, { passive: true }); f(); })();
+  document.getElementById('totop').addEventListener('click', () => {
+    const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    scrollTo({ top: 0, behavior: rm ? 'auto' : 'smooth' });
+  });
+
+</script>
+</body>
+</html>
