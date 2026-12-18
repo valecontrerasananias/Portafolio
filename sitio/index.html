@@ -124,6 +124,7 @@
   .art { position: relative; display: flex; width: 100%; aspect-ratio: 4/3; overflow: hidden;
          border-radius: var(--radius-media); justify-content: center; }
   @media (min-width: 900px) { .art { aspect-ratio: auto; min-height: 380px; } }
+  .art .cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .art.pass { background: var(--lime); align-items: flex-end; }
   .art.ivr { background: var(--lilac); align-items: center; }
   .art.ds { background: var(--peach); align-items: center; }
@@ -270,14 +271,7 @@
         <!-- 1 -->
         <div class="reveal">
           <article class="card">
-            <div class="art ivr" aria-hidden="true">
-              <div class="ivr-phone">
-                <div class="call"><i></i>103</div>
-                <div class="opt"><i></i><div class="bar"></div></div>
-                <div class="opt"><i></i><div class="bar"></div></div>
-                <div class="opt"><i></i><div class="bar"></div></div>
-              </div>
-            </div>
+            <div class="art ivr"><img class="cover" src="img/home/proyecto-ivr.webp" width="2000" height="1338" alt="Pantalla de soluciones rápidas de Movistar te ayuda en un teléfono sobre un escritorio" loading="lazy" decoding="async"></div>
             <div class="body">
               <span class="num">01</span>
               <h3>IVR Mi Movistar:<br>Hacia la autogestión digital</h3>
@@ -291,15 +285,7 @@
         <!-- 2 -->
         <div class="reveal">
           <article class="card">
-            <div class="art pass" aria-hidden="true">
-              <div class="phone">
-                <div class="notch"></div>
-                <div class="lock"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
-                <div class="bar"></div><div class="bar s"></div>
-                <div class="pin"><i></i><i></i><i></i><i></i></div>
-                <div class="btn"></div>
-              </div>
-            </div>
+            <div class="art pass"><img class="cover" src="img/home/proyecto-pass.webp" width="1536" height="1024" alt="Pantalla de inicio de Movistar Pass en un teléfono" loading="lazy" decoding="async"></div>
             <div class="body">
               <span class="num">02</span>
               <h3>Movistar Pass</h3>
@@ -313,16 +299,7 @@
         <!-- 3 -->
         <div class="reveal">
           <article class="card">
-            <div class="art ds" aria-hidden="true">
-              <div class="ds-board">
-                <div class="sw"><i style="background:var(--violet)"></i><i style="background:var(--ink)"></i><i style="background:var(--coral)"></i><i style="background:var(--lime)"></i><i style="background:var(--lilac)"></i></div>
-                <div class="b"><span></span></div>
-                <div class="b alt"><span></span></div>
-                <div class="b ghost"><span></span></div>
-                <div class="inp"><div class="bar"></div></div>
-                <div class="tg"><span></span></div>
-              </div>
-            </div>
+            <div class="art ds"><img class="cover" src="img/home/proyecto-ds.webp" width="2000" height="1221" alt="Tablero con componentes, colores y tipografías del design system de Movistar Chile" loading="lazy" decoding="async"></div>
             <div class="body">
               <span class="num">03</span>
               <h3>Design System Movistar CL</h3>
