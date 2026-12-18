@@ -159,9 +159,13 @@
   .track i { display: block; height: 100%; width: 0; border-radius: 99px; background: #cfc6e8; transition: width 1s cubic-bezier(.22,1,.36,1); }
   .brow.hi .track i { background: var(--violet); }
   .bars.on .track i { width: var(--w); }
-  .bars.reveal:not(.rise) .track i { }
   .note { margin-top: 20px; font-size: .8125rem; color: var(--muted); }
   @media (prefers-reduced-motion: reduce) { .track i { width: var(--w); } }
+  /* Aparición al hacer scroll: misma animación que los casos IVR y Design System */
+  .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(0.22, 1, 0.36, 1), transform .8s cubic-bezier(0.22, 1, 0.36, 1); transition-delay: var(--d, 0ms); }
+  .js .reveal.in { opacity: 1; transform: none; }
+  .hero .hero-top.reveal { margin-top: 0; }
+  @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } }
 
   /* Frase destacada (sin contenedor) */
   .keyline p { max-width: 40rem; font-size: clamp(1.4rem, 2.8vw, 2.1rem); line-height: 1.2; color: var(--ink); }
@@ -362,6 +366,7 @@
   .sec:not(.alt) .card { background: var(--surface); box-shadow: none; }
   .copy + .copy { margin-top: 16px; }
 </style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
@@ -380,20 +385,20 @@
 <main>
   <section id="top" class="hero">
     <div class="inner">
-      <div class="hero-top">
-      <div class="rise"><span class="tagpill">Proyecto</span></div>
-      <h1 class="display rise" id="hero-title" data-text="Movistar Pass,|tu clave de seguridad"></h1>
-      <dl class="meta rise"><div><dt>Rol</dt><dd>Product Designer</dd></div><div><dt>Equipo</dt><dd>Research, Seguridad y Desarrollo</dd></div><div><dt>Plataformas</dt><dd>App Mi Movistar</dd></div><div><dt>Lanzamiento</dt><dd>2025</dd></div></dl>
+      <div class="reveal hero-top" style="--d:0ms">
+      <span class="tagpill">Proyecto</span>
+      <h1 class="display" id="hero-title" data-text="Movistar Pass,|tu clave de seguridad"></h1>
+      <dl class="meta"><div><dt>Rol</dt><dd>Product Designer</dd></div><div><dt>Equipo</dt><dd>Research, Seguridad y Desarrollo</dd></div><div><dt>Plataformas</dt><dd>App Mi Movistar</dd></div><div><dt>Lanzamiento</dt><dd>2025</dd></div></dl>
       </div>
-      <div class="reveal"><div class="placeholder" style="aspect-ratio:16/8" role="img" aria-label="Visual"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg><b>Visual</b><span>las 3 pantallas finales con la autorización al centro, y debajo una miniatura del mapa del sistema.</span></div></div>
-      <div class="ovwrap"><div class="grid3"><div class="reveal h100"><article class="fcard"><span class="ico lilac"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></span><h3 class="display">El desafío</h3><p>Ante situaciones de fraude y contrataciones no reconocidas, la app Mi Movistar necesitaba incorporar un mecanismo que permitiera a sus clientes proteger sus cuentas y tener mayor control sobre las transacciones y movimientos realizados.</p></article></div><div class="reveal h100" data-delay="150"><article class="fcard"><span class="ico lilac"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z"/><path d="m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18"/><path d="m2.3 2.3 7.286 7.286"/><circle cx="11" cy="11" r="2"/></svg></span><h3 class="display">Mi rol</h3><p>Como Product Designer, estuve a cargo del diseño de los flujos e interfaces de Movistar Pass. Trabajé junto a Research, Seguridad y Desarrollo para definir casos y resolver nuevas casuísticas.</p></article></div><div class="reveal h100" data-delay="300"><article class="fcard"><span class="ico lilac"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg></span><h3 class="display">La solución</h3><p>Diseñamos una experiencia para que los clientes creen una clave de seguridad y la usen para autorizar o rechazar movimientos, incluyendo los flujos para recuperarla, cambiarla y vincularla a un equipo nuevo.</p></article></div></div></div>
+      <div class="reveal" style="--d:100ms"><div class="placeholder" style="aspect-ratio:16/8" role="img" aria-label="Visual"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg><b>Visual</b><span>las 3 pantallas finales con la autorización al centro, y debajo una miniatura del mapa del sistema.</span></div></div>
+      <div class="ovwrap"><div class="grid3"><div class="reveal h100"><article class="fcard"><span class="ico lilac"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></span><h3 class="display">El desafío</h3><p>Ante situaciones de fraude y contrataciones no reconocidas, la app Mi Movistar necesitaba incorporar un mecanismo que permitiera a sus clientes proteger sus cuentas y tener mayor control sobre las transacciones y movimientos realizados.</p></article></div><div class="reveal h100" style="--d:150ms"><article class="fcard"><span class="ico lilac"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z"/><path d="m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18"/><path d="m2.3 2.3 7.286 7.286"/><circle cx="11" cy="11" r="2"/></svg></span><h3 class="display">Mi rol</h3><p>Como Product Designer, estuve a cargo del diseño de los flujos e interfaces de Movistar Pass. Trabajé junto a Research, Seguridad y Desarrollo para definir casos y resolver nuevas casuísticas.</p></article></div><div class="reveal h100" style="--d:300ms"><article class="fcard"><span class="ico lilac"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg></span><h3 class="display">La solución</h3><p>Diseñamos una experiencia para que los clientes creen una clave de seguridad y la usen para autorizar o rechazar movimientos, incluyendo los flujos para recuperarla, cambiarla y vincularla a un equipo nuevo.</p></article></div></div></div>
     </div>
   </section>
   <section class="sec">
     <div class="inner two">
       <div class="reveal tagcol"><span class="badge">Contexto</span></div>
       <div class="content">
-<div class="reveal headtxt" data-delay="150"><h2 class="display">¿Cómo nace Movistar Pass?</h2><p class="copy"><strong>Ante situaciones de fraude y contrataciones no reconocidas,</strong> Movistar buscaba incorporar un mecanismo de seguridad que permitiera a sus clientes tener mayor control sobre los movimientos realizados con sus cuentas en la App.</p></div>
+<div class="reveal headtxt" style="--d:150ms"><h2 class="display">¿Cómo nace Movistar Pass?</h2><p class="copy"><strong>Ante situaciones de fraude y contrataciones no reconocidas,</strong> Movistar buscaba incorporar un mecanismo de seguridad que permitiera a sus clientes tener mayor control sobre los movimientos realizados con sus cuentas en la App.</p></div>
       </div>
     </div>
   </section>
@@ -401,7 +406,7 @@
     <div class="inner two">
       <div class="reveal tagcol"><span class="badge">Research</span></div>
       <div class="content">
-<div class="reveal headtxt" data-delay="150"><h2 class="display">Revisar referencias</h2><p class="copy">Antes de diseñar, <strong>el equipo de Research realizó un benchmark de seis aplicaciones</strong> financieras con claves de seguridad propias: OnePay, FPay, BciPass, MiPass BCH, TuPass y SantanderPass.</p><p class="copy">El análisis se centró en: <strong>confirmación de la clave, su visualización y los requisitos para crearla.</strong></p><p class="copy"><strong>A partir de esta revisión, Research recomendó un ingreso único de clave</strong>, acompañado de buenas prácticas de visualización y comunicación de requisitos.</p></div>
+<div class="reveal headtxt" style="--d:150ms"><h2 class="display">Revisar referencias</h2><p class="copy">Antes de diseñar, <strong>el equipo de Research realizó un benchmark de seis aplicaciones</strong> financieras con claves de seguridad propias: OnePay, FPay, BciPass, MiPass BCH, TuPass y SantanderPass.</p><p class="copy">El análisis se centró en: <strong>confirmación de la clave, su visualización y los requisitos para crearla.</strong></p><p class="copy"><strong>A partir de esta revisión, Research recomendó un ingreso único de clave</strong>, acompañado de buenas prácticas de visualización y comunicación de requisitos.</p></div>
 <div class="reveal"><figure class="art"><img class="tablefig" src="img/pass/movistar-pass-tabla-comparativa.webp" alt="Tabla comparativa de las seis apps financieras (OnePay, FPay, BciPass, MiPass BCH, TuPass y SantanderPass) según doble ingreso de clave, visualización de la clave, tipo de clave e indicación gráfica de su largo." width="1106" height="679" loading="lazy" decoding="async"><figcaption>Tabla comparativa</figcaption></figure></div>
 
       </div>
@@ -411,7 +416,7 @@
     <div class="inner two">
       <div class="reveal tagcol"><span class="badge">Wireframes</span></div>
       <div class="content">
-<div class="reveal headtxt" data-delay="150"><h2 class="display">Mis primeros pasos</h2><p class="copy">El proyecto partió con la idea de crear una clave de seguridad que permitiera autorizar transacciones dentro de la App y consultar su historial.</p><p class="copy">A partir de esta primera conversación con Desarrollo, elaboré los primeros wireframes para explorar cómo integrar esta funcionalidad en la App. Sin embargo, a medida que avanzaba el diseño, comenzaron a surgir escenarios que no se habían contemplado inicialmente y que ampliarían la complejidad del proyecto.</p></div>
+<div class="reveal headtxt" style="--d:150ms"><h2 class="display">Mis primeros pasos</h2><p class="copy">El proyecto partió con la idea de crear una clave de seguridad que permitiera autorizar transacciones dentro de la App y consultar su historial.</p><p class="copy">A partir de esta primera conversación con Desarrollo, elaboré los primeros wireframes para explorar cómo integrar esta funcionalidad en la App. Sin embargo, a medida que avanzaba el diseño, comenzaron a surgir escenarios que no se habían contemplado inicialmente y que ampliarían la complejidad del proyecto.</p></div>
 <div class="wfgrid"><div class="reveal h100"><img class="wfimg" src="img/pass/movistar-pass-wireframe-crear-clave.webp" alt="Wireframe de la pantalla Crear Movistar Pass, paso 2 de 2: un campo para ingresar una contraseña de 6 números, con la opción Ocultar, y el botón Crear Pass." width="361" height="760" loading="lazy" decoding="async"></div><div class="reveal h100"><img class="wfimg" src="img/pass/movistar-pass-wireframe-exito.webp" alt="Wireframe de la pantalla de éxito: “Creaste exitosamente tu pass”, con los botones Ir a Movistar Pass y Volver a Resumen." width="361" height="760" loading="lazy" decoding="async"></div><div class="reveal h100"><img class="wfimg" src="img/pass/movistar-pass-wireframe-seccion-sin-activar.webp" alt="Wireframe de la sección Movistar Pass sin activar: la opción Activar Movistar Pass y el mensaje “Aún no has activado tu Movistar Pass”." width="361" height="760" loading="lazy" decoding="async"></div><div class="reveal h100"><img class="wfimg" src="img/pass/movistar-pass-wireframe-seccion-activada.webp" alt="Wireframe de la sección Movistar Pass activada: opciones para desvincular y cambiar el Pass, y la actividad con movimientos aprobados y rechazados." width="361" height="1031" loading="lazy" decoding="async"></div></div>
       </div>
     </div>
@@ -420,7 +425,7 @@
     <div class="inner two">
       <div class="reveal tagcol"><span class="badge">Taskflows</span></div>
       <div class="content">
-<div class="reveal headtxt" data-delay="150"><h2 class="display">Lo que me ayudó a ordenar la complejidad</h2><p class="copy">Durante el diseño surgieron nuevas casuísticas que no habían sido contempladas inicialmente. Para abordarlas, <strong>realicé diagramas de flujo que me ayudaron a visualizar recorridos y definir las pantallas necesarias.</strong></p></div>
+<div class="reveal headtxt" style="--d:150ms"><h2 class="display">Lo que me ayudó a ordenar la complejidad</h2><p class="copy">Durante el diseño surgieron nuevas casuísticas que no habían sido contempladas inicialmente. Para abordarlas, <strong>realicé diagramas de flujo que me ayudaron a visualizar recorridos y definir las pantallas necesarias.</strong></p></div>
 <div class="reveal"><figure class="art"><button class="zoomable" type="button" data-lightbox data-gallery='[{"src": "img/pass/movistar-pass-taskflow-1.webp", "w": 4000, "h": 1382, "label": "Creación de Movistar Pass", "alt": "Taskflow 1. Creación Movistar Pass: diagrama de flujo desde que el usuario quiere crear su Movistar Pass en la app hasta el fin del flujo, con pantallas, decisiones y validaciones."}, {"src": "img/pass/movistar-pass-taskflow-2.webp", "w": 4000, "h": 1254, "label": "Cambio de Movistar Pass", "alt": "Taskflow 2. Cambio de Movistar Pass: diagrama de flujo desde que el usuario quiere cambiar su Movistar Pass hasta el fin del flujo, con validación de la clave actual y de la nueva."}, {"src": "img/pass/movistar-pass-taskflow-3.webp", "w": 4000, "h": 1292, "label": "Recuperar clave (olvidé mi Movistar pass)", "alt": "Taskflow 3. Recuperar clave (olvidé mi Movistar pass): diagrama de flujo desde que el usuario olvidó su Movistar Pass y quiere recuperarla, con verificación de identidad y creación de una nueva clave."}, {"src": "img/pass/movistar-pass-taskflow-4.webp", "w": 4000, "h": 1390, "label": "Desvincular Movistar Pass en SVR (clientes que ya lo tienen habilitado)", "alt": "Taskflow 4. Desvincular Movistar Pass en SVR (clientes que ya lo tienen habilitado): diagrama de flujo desde que el usuario quiere desvincular su Movistar Pass en la SVR hasta el fin del flujo."}]' aria-label="Ver los taskflows ampliados"><img src="img/pass/movistar-pass-taskflow.webp" alt="Vista previa del taskflow de creación de Movistar Pass. Al ampliar se ven los cuatro taskflows: creación, cambio, recuperación y desvinculación de la clave." width="2000" height="633" loading="lazy" decoding="async"><span class="zbadge" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>Ampliar</span></button></figure></div>
       </div>
     </div>
@@ -429,12 +434,12 @@
     <div class="inner two">
       <div class="reveal tagcol"><span class="badge">Solución</span></div>
       <div class="content">
-<div class="reveal headtxt" data-delay="150"><h2 class="display">Una nueva experiencia de seguridad</h2></div>
+<div class="reveal headtxt" style="--d:150ms"><h2 class="display">Una nueva experiencia de seguridad</h2></div>
 <div class="reveal"><h3 class="display sub">Pantalla principal</h3><p class="copy">Se explica qué es Movistar Pass, cómo funciona y a qué dispositivo quedará vinculada la clave.</p></div>
 <div class="reveal"><img class="media bare vsolo" src="img/pass/movistar-pass-pantalla-principal.webp" alt="Pantalla principal de Movistar Pass: “Movistar Pass, tu nueva clave de seguridad”, con el dispositivo al que se vinculará la clave y el botón Comienza." width="680" height="1120" loading="lazy" decoding="async"></div>
 <div class="reveal"><h3 class="display sub">Creación de la clave</h3><p class="copy">De los hallazgos del benchmark e investigación a las decisiones de diseño.</p></div>
 <div class="reveal"><video class="media bare vsolo" data-webm="img/pass/movistar-pass-creacion-clave.webm" src="img/pass/movistar-pass-creacion-clave.mp4" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Flujo de creación de la clave: ingreso único con opción de mostrar u ocultar la clave, validación en tiempo real de los requisitos y teclado numérico" width="560" height="900"></video></div>
-<ol class="nlist tight"><li class="reveal h100"><div class="nitem"><span class="n">01</span><div><h4>Simplificar sin perder control</h4><p>Eliminé el segundo ingreso de la clave para reducir pasos innecesarios, incorporando la opción de mostrarla u ocultarla.</p></div></div></li><li class="reveal h100" data-delay="90"><div class="nitem"><span class="n">02</span><div><h4>Prevenir errores durante el ingreso</h4><p>Incorporé una validación en tiempo real de los requisitos definidos por Seguridad: seis dígitos numéricos, sin números iguales ni consecutivos.</p></div></div></li></ol>
+<ol class="nlist tight"><li class="reveal h100"><div class="nitem"><span class="n">01</span><div><h4>Simplificar sin perder control</h4><p>Eliminé el segundo ingreso de la clave para reducir pasos innecesarios, incorporando la opción de mostrarla u ocultarla.</p></div></div></li><li class="reveal h100" style="--d:90ms"><div class="nitem"><span class="n">02</span><div><h4>Prevenir errores durante el ingreso</h4><p>Incorporé una validación en tiempo real de los requisitos definidos por Seguridad: seis dígitos numéricos, sin números iguales ni consecutivos.</p></div></div></li></ol>
 <div class="reveal"><h3 class="display sub">Sección Movistar Pass</h3><p class="copy">Desde el dispositivo vinculado a Movistar Pass, el cliente puede cambiar o recuperar su clave y consultar el historial de transacciones autorizadas, rechazadas o pendientes.</p></div>
 <div class="grid2 vpair"><div class="reveal h100"><figure class="art"><video class="media bare vcrop" data-webm="img/pass/movistar-pass-sin-movimientos.webm" src="img/pass/movistar-pass-sin-movimientos.mp4" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Sección Movistar Pass sin movimientos" width="640" height="876"></video><figcaption>Sección sin historial</figcaption></figure></div><div class="reveal h100"><figure class="art"><video class="media bare vcrop" data-webm="img/pass/movistar-pass-con-movimientos.webm" src="img/pass/movistar-pass-con-movimientos.mp4" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Sección Movistar Pass con historial de movimientos y una solicitud pendiente" width="640" height="876"></video><figcaption>Sección con historial</figcaption></figure></div></div>
 <div class="reveal"><h3 class="display sub">Gestión de movimientos y transacciones</h3><p class="copy">Ante cualquier movimiento o transacción asociada al RUT, el titular recibe una solicitud con el detalle de la solicitud para autorizarla o rechazarla.</p></div>
@@ -448,7 +453,7 @@
     <div class="inner two">
       <div class="reveal tagcol"><span class="badge">Restricciones técnicas</span></div>
       <div class="content">
-<div class="reveal headtxt" data-delay="150"><h2 class="display">Adaptar el diseño</h2><p class="copy">Inicialmente, diseñé el cambio de clave en una sola pantalla, solicitando la clave actual y la nueva. Sin embargo, <strong>las APIs no permitían validar ambos campos de forma simultánea.</strong></p><p class="copy">Para resolver esta limitación, <strong>dividí el flujo en dos pasos consecutivos: primero validar la clave actual y luego crear la nueva.</strong> De esta manera, adapté la experiencia a los requerimientos técnicos, manteniendo un recorrido claro y guiado para el usuario.</p></div>
+<div class="reveal headtxt" style="--d:150ms"><h2 class="display">Adaptar el diseño</h2><p class="copy">Inicialmente, diseñé el cambio de clave en una sola pantalla, solicitando la clave actual y la nueva. Sin embargo, <strong>las APIs no permitían validar ambos campos de forma simultánea.</strong></p><p class="copy">Para resolver esta limitación, <strong>dividí el flujo en dos pasos consecutivos: primero validar la clave actual y luego crear la nueva.</strong> De esta manera, adapté la experiencia a los requerimientos técnicos, manteniendo un recorrido claro y guiado para el usuario.</p></div>
 <div class="reveal"><video class="media bare vsolo" data-webm="img/pass/movistar-pass-cambio-clave.webm" src="img/pass/movistar-pass-cambio-clave.mp4" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Flujo de cambio de clave en dos pasos: primero se valida la clave actual y luego se crea la nueva" width="560" height="900"></video></div>
 <div class="reveal"><h3 class="display sub">Otra casuística: desvinculación de Movistar Pass</h3><p class="copy">El flujo de desvinculación también requirió ajustes. Al desvincular Movistar Pass de un equipo, la clave se perdía; para volver a vincularla, incluso en ese mismo equipo, era necesario pasar nuevamente por el proceso de creación.</p></div>
 <div class="reveal"><video class="media bare vsolo" data-webm="img/pass/movistar-pass-desvincular-clave.webm" src="img/pass/movistar-pass-desvincular-clave.mp4" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Flujo de desvinculación de Movistar Pass" width="560" height="900"></video></div>
@@ -459,8 +464,8 @@
     <div class="inner two">
       <div class="reveal tagcol"><span class="badge">Resultados</span></div>
       <div class="content">
-<div class="reveal headtxt" data-delay="150"><h2 class="display">Del lanzamiento a la evolución de su uso</h2><p class="copy">Movistar Pass se lanzó a mediados de 2025, acompañado de campañas para incentivar la creación de la clave y comunicar sus beneficios. Las métricas corresponden a dos periodos: julio–diciembre 2025 y abril–septiembre 2026.</p></div>
-<div class="reveal"><p class="note" style="margin-top:0">Comparación de dos periodos de 6 meses: jul–dic 2025 y abr–sep 2026</p></div><div class="grid2 tight"><div class="reveal h100"><article class="fcard statcard"><span class="rtitle">Creaciones de Movistar Pass</span><div class="rrow"><b class="statnum">21.807</b><span class="pillnum">+6,0%</span><small>vs. jul–dic 2025</small></div><div class="bars"><div class="brow"><div class="bl"><span>2025</span><b>20.569</b></div><div class="track"><i style="--w:94.3%;transition-delay:0ms"></i></div></div><div class="brow hi"><div class="bl"><span>2026</span><b>21.807</b></div><div class="track"><i style="--w:100%;transition-delay:120ms"></i></div></div></div></article></div><div class="reveal h100" data-delay="150"><article class="fcard statcard"><span class="rtitle">Autorizaciones de transacciones</span><div class="rrow"><b class="statnum">8.567</b><span class="pillnum">+120,3%</span><small>vs. jul–dic 2025</small></div><div class="bars"><div class="brow"><div class="bl"><span>2025</span><b>3.889</b></div><div class="track"><i style="--w:45.4%;transition-delay:0ms"></i></div></div><div class="brow hi"><div class="bl"><span>2026</span><b>8.567</b></div><div class="track"><i style="--w:100%;transition-delay:120ms"></i></div></div></div></article></div></div>
+<div class="reveal headtxt" style="--d:150ms"><h2 class="display">Del lanzamiento a la evolución de su uso</h2><p class="copy">Movistar Pass se lanzó a mediados de 2025, acompañado de campañas para incentivar la creación de la clave y comunicar sus beneficios. Las métricas corresponden a dos periodos: julio–diciembre 2025 y abril–septiembre 2026.</p></div>
+<div class="reveal"><p class="note" style="margin-top:0">Comparación de dos periodos de 6 meses: jul–dic 2025 y abr–sep 2026</p></div><div class="grid2 tight"><div class="reveal h100"><article class="fcard statcard"><span class="rtitle">Creaciones de Movistar Pass</span><div class="rrow"><b class="statnum">21.807</b><span class="pillnum">+6,0%</span><small>vs. jul–dic 2025</small></div><div class="bars"><div class="brow"><div class="bl"><span>2025</span><b>20.569</b></div><div class="track"><i style="--w:94.3%;transition-delay:0ms"></i></div></div><div class="brow hi"><div class="bl"><span>2026</span><b>21.807</b></div><div class="track"><i style="--w:100%;transition-delay:120ms"></i></div></div></div></article></div><div class="reveal h100" style="--d:150ms"><article class="fcard statcard"><span class="rtitle">Autorizaciones de transacciones</span><div class="rrow"><b class="statnum">8.567</b><span class="pillnum">+120,3%</span><small>vs. jul–dic 2025</small></div><div class="bars"><div class="brow"><div class="bl"><span>2025</span><b>3.889</b></div><div class="track"><i style="--w:45.4%;transition-delay:0ms"></i></div></div><div class="brow hi"><div class="bl"><span>2026</span><b>8.567</b></div><div class="track"><i style="--w:100%;transition-delay:120ms"></i></div></div></div></article></div></div>
       </div>
     </div>
   </section>
@@ -468,7 +473,7 @@
     <div class="inner two">
       <div class="reveal tagcol"><span class="badge">Aprendizajes</span></div>
       <div class="content">
-<div class="reveal headtxt" data-delay="150"><h2 class="display">Un proyecto que fortaleció mi proceso de diseño</h2></div><div class="grid1"><div class="reveal h100"><article class="fcard lesson"><span class="pillnum small">01</span><h3 class="display">Estructurar mejor la complejidad.</h3><p>Aprendí a organizar escenarios mediante diagramas de flujo para comprender los recorridos y definir las pantallas necesarias.</p></article></div><div class="reveal h100" data-delay="150"><article class="fcard lesson"><span class="pillnum small">02</span><h3 class="display">Colaborar desde etapas tempranas.</h3><p>Fortalecí mi comunicación con desarrollo, organizando reuniones para resolver dudas, además de pedir feedback a mi equipo.</p></article></div><div class="reveal h100" data-delay="300"><article class="fcard lesson"><span class="pillnum small">03</span><h3 class="display">Fundamentar mis decisiones de diseño.</h3><p>Aprendí a respaldar mis propuestas con investigación, benchmarks y buenas prácticas.</p></article></div></div>
+<div class="reveal headtxt" style="--d:150ms"><h2 class="display">Un proyecto que fortaleció mi proceso de diseño</h2></div><div class="grid1"><div class="reveal h100"><article class="fcard lesson"><span class="pillnum small">01</span><h3 class="display">Estructurar mejor la complejidad.</h3><p>Aprendí a organizar escenarios mediante diagramas de flujo para comprender los recorridos y definir las pantallas necesarias.</p></article></div><div class="reveal h100" style="--d:150ms"><article class="fcard lesson"><span class="pillnum small">02</span><h3 class="display">Colaborar desde etapas tempranas.</h3><p>Fortalecí mi comunicación con desarrollo, organizando reuniones para resolver dudas, además de pedir feedback a mi equipo.</p></article></div><div class="reveal h100" style="--d:300ms"><article class="fcard lesson"><span class="pillnum small">03</span><h3 class="display">Fundamentar mis decisiones de diseño.</h3><p>Aprendí a respaldar mis propuestas con investigación, benchmarks y buenas prácticas.</p></article></div></div>
       </div>
     </div>
   </section>
@@ -537,26 +542,21 @@
     window.renderHero = render;
   })();
 
-  /* Reveal al hacer scroll (el contenido es visible por defecto) */
-  document.querySelectorAll('.reveal').forEach(el => {
-    const show = () => {
-      el.style.animationDelay = (el.dataset.delay || 0) + 'ms';
-      el.classList.add('rise');
-      el.addEventListener('animationend', () => el.classList.remove('rise'), { once: true });
-      el.querySelectorAll('.bars').forEach(b => b.classList.add('on'));
+  /* Aparición al hacer scroll (misma animación y parámetros de los casos IVR y Design System) */
+  (function () {
+    var els = document.querySelectorAll('.reveal');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function show(el) {
+      el.classList.add('in');
+      el.querySelectorAll('.bars').forEach(function (b) { b.classList.add('on'); });
       if (el.classList.contains('bars')) el.classList.add('on');
-    };
-    if (el.getBoundingClientRect().top < innerHeight) {
-      if (el.classList.contains('bars')) el.classList.add('on');
-      return;
     }
-    const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
-      show();
-      io.disconnect();
-    }, { threshold: .12, rootMargin: '0px 0px -6% 0px' });
-    io.observe(el);
-  });
+    if (reduce || !('IntersectionObserver' in window)) { els.forEach(show); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    els.forEach(function (el) { io.observe(el); });
+  })();
 
   /* Menú hamburguesa (mobile) */
   (function () {

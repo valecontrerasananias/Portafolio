@@ -94,6 +94,13 @@
   .hero { padding: 88px 24px 96px; }
   @media (min-width: 768px) { .hero { padding-top: 120px; padding-bottom: 112px; } }
   .hero h1 { max-width: 62rem; margin: 0 auto; text-align: center; font-size: var(--text-hero); line-height: 1.08; }
+  /* Mobile: título hasta 2px más grande (32.4 → 34.4px) sin pasar de 4 líneas, y 10% menos espacio entre menú y título (88 → 79px) */
+  @media (max-width: 600px) {
+    .hero { padding-top: 79px; }
+    .hero h1 { font-size: clamp(1.45rem, 8.9vw, 2.15rem); }
+  }
+  @media (max-width: 330px) { .hero h1 { font-size: 1.6rem; } } /* teléfonos muy angostos: se mantiene en 4 líneas */
+  @media (min-width: 601px) and (max-width: 767px) { .hero { padding-top: 79px; } }
   .word { display: inline-block; white-space: nowrap; }
   .ch { display: inline-block; cursor: default; transition: color 200ms ease-out, transform 200ms ease-out; }
   .ch:hover { transform: translateY(-.3rem); font-style: italic; }
