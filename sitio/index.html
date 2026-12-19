@@ -64,8 +64,8 @@
   header.top a { display: flex; align-items: center; gap: 3px; padding: 8px 9px; border-radius: var(--radius-pill);
                  font-size: .75rem; font-weight: 500; color: var(--muted); text-decoration: none; white-space: nowrap; }
   @media (min-width: 640px) { header.top a { padding: 8px 16px; font-size: .875rem; } header.top nav { gap: 4px; } }
-  header.top a:hover { background: var(--lilac); color: var(--ink); }
-  header.top a[aria-current], header.top a:active { background: var(--lilac); color: var(--ink); }
+  header.top a:hover { color: var(--ink); } /* hover: el texto se oscurece */
+  header.top a[aria-current], header.top a:active { background: var(--lime); color: var(--ink); } /* pressed / seleccionado: neón de la paleta (ink sobre lime = 16:1, supera AA) */
   header.top a[aria-current] { font-weight: 600; }
 
   /* Menú hamburguesa (solo mobile) */
@@ -304,7 +304,7 @@
               <span class="num">02</span>
               <h3>Movistar Pass</h3>
               <p class="desc">Una clave de seguridad para proteger los movimientos y transacciones de clientes Movistar. Hasta la fecha, <strong>+40.000 claves creadas.</strong></p>
-              <ul class="ctags"><li>App/Web</li><li>Seguridad</li><li>UX/UI Design</li></ul>
+              <ul class="ctags"><li>App/Web</li><li>Ciberseguridad</li><li>UX/UI Design</li></ul>
               <a class="cta group" href="movistar-pass.html"><span class="roll"><span>Revisar proyecto</span><span aria-hidden="true">Revisar proyecto</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a>
             </div>
           </article>
