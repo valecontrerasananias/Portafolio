@@ -95,17 +95,14 @@
   .hero { padding: 88px 24px 96px; }
   @media (min-width: 768px) { .hero { padding-top: 120px; padding-bottom: 112px; } }
   .hero h1 { max-width: 62rem; margin: 0 auto; text-align: center; font-size: var(--text-hero); line-height: 1.08; }
-  /* Mobile: título de hasta 34.4px, ajustado para no pasar de 4 líneas, y 10% menos espacio entre menú y título (88 → 79px) */
+  /* Mobile: título de hasta 34.4px, y 10% menos espacio entre menú y título (88 → 79px) */
   @media (max-width: 600px) {
     .hero { padding-top: 79px; }
-    .hero h1 { font-size: clamp(1.2rem, 7.4vw, 2.15rem); }
+    .hero h1 { font-size: clamp(1.45rem, 8.9vw, 2.15rem); }
   }
-  @media (max-width: 335px) { .hero h1 { font-size: 7vw; } } /* teléfonos muy angostos: se mantiene en 4 líneas */
+  @media (max-width: 330px) { .hero h1 { font-size: 1.6rem; } }
   @media (min-width: 601px) and (max-width: 767px) { .hero { padding-top: 79px; } }
   .word { display: inline-block; white-space: nowrap; }
-  .u-gap { display: inline-block; white-space: pre; }
-  .u-gap.edge { background: none; width: 0; overflow: hidden; } /* espacio al inicio o fin de línea: sin subrayado ni ancho */
-  .u .ch, .u-gap { background: linear-gradient(var(--violet), var(--violet)) 0 92% / 100% .06em no-repeat; }
   .ch { display: inline-block; cursor: default; transition: color 200ms ease-out, transform 200ms ease-out; }
   .ch:hover { transform: translateY(-.3rem); font-style: italic; }
   .ch.v:hover { color: var(--violet); } .ch.c:hover { color: var(--coral); }
@@ -243,6 +240,12 @@
   /* Mobile: descripciones a 16px */
   @media (max-width: 767px) { .lead, .about .bio { font-size: 1rem; } }
 
+  .totop { position: fixed; right: 20px; bottom: 20px; z-index: 25; width: 48px; height: 48px; display: inline-flex; align-items: center; justify-content: center;
+           color: var(--ink); background: var(--lilac); border: 0; border-radius: 50%; cursor: pointer; box-shadow: var(--shadow-card);
+           opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity 250ms ease-out, transform 250ms ease-out, background 200ms ease-out; }
+  .totop.show { opacity: 1; transform: none; pointer-events: auto; }
+  .totop.show:hover { background: var(--lime); transform: translateY(-2px); }
+  .totop:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
   footer { padding: 24px 24px 40px; text-align: center; font-size: .875rem; color: var(--muted); }
 </style>
 </head>
@@ -262,7 +265,7 @@
 <main>
   <!-- Hero -->
   <section id="top" class="hero">
-    <h1 class="display rise" id="hero-title" data-text="Te ayudo a transformar productos complejos en experiencias intuitivas y simples" data-underline="experiencias intuitivas y simples"></h1>
+    <h1 class="display rise" id="hero-title" data-text="Te ayudo a transformar productos complejos en experiencias intuitivas y simples"></h1>
     <p class="lead rise">Soy Valentina Contreras, Product Designer con más de 4 años de experiencia en productos digitales de telecomunicaciones. Combino análisis, estrategia y criterio visual para diseñar soluciones centradas en las personas.</p>
     <ul class="tags rise">
       <li>UX/UI</li>
@@ -328,7 +331,7 @@
   <section id="about" class="about">
     <div class="inner">
       <div class="reveal">
-        <p class="bio"><strong>Soy Valentina, diseñadora de producto y diseño combinando creatividad, funcionalidad y usabilidad en cada experiencia.</strong> Me motiva construir productos consistentes, compartir ideas y encontrar soluciones en equipo.</p>
+        <p class="bio"><strong>Soy Valentina y diseño combinando creatividad, funcionalidad y usabilidad en cada experiencia.</strong> Me motiva construir productos consistentes, compartir ideas y encontrar soluciones en equipo.</p>
         <p class="bio">Me interesa el cine, la moda, la lectura, y disfruto aprender para potenciar mi trabajo. Fuera del diseño, me gusta entrenar, correr y salir con mis amigos.</p>
       </div>
       <div class="reveal" data-delay="120">
@@ -362,6 +365,7 @@
   </section>
 </main>
 
+<button type="button" class="totop" id="totop" aria-label="Volver arriba"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button>
 <footer>© 2026 Valentina Contreras</footer>
 
 <script>
@@ -371,17 +375,9 @@
     const text = h.dataset.text;
     h.setAttribute('aria-label', text);
     let n = 0;
-    const words = text.split(' ');
-    /* Palabras que van subrayadas (data-underline) */
-    const u = (h.dataset.underline || '').split(' ').filter(Boolean);
-    let uStart = -1;
-    if (u.length) for (let i = 0; i + u.length <= words.length; i++) {
-      if (u.every((w, k) => words[i + k] === w)) { uStart = i; break; }
-    }
-    const isU = i => uStart >= 0 && i >= uStart && i < uStart + u.length;
-    words.forEach((w, wi, arr) => {
+    text.split(' ').forEach((w, wi, arr) => {
       const word = document.createElement('span');
-      word.className = 'word' + (isU(wi) ? ' u' : '');
+      word.className = 'word';
       word.setAttribute('aria-hidden', 'true');
       [...w].forEach(ch => {
         const s = document.createElement('span');
@@ -390,27 +386,8 @@
         word.appendChild(s);
       });
       h.appendChild(word);
-      if (wi < arr.length - 1) {
-        if (isU(wi) && isU(wi + 1)) {
-          const g = document.createElement('span');
-          g.className = 'u-gap'; g.setAttribute('aria-hidden', 'true'); g.textContent = ' ';
-          h.appendChild(g);
-        } else h.appendChild(document.createTextNode(' '));
-      }
+      if (wi < arr.length - 1) h.appendChild(document.createTextNode(' '));
     });
-    /* Si un espacio subrayado cae al inicio o al final de una línea, se anula (evita colas y desfases al centrar) */
-    function trimGaps() {
-      const gaps = [...h.querySelectorAll('.u-gap')];
-      gaps.forEach(g => g.classList.remove('edge'));
-      const edges = gaps.filter(g => {
-        const prev = g.previousElementSibling, next = g.nextElementSibling;
-        return (next && next.offsetTop > g.offsetTop + 2) || (prev && g.offsetTop > prev.offsetTop + 2);
-      });
-      edges.forEach(g => g.classList.add('edge'));
-    }
-    trimGaps();
-    addEventListener('resize', trimGaps);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(trimGaps);
   })();
 
   /* Reveal al hacer scroll (el contenido es visible por defecto) */
@@ -494,6 +471,11 @@
   });
   input.addEventListener('input', () => { if (field.classList.contains('err')) setStatus('idle'); });
   setStatus('idle');
+  (function () { const t = document.getElementById('totop'); const f = () => t.classList.toggle('show', scrollY > 500); addEventListener('scroll', f, { passive: true }); f(); })();
+  document.getElementById('totop').addEventListener('click', () => {
+    const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    scrollTo({ top: 0, behavior: rm ? 'auto' : 'smooth' });
+  });
 </script>
 </body>
 </html>
