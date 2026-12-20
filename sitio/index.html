@@ -272,7 +272,7 @@
 <main>
   <!-- Hero -->
   <section id="top" class="hero">
-    <h1 class="display rise" id="hero-title" data-text="Te ayudo a transformar productos complejos en experiencias intuitivas y simples"></h1>
+    <h1 class="display rise" id="hero-title" data-text-mobile="Transformo productos complejos en experiencias intuitivas y simples" data-text="Te ayudo a transformar productos complejos en experiencias intuitivas y simples"></h1>
     <p class="lead rise">Soy Valentina Contreras, Product Designer con más de 4 años de experiencia en productos digitales de telecomunicaciones. Combino análisis, estrategia y criterio visual para diseñar soluciones centradas en las personas.</p>
     <ul class="tags rise">
       <li>UX/UI</li>
@@ -379,7 +379,7 @@
   /* Hero: cada letra se vuelve cursiva y toma un color al pasar el cursor */
   (function () {
     const h = document.getElementById('hero-title');
-    const text = h.dataset.text;
+    const text = (window.matchMedia('(max-width: 600px)').matches && h.dataset.textMobile) || h.dataset.text;
     h.setAttribute('aria-label', text);
     let n = 0;
     text.split(' ').forEach((w, wi, arr) => {
