@@ -513,7 +513,6 @@
 </main>
 
 <div class="endtop"><button type="button" class="endtop-btn" id="totop-end" aria-label="Volver arriba"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button></div>
-<button type="button" class="totop" id="totop" aria-label="Volver arriba"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button>
 <footer>Valentina Contreras © 2026</footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Taskflows ampliados" aria-hidden="true">
@@ -645,11 +644,6 @@
   })();
 
   /* Volver arriba */
-  (function () { const t = document.getElementById('totop'); const f = () => t.classList.toggle('show', scrollY > 500); addEventListener('scroll', f, { passive: true }); f(); })();
-  document.getElementById('totop').addEventListener('click', () => {
-    const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    scrollTo({ top: 0, behavior: rm ? 'auto' : 'smooth' });
-  });
 
   /* Videos con transparencia: WebM (VP9 + alfa) en Chrome, Edge y Firefox; MP4 con el fondo de la sección integrado en Safari y en todos los navegadores de iOS */
   (function () {
