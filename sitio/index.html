@@ -258,6 +258,19 @@
   .totop.show:hover { background: var(--lime); transform: translateY(-2px); }
   .totop:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
   footer { padding: 24px 24px 40px; text-align: center; font-size: .875rem; color: var(--muted); }
+
+  /* Descripciones a 14 px */
+  .lead, .about .bio, .card .desc, .panel .sub { font-size: 14px; }
+  .about h2 { margin-bottom: 24px; }
+  @media (max-width: 767px) { .about h2 { font-size: 1.75rem; } }
+  /* Mobile: el título principal (4 líneas máx.) siempre es mayor que los h2 */
+  @media (max-width: 600px) {
+    :root { --hm: clamp(1.5rem, 7.7vw, 2.15rem); }
+    .hero h1 { font-size: var(--hm); }
+    .about h2, .panel h2 { font-size: calc(var(--hm) * .8); }
+  }
+  /* Navbar: sin resaltado gris al tocar en pantallas táctiles */
+  header.top a { -webkit-tap-highlight-color: transparent; transition: background-color 150ms ease-out, color 150ms ease-out; }
 </style>
 </head>
 <body>
@@ -342,6 +355,7 @@
   <section id="about" class="about">
     <div class="inner">
       <div class="reveal">
+        <h2 class="display" id="about-title">Sobre mí</h2>
         <p class="bio"><strong>Soy Valentina y diseño combinando creatividad, funcionalidad y usabilidad en cada experiencia.</strong> Me motiva construir productos consistentes, compartir ideas y encontrar soluciones en equipo.</p>
         <p class="bio">Me interesa el cine, la moda, la lectura, y disfruto aprender para potenciar mi trabajo. Fuera del diseño, me gusta entrenar, correr y salir con mis amigos.</p>
       </div>
@@ -376,7 +390,6 @@
   </section>
 </main>
 
-<button type="button" class="totop" id="totop" aria-label="Volver arriba"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button>
 <footer>© 2026 Valentina Contreras</footer>
 
 <script>
@@ -482,11 +495,6 @@
   });
   input.addEventListener('input', () => { if (field.classList.contains('err')) setStatus('idle'); });
   setStatus('idle');
-  (function () { const t = document.getElementById('totop'); const f = () => t.classList.toggle('show', scrollY > 500); addEventListener('scroll', f, { passive: true }); f(); })();
-  document.getElementById('totop').addEventListener('click', () => {
-    const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    scrollTo({ top: 0, behavior: rm ? 'auto' : 'smooth' });
-  });
 </script>
 </body>
 </html>
