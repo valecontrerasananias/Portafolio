@@ -256,6 +256,8 @@
   /* Descripciones a 14 px */
   @media (max-width: 767px) { .lead, .ov, .copy, .fcard p, .statcard p, .nitem p, .dots li, .blist li, .pc li, .card .desc { font-size: 14px; } }
   header.top a { -webkit-tap-highlight-color: transparent; transition: background-color 150ms ease-out, color 150ms ease-out; }
+  /* Mobile: 30 % menos espacio entre las cards del hero y la sección de contexto */
+  @media (max-width: 767px) { .hero { padding-bottom: 56px; } .hero + .sec { padding-top: 62px; } }
 </style>
 </head>
 <body>
