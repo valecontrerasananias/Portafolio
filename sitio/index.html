@@ -260,7 +260,7 @@
   footer { padding: 24px 24px 40px; text-align: center; font-size: .875rem; color: var(--muted); }
 
   /* Descripciones a 14 px */
-  .lead, .about .bio, .card .desc, .panel .sub { font-size: 14px; }
+  @media (max-width: 767px) { .lead, .about .bio, .card .desc, .panel .sub { font-size: 14px; } }
   .about h2 { margin-bottom: 24px; }
   @media (max-width: 767px) { .about h2 { font-size: 1.75rem; } }
   /* Mobile: el título principal (4 líneas máx.) siempre es mayor que los h2 */
