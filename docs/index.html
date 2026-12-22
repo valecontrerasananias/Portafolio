@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
 <title>Valentina Contreras · Product Designer</title>
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -126,7 +127,11 @@
            padding: 6px 16px; font-size: .875rem; font-weight: 600; }
   .range h2 { margin-top: 0; font-size: min(var(--text-section), 5.9vw); line-height: 1.08; white-space: nowrap; }
   .projects { margin-top: 56px; display: flex; flex-direction: column; gap: 32px; }
-  .reveal { height: 100%; }
+  .projects .reveal { height: 100%; }
+  /* Aparición al hacer scroll: misma animación que los proyectos */
+  .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(0.22, 1, 0.36, 1), transform .8s cubic-bezier(0.22, 1, 0.36, 1); transition-delay: var(--d, 0ms); }
+  .js .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } }
   .card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; height: 100%; background: var(--canvas); border-radius: var(--radius-card); padding: 12px; }
   @media (min-width: 900px) {
     .card { grid-template-columns: 1.15fr 1fr; align-items: stretch; }
@@ -295,9 +300,9 @@
 <main>
   <!-- Hero -->
   <section id="top" class="hero">
-    <h1 class="display rise" id="hero-title" data-text-mobile="Transformo productos complejos en experiencias intuitivas y simples" data-text="Te ayudo a transformar productos complejos en experiencias intuitivas y simples"></h1>
-    <p class="lead rise">Soy Valentina Contreras, Product Designer con más de 4 años de experiencia en productos digitales de telecomunicaciones. Combino análisis, estrategia y criterio visual para diseñar soluciones centradas en las personas.</p>
-    <ul class="tags rise">
+    <h1 class="display reveal" style="--d:0ms" id="hero-title" data-text-mobile="Transformo productos complejos en experiencias intuitivas y simples" data-text="Te ayudo a transformar productos complejos en experiencias intuitivas y simples"></h1>
+    <p class="lead reveal" style="--d:100ms">Soy Valentina Contreras, Product Designer con más de 4 años de experiencia en productos digitales de telecomunicaciones. Combino análisis, estrategia y criterio visual para diseñar soluciones centradas en las personas.</p>
+    <ul class="tags reveal" style="--d:200ms">
       <li>UX/UI</li>
       <li>+4 años de experiencia</li>
       <li>Web y App</li>
@@ -307,7 +312,7 @@
   <!-- Proyectos -->
   <section id="projects" class="range">
     <div class="inner">
-      <div class="head reveal">
+      <div class="head reveal" style="--d:0ms">
         <h2 class="display">Proyectos seleccionados</h2>
       </div>
 
@@ -360,12 +365,12 @@
   <!-- Sobre mí -->
   <section id="about" class="about">
     <div class="inner">
-      <div class="reveal">
-        <h2 class="display" id="about-title">Sobre mí</h2>
-        <p class="bio"><strong>Soy Valentina y diseño combinando creatividad, funcionalidad y usabilidad en cada experiencia.</strong> Me motiva construir productos consistentes, compartir ideas y encontrar soluciones en equipo.</p>
-        <p class="bio">Me interesa el cine, la moda, la lectura, y disfruto aprender para potenciar mi trabajo. Fuera del diseño, me gusta entrenar, correr y salir con mis amigos.</p>
+      <div>
+        <h2 class="display reveal" id="about-title" style="--d:0ms">Sobre mí</h2>
+        <p class="bio reveal" style="--d:100ms"><strong>Soy Valentina y diseño combinando creatividad, funcionalidad y usabilidad en cada experiencia.</strong> Me motiva construir productos consistentes, compartir ideas y encontrar soluciones en equipo.</p>
+        <p class="bio reveal" style="--d:200ms">Me interesa el cine, la moda, la lectura, y disfruto aprender para potenciar mi trabajo. Fuera del diseño, me gusta entrenar, correr y salir con mis amigos.</p>
       </div>
-      <div class="reveal" data-delay="120">
+      <div class="reveal" style="--d:150ms">
         <img class="photo" src="img/home/valentina.webp" width="800" height="1000" alt="Retrato de Valentina Contreras" loading="lazy" decoding="async">
       </div>
     </div>
@@ -373,17 +378,17 @@
 
   <!-- Contacto -->
   <section id="contact" class="contact">
-    <div class="reveal">
+    <div class="reveal" style="--d:0ms">
       <div class="panel">
-        <h2 class="display">¿Tienes un proyecto <span style="white-space:nowrap"><em>en mente</em>?</span></h2>
-        <p class="sub">Déjame tu correo y te escribo para conversar sobre tu idea.</p>
+        <h2 class="display reveal" style="--d:150ms">¿Tienes un proyecto <span style="white-space:nowrap"><em>en mente</em>?</span></h2>
+        <p class="sub reveal" style="--d:250ms">Déjame tu correo y te escribo para conversar sobre tu idea.</p>
 
         <div id="sent" class="sent fade" role="status" hidden>
           <span class="tick"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
           ¡Correo recibido! Te escribiré pronto.
         </div>
 
-        <form id="form" novalidate>
+        <form id="form" class="reveal" style="--d:350ms" novalidate>
           <label for="contact-email">Correo</label>
           <div class="field" id="field">
             <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="nombre@empresa.com">
@@ -420,18 +425,16 @@
     });
   })();
 
-  /* Reveal al hacer scroll (el contenido es visible por defecto) */
-  document.querySelectorAll('.reveal').forEach(el => {
-    if (el.getBoundingClientRect().top < innerHeight) return;
-    const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
-      el.style.animationDelay = (el.dataset.delay || 0) + 'ms';
-      el.classList.add('rise');
-      el.addEventListener('animationend', () => el.classList.remove('rise'), { once: true });
-      io.disconnect();
-    });
-    io.observe(el);
-  });
+  /* Aparición al hacer scroll (misma animación y parámetros de los proyectos) */
+  (function () {
+    var els = document.querySelectorAll('.reveal');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    els.forEach(function (el) { io.observe(el); });
+  })();
 
   /* Menú hamburguesa (mobile) */
   (function () {
